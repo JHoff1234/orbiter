@@ -1453,6 +1453,10 @@ nav .mid .orb{transition:top .32s cubic-bezier(.34,1.5,.64,1),box-shadow .25s!im
 /* no dark flash when tapping on iPhone */
 *{-webkit-tap-highlight-color:transparent}
 nav button,.round,#wdock button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* stay below the iPhone status bar so top buttons can always be tapped */
+#app{margin-top:env(safe-area-inset-top,0px)!important;height:calc(100% - env(safe-area-inset-top,0px))!important}
+.wtop{padding-top:12px!important}
 </style>
 </head>
 <body>
@@ -3896,18 +3900,18 @@ function profMenu(){if($('#pmenu'))return closeMenu();popMenu($('#pgear'),[
  {id:'music',t:'Music',ic:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',go:()=>openSet('Music',['Music'])},
  {id:'help',t:'Help',ic:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',go:()=>openSet('Help',['Support'])}])}
 const myAt=()=>S.me.username||((S.me.name&&S.me.name!=='You'?S.me.name:'you').toLowerCase().replace(/[^a-z0-9._]/g,'')||'you');
-function editProfile(){
- sheet(`<h2>Edit profile</h2><div class="center"><div class="big">${face(me)}</div><div class="row" style="justify-content:center"><label class="btn alt" style="display:inline-flex;align-items:center" for="ppic">Change picture</label></div><input type="file" id="ppic" accept="image/*" hidden></div>
+function editProfile(setup){
+ sheet(`<h2>${setup?'Set up your profile':'Edit profile'}</h2>${setup?'<p class="mute" style="margin-top:-4px">This is how your friends will see you. You can change it later in your profile.</p>':''}<div class="center"><div class="big">${face(me)}</div><div class="row" style="justify-content:center"><label class="btn alt" style="display:inline-flex;align-items:center" for="ppic">${S.me.pic?'Change picture':'Add a picture'}</label></div><input type="file" id="ppic" accept="image/*" hidden></div>
  <label class="mute" for="pname">Name</label><input type="text" id="pname" maxlength="20" value="${esc(S.me.name==='You'?'':S.me.name)}" placeholder="Your name">
  <label class="mute" for="puser" style="display:block;margin-top:10px">Username</label><div class="atin"><span aria-hidden="true">@</span><input type="text" id="puser" maxlength="24" autocapitalize="off" spellcheck="false" value="${esc(S.me.username||'')}" placeholder="${esc(myAt())}"></div>
  <label class="mute" for="pbio" style="display:block;margin-top:10px">Bio</label><textarea id="pbio" rows="3" maxlength="150" placeholder="A line about you">${esc(S.me.bio??(BLANK?'':'knight of the snack table\nask me about the tavern fries'))}</textarea>
- <label class="mute" for="prole" style="display:block;margin-top:10px">Your role in ${esc(wn())}</label><select id="prole">${Object.entries(ROLES).filter(([k])=>k&&k!=='king').map(([k,r])=>`<option value="${k}"${k===(S.me.role||'knight')?' selected':''}>${r.n}</option>`).join('')}</select>
- <div class="sfoot"><button class="btn" id="psave" style="width:100%">Done</button></div>`);
- 
- $('#ppic').onchange=e=>shrink(e.target.files[0],u=>{S.me.pic=u;save();buildPeople();renderProfile();editProfile()},300);
- const commit=()=>{if(!$('#pname'))return;S.me.name=$('#pname').value.trim()||'You';{const u=$('#puser').value.trim().replace(/^@/,'').toLowerCase().replace(/[^a-z0-9._]/g,'');if(u)S.me.username=u;else delete S.me.username}S.me.bio=$('#pbio').value;S.me.role=$('#prole').value;syncMe();save()};
- ['#pname','#puser','#pbio'].forEach(q=>$(q).oninput=commit);$('#prole').onchange=()=>{commit();buildPeople()};
- $('#psave').onclick=()=>{commit();buildPeople();if($('#v-profile').classList.contains('on'))renderProfile();closeSheet()};
+ ${NOWORLD?'':`<label class="mute" for="prole" style="display:block;margin-top:10px">Your role in ${esc(wn())}</label><select id="prole">${Object.entries(ROLES).filter(([k])=>k&&k!=='king').map(([k,r])=>`<option value="${k}"${k===(S.me.role||'knight')?' selected':''}>${r.n}</option>`).join('')}</select>`}
+ <div class="sfoot"><button class="btn" id="psave" style="width:100%">${setup?'Continue':'Done'}</button></div>`);
+ if(setup)$('#sheet').dataset.lock=1;
+ $('#ppic').onchange=e=>shrink(e.target.files[0],u=>{S.me.pic=u;save();buildPeople();renderProfile();editProfile(setup)},300);
+ const commit=()=>{if(!$('#pname'))return;S.me.name=$('#pname').value.trim()||'You';{const u=$('#puser').value.trim().replace(/^@/,'').toLowerCase().replace(/[^a-z0-9._]/g,'');if(u)S.me.username=u;else delete S.me.username}S.me.bio=$('#pbio').value;if($('#prole'))S.me.role=$('#prole').value;syncMe();save()};
+ ['#pname','#puser','#pbio'].forEach(q=>$(q).oninput=commit);if($('#prole'))$('#prole').onchange=()=>{commit();buildPeople()};
+ $('#psave').onclick=()=>{if(setup&&!$('#pname').value.trim()){toast('Add your name first');return $('#pname').focus()}commit();if(setup){delete $('#sheet').dataset.lock;if(!NOWORLD&&!S.me.role){S.me.role=$('#prole')?$('#prole').value:'knight';save()}}buildPeople();if($('#v-profile').classList.contains('on'))renderProfile();closeSheet()};
 }
 function shrink(file,cb,max=700){if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)}
 
@@ -5001,7 +5005,7 @@ function cloudRefresh(ks){try{
  if(curRoom&&$('#room').classList.contains('on'))reopenRoom();
  }catch(e){console.warn(e)}}
 function cloudChats(){const pc=(S.chats||[]).find(c=>c.id==='pl');if(!pc)return;const w=new Set(pc.who||[]);['me',...MEMBERS.filter(m=>m.f).map(m=>m.id)].forEach(i=>w.add(i));if(w.size!==(pc.who||[]).length){pc.who=[...w];save()}}
-if(window.CLOUD){CLOUD.attach({S:()=>S,toast,look:()=>me.look,refresh:ks=>{cloudChats();cloudRefresh(ks)},addMember:m=>{if(!MEMBERS.includes(m))MEMBERS.push(m);FRIENDS.add(m.id);if(PLANET&&!(PLANET.who||[]).includes(m.id))PLANET.who=[...(PLANET.who||[]),m.id];cloudChats()}});cloudChats()}
+if(window.CLOUD){CLOUD.attach({S:()=>S,toast,look:()=>me.look,refresh:ks=>{cloudChats();cloudRefresh(ks)},addMember:m=>{if(!MEMBERS.includes(m))MEMBERS.push(m);FRIENDS.add(m.id);if(PLANET&&!(PLANET.who||[]).includes(m.id))PLANET.who=[...(PLANET.who||[]),m.id];cloudChats()}});cloudChats();if(CLOUD.newUser)setTimeout(()=>editProfile(true),600)}
 }
 </script>
 <script>
@@ -5071,7 +5075,8 @@ async function boot(user){
  uid=user.uid;busy('Opening your world…');
  const uref=db.doc('users/'+uid);let u=(await uref.get()).data();
  const prevUid=lsGet('realm-cuid');if(prevUid&&prevUid!==uid){wipeLocal()}lsSet('realm-cuid',uid);lsSet('realm-reset','r2');
- if(!u){u={name:lsGet('realm-cname')||user.email.split('@')[0],worlds:[],at:Date.now()};await uref.set(u)}
+ if(!u){u={name:lsGet('realm-cname')||user.email.split('@')[0],worlds:[],at:Date.now()};await uref.set(u);api.newUser=1}
+ api.pf=Object.assign({},u.pf||{});
  // worlds made on this phone while signed in get their cloud copy now
  const pend=P(lsGet('realm-cpend'))||[],locals=P(lsGet('realm-planets'))||[];
  for(const id of pend){const p=locals.find(x=>x.id===id);if(p&&!u.worlds.includes(id)){await makeWorld(p);u.worlds.push(id)}}
@@ -5087,12 +5092,13 @@ async function boot(user){
  let cur=lsGet('realm-planet');if(!planets.find(p=>p.id===cur))cur=planets[0]?planets[0].id:'';lsSet('realm-planet',cur);
  window.CLOUD=api;api.uid=uid;api.name=u.name;
  if(cur){wid=cur;W=worlds.find(w=>w.id===cur);await loadWorld(u)}
- else{api.members=[];lsSet('realm-friends','[]')}
+ else{api.members=[];lsSet('realm-friends','[]');const fk='realm-fresh-v1',fl=P(lsGet(fk))||{};fl.me=myProfile(fl.me,u);lsSet(fk,J(fl))}
  document.getElementById('cauth')?.remove();
  hookStorage();runApp();
  if(cur)listen();
  setInterval(()=>{if(!document.hidden)beat()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat()});
 }
+function myProfile(me,u){me=Object.assign({role:'',pic:null},me||{});if(!me.name||me.name==='You')me.name=u.name;const pf=u.pf||{};if(u.name&&pf.set)me.name=u.name;['pic','bio','username'].forEach(k=>{if(pf[k]!==undefined)me[k]=pf[k]});return me}
 async function makeWorld(p){const q=Object.assign({},p);delete q.who;delete q.cloud;
  await db.doc('worlds/'+p.id).set({p:q,owner:uid,members:[uid],at:Date.now()});
  await db.doc('users/'+uid).set({worlds:firebase.firestore.FieldValue.arrayUnion(p.id)},{merge:true})}
@@ -5111,7 +5117,7 @@ async function loadWorld(u){
  const fresh=!Object.keys(mirror).length;if(!fresh)for(const k of Object.keys(loc))if(SHARED.has(k))delete loc[k];
  const keys=new Set();for(const id in mirror)keys.add(dec(id.slice(2).split('~')[0].split('|')[0]));
  for(const k of keys){const v=build(k);if(v!==undefined)loc[k]=v}
- loc.dms=buildDms();if(!loc.me||!loc.me.name||loc.me.name==='You')loc.me=Object.assign({role:'',pic:null},loc.me||{},{name:u.name});
+ loc.dms=buildDms();loc.me=myProfile(loc.me,u);
  if(lsGet('realm-cjoined')===wid){loc.welcomed=1;loc.tour=1;LS.removeItem('realm-cjoined');api.joined=1}
  lsSet(SK,J(loc));
  // my card in this world
@@ -5146,7 +5152,7 @@ function docsOf(S){const out={};
   if(plain(v)&&k!=='me'){out['s/'+e]={o:1};for(const sub in v)put(e+'~'+enc(sub),v[sub])}else put(e,v)}
  return out}
 const key=d=>d.v!=null?d.v+'|'+(d.o??''):d.a?'A':'O';
-function flush(){clearTimeout(pushT);pushT=0;if(!appApi||!wid)return;const S=appApi.S();
+function flush(){clearTimeout(pushT);pushT=0;if(appApi&&!wid&&api.meDirty)pushMe(appApi.S());if(!appApi||!wid)return;const S=appApi.S();
  const now=docsOf(S),batch=[];
  for(const id in now){if(base[id]!==key(now[id])){batch.push(['set',id,now[id]]);base[id]=key(now[id]);mirror[id]=now[id];if(now[id].o!=null)oMap[id]=now[id].o}}
  for(const id in base){if(!(id in now)&&id in mirror){batch.push(['del',id]);delete base[id];delete mirror[id]}}
@@ -5162,10 +5168,14 @@ function flushDms(S,batch){const D=S.dms||{};const live=new Set();
 function schedule(){if(!pushT)pushT=setTimeout(flush,350)}
 function hookStorage(){Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this!==LS)return;
  if(wid&&k==='realm-pl-'+wid){schedule();api.meDirty=1}
+ else if(!wid&&k==='realm-fresh-v1'){api.meDirty=1;schedule()}
  else if(k==='realm-planets'){const L=P(v)||[];const pend=P(lsGet('realm-cpend'))||[];let ch=0;L.forEach(p=>{if(!p.cloud&&!pend.includes(p.id)){pend.push(p.id);ch=1}else if(p.cloud&&wid===p.id)pushPlanet(p)});if(ch)rawSet.call(LS,'realm-cpend',J(pend))}}}
 let lastP='';function pushPlanet(p){const q=Object.assign({},p);delete q.who;delete q.cloud;const s=J(q);if(s===lastP)return;lastP=s;db.doc('worlds/'+wid).update({p:q}).catch(()=>{})}
 let lastMe='';function pushMe(S){api.meDirty=0;const me=S.me||{},d={name:me.name&&me.name!=='You'?me.name:api.name||'Me',role:me.role||'',look:S.cosLook||(appApi.look&&appApi.look())||null,pic:me.pic||null,isle:S.inIsle||null,mood:S.mood&&S.mood.w?S.mood:null,free:S.free||0,dnd:!!S.dnd};
- const s=J(d);if(s===lastMe)return;lastMe=s;memRef(wid,uid).set(d,{merge:true}).catch(()=>{})}
+ const s=J(d);if(s===lastMe)return;lastMe=s;if(wid)memRef(wid,uid).set(d,{merge:true}).catch(()=>{});
+ // the account keeps your profile, so every world shows the same you
+ const pf={set:1,pic:me.pic||null,bio:me.bio||'',username:me.username||''},ps=J([d.name,pf]);if(ps!==lastPf){lastPf=ps;api.name=d.name;db.doc('users/'+uid).set({name:d.name,pf},{merge:true}).catch(()=>{})}}
+let lastPf='';
 function beat(){if(wid)memRef(wid,uid).set({seen:Date.now(),away:false},{merge:true}).catch(()=>{})}
 addEventListener('pagehide',()=>{if(wid){flush();memRef(wid,uid).set({away:true},{merge:true}).catch(()=>{})}});
 
