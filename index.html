@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Orbiter</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orbiter">
-<meta name="theme-color" content="#b3132d">
+<meta name="theme-color" content="#f9f9f9">
 <meta name="claude:search" content="The Empire: a social map prototype for a small friend group, with a calm interface and an expressive world. Daily is a cluster of note bubbles, each a friend's picture ringed in their mood colour, with your own note editable at the top. A mood pill at the top of the map opens a grey pop-up menu of feelings, and a bell button opens upcoming plans and activity. Profile options (edit, customize, share) live in a grey gear menu. Every building's room is a bright illustrated dining room with a window view, chairs round a table and a cork board of wall photos; walls, floor and window view are customizable, and photos can be removed from the wall. Friend islands stack above and below yours. A planet button on the map lets you create separate planets for friend groups (like a trip), each its own world with chosen friends and its own colour look: earthy presets, a lava planet, or custom land and water colours. Daily note bubbles drift away from the cursor and bounce when tapped. The Forum flag has a shape, colour and symbol editor. Friends give each other ridiculous titles, and what they do (renames, upgrades, decorations) shows once as a moment on the map, with buildings popping in and upgrades sparkling. Mix-and-match kingdom cosmetics (one hat, one frame, one item) on profile pictures and map pins. Light, Apple-style design: a clean map with pale water and green islands, white building tiles with icons, large titles, grouped lists and blue accents. A shared island with group-chat buildings, role houses where offline friends go, a shack that appears for the 11th resident and can found its own island, renameable places, a group flag, room upgrades voted on together, a photo wall, meeting islands with idea boards, a pickup field, a what's-new feed, plans you can share into group chats, stickers on buildings, one-tap waves, polls in group chats, plans that become photo memories, a birthday card the group signs, a free-to-hang status, a question of the day, a lore book of inside jokes, a weekly gazette, a shared song mix per chat, quiet hours, winter snow, an invite preview, a penalty shootout mini-game, chat countdowns, an activity glow on the map, and black serif-styled Settings, Daily, Messages and Profile tabs. Press and hold a friend's pin to wave. Press and hold a building to peek inside (who is there, latest message, plan). Harbor Blue (#3A78BE) water and blue UI accent. Natural island colours: green land, sand beaches. Settings preview of a bigger world: 5 islands with 10 people each. Mute for group chats and DMs. Daily ends with an all-caught-up note. Plans with Maybe answers and a who's-bringing-what checklist. Royal decree from the mascot king on the Forum rim. Keyboard access to buildings. Daily time capsule: sealed notes that all open on New Year's Day. Profile trophy shelf with Colosseum record, shootout best, memories and lore written.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Pinyon+Script&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -1440,7 +1440,16 @@ nav .mid .orb{transition:top .42s cubic-bezier(.65,0,.35,1),box-shadow .3s!impor
 @media (prefers-reduced-motion:reduce){nav>button:not(.mid)>svg,nav .mid .orb{transition:none!important}.view.on{animation:none}}
 #gisl .gi{pointer-events:auto;cursor:pointer}#gisl .gi:hover{filter:brightness(1.03)}#glogo{position:absolute;left:0;top:0;z-index:1;border:0;padding:0;border-radius:50%;background:#fff;overflow:hidden;cursor:pointer;box-shadow:0 0 0 3px #fff,0 0 0 4.5px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.18)}#glogo svg,#glogo img{width:100%!important;height:100%!important;display:block}#glogo:focus-visible{outline:3px solid var(--acc,#005FCC);outline-offset:4px}#map.gon .anc.ilab{transform:translate(-50%,0) scale(var(--ls,1))!important;transform-origin:50% 0;min-height:0!important;padding:5px 12px!important;gap:5px;opacity:1!important}
 #map.gon .anc.ilab .ili2,#map.gon .anc.ilab .ili{display:none!important}
-#map.gon .anc.ilab b{font-size:14px!important}</style>
+#map.gon .anc.ilab b{font-size:14px!important}
+/* tab bar fits the phone: room for rounded corners and the home bar */
+nav{padding-left:max(14px,env(safe-area-inset-left,0px))!important;padding-right:max(14px,env(safe-area-inset-right,0px))!important;padding-bottom:calc(6px + max(8px,env(safe-area-inset-bottom,0px)))!important}
+nav button{min-width:0}nav button>span,nav .wbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* the chosen tab's icon pops up inside the bar's own colour */
+nav>button:not(.mid)>svg{transition:top .32s cubic-bezier(.34,1.5,.64,1),background-color .18s,box-shadow .25s!important}
+nav .mid .orb{transition:top .32s cubic-bezier(.34,1.5,.64,1),box-shadow .25s!important}
+#navbg .bar{stroke:rgba(0,0,0,.14)}
+#nowo{bottom:0!important;padding-bottom:calc(var(--navh,84px) + 8px)}
+</style>
 </head>
 <body>
 <div id="app">
@@ -4876,7 +4885,7 @@ function readable(h,bg){let c=h,i=0;while((cRatio(c,'#FFFFFF')<4.6||cRatio(c,bg)
 const UI_SW=[['#005FCC','Blue'],['#C62828','Red'],['#E8457C','Pink'],['#F28C28','Orange'],['#2E9D5B','Green'],['#1FA3A3','Teal'],['#6A2C91','Purple'],['#1B2A5E','Navy'],['#7A4A2A','Brown'],['#1F1719','Black']];
 const uiOf=()=>S.ui||{mode:'world'};
 function uiCols(){const u=uiOf(),f=flagN(S.flag||DFLAG);let base=u.mode==='custom'?u.acc:u.mode==='world'?(lum(f.c1)>.6?f.c2:f.c1):'#005FCC';if(!base||lum(base)>.75)base='#005FCC';
- const tint=u.mode==='default'?'#F2F2F7':mixH(base,'#F2F2F7',u.bg==='strong'?.88:.96),acc=readable(base,tint);return{acc,acc2:mixH(acc,'#FFFFFF',.88),bg:tint}}
+ const blank=NOWORLD||(u.mode==='world'&&!S.flag),tint=u.mode==='default'||blank?'#F2F2F7':mixH(base,'#F2F2F7',u.bg==='strong'?.88:.96),acc=readable(base,tint);return{acc,acc2:mixH(acc,'#FFFFFF',.88),bg:tint}}
 function applyUI(){const c=uiCols(),r=document.documentElement.style;r.setProperty('--acc',c.acc);r.setProperty('--acc2',c.acc2);r.setProperty('--bg2',c.bg);const nb=c.bg==='#F2F2F7'?null:mixH(c.acc,'#FAFAFA',uiOf().bg==='strong'?.86:.93);r.setProperty('--navbg',nb||'rgba(249,249,249,.94)');r.setProperty('--navink',nb?readable(c.acc,nb):'#6C6C70');r.setProperty('--navon',nb?readable(c.acc,nb):c.acc);r.setProperty('--navpill',nb?mixH(c.acc,'#FFFFFF',.78):'transparent');r.setProperty('--mute',c.bg==='#F2F2F7'?'#6C6C70':'#545458');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c.bg}
 function badgeSVG(sz){const b=S.badge||{k:'flag'},f=flagN(S.flag||DFLAG),c3=f.c3||f.c2;
  if(b.k==='pic'&&b.src)return `<img class="wbimg" src="${b.src}" alt="" style="width:${sz}px;height:${sz}px">`;
@@ -4884,7 +4893,7 @@ function badgeSVG(sz){const b=S.badge||{k:'flag'},f=flagN(S.flag||DFLAG),c3=f.c3
  if(b.k==='emblem'){const em=f.em&&f.em!=='none'&&f.em!=='txt'?f.em:'star';return `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${f.c1}"/><circle cx="20" cy="20" r="17" fill="none" stroke="${c3}" stroke-width="1.5" opacity=".7"/><path transform="translate(8 8)" d="${EMB[em]||EMB.star}" fill="${c3}"/></svg>`}
  return `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><g transform="${f.sh==='logo'?'translate(1.5 1.5) scale(.925) translate(-10 0)':'translate(5 10) scale(.5)'}">${flagG(f)}</g><circle cx="20" cy="20" r="19.3" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="1.4"/></svg>`}
 // no world yet (fresh start): every tab asks you to make one first
-function noWorldUI(v){let o=$('#nowo');if(!o){o=document.createElement('section');o.id='nowo';$('#app').appendChild(o)}const nav=$('#nav');o.style.bottom=(nav?nav.offsetHeight:84)+'px';
+function noWorldUI(v){let o=$('#nowo');if(!o){o=document.createElement('section');o.id='nowo';$('#app').appendChild(o)}const nav=$('#nav');o.style.setProperty('--navh',(nav?nav.offsetHeight:84)+'px');
  const nm={msg:'Messages',settings:'Notes',daily:'Board',photos:'Photos',profile:'your profile'}[v]||((document.querySelector(`nav [data-v="${v}"]`)||{}).textContent||'this').trim();
  const kinds=['planet','moon','sun'].map(k=>`<button class="nwk" data-nwk="${k}"><span class="plball" style="${plBall({k:k==='planet'?'earth':k})}"></span><span class="grow"><b>${WKN[k][0]}</b><small>${WKN[k][1]}</small></span><svg class="plch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`).join('');
  o.innerHTML=v==='world'?`<div class="nwin"><span class="plball big" style="${plBall({k:'earth'})}"></span><h1>Create your world</h1><p>A world is a shared space for your people: a main island to hang out on, and islands for chat, notes, photos and more.</p><div class="nwl">${kinds}</div></div>`
@@ -4942,16 +4951,19 @@ function tabBtn(k){if(TABV[k])return NAVB[k];const b=B(k.slice(2)),c=S.chats.fin
 
 // the tab bar: its top edge dips into a little well around whichever tab you're on
 const NAVT=16;let navSt=null,navRaf=0;
-function navPath(W,H,n){const T=NAVT;if(!n||n.R<=0)return{bar:`M-2 ${T}H${W+2}V${H+2}H-2Z`,well:''};const{cx,cy,R}=n,s=10,dy=T+s-cy,D=R+s,dx=Math.sqrt(Math.max(0,D*D-dy*dy)),xl=cx-dx,xr=cx+dx,ty=cy+dy*R/D,tl=cx-dx*R/D,tr=cx+dx*R/D,big=ty<cy?1:0,f=v=>v.toFixed(2);
- return{bar:`M-2 ${T}H${f(xl)}A${s} ${s} 0 0 1 ${f(tl)} ${f(ty)}A${f(R)} ${f(R)} 0 ${big} 0 ${f(tr)} ${f(ty)}A${s} ${s} 0 0 1 ${f(xr)} ${T}H${W+2}V${H+2}H-2Z`,well:`<circle class="well" cx="${f(cx)}" cy="${f(cy)}" r="${f(R+1)}" clip-path="url(#navclip)"/>`}}
-function navTarget(){const nv=$('#nav'),b=nv&&nv.querySelector('button.on');if(!b)return{cx:nv?nv.clientWidth/2:0,cy:NAVT+16,R:0};const mid=b.classList.contains('mid');return{cx:b.offsetLeft+b.offsetWidth/2,cy:NAVT+(mid?16:18),R:(mid?27:24)+6}}
-function navDraw(n){const nv=$('#nav');if(!nv)return;let g=$('#navbg');if(!g){nv.insertAdjacentHTML('afterbegin','<svg id="navbg" aria-hidden="true"><defs><clipPath id="navclip"><rect x="-10" y="'+NAVT+'" width="4000" height="400"/></clipPath></defs><g id="navwell"></g><path class="bar"/></svg>');g=$('#navbg')}
- const W=nv.clientWidth,H=nv.clientHeight,p=navPath(W,H,n);g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.querySelector('.bar').setAttribute('d',p.bar);$('#navwell').innerHTML=p.well}
-function navBar(anim){const to=navTarget();cancelAnimationFrame(navRaf);if(!$('#navbg'))navDraw(to);
- if(!anim||!navSt||matchMedia('(prefers-reduced-motion: reduce)').matches){navSt=to;return navDraw(to)}
- const fr=Object.assign({},navSt),t0=performance.now(),from0=fr.R<=0?Object.assign({},to,{R:0}):fr,ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
- const step=now=>{const k=Math.min(1,(now-t0)/420),e=ease(k);
-  navSt={cx:from0.cx+(to.cx-from0.cx)*e,cy:from0.cy+(to.cy-from0.cy)*e,R:from0.R+(to.R-from0.R)*e};navDraw(navSt);if(k<1)navRaf=requestAnimationFrame(step);else navSt=to};
+function navPath(W,H,L){const T=NAVT,s=8,f=v=>v.toFixed(2);let d=`M-2 ${T}`;
+ L.filter(n=>n&&n.k>.01).sort((a,b)=>a.cx-b.cx).forEach(n=>{const lo=T+n.R+2,cy=lo+(n.cy-lo)*n.k,D=n.R+s,dy=T-s-cy,q=D*D-dy*dy;if(q<=0)return;const dx=Math.sqrt(q),r=n.R/D,big=dy*r>0?1:0;
+  d+=`H${f(n.cx-dx)}A${s} ${s} 0 0 0 ${f(n.cx-dx*r)} ${f(cy+dy*r)}A${f(n.R)} ${f(n.R)} 0 ${big} 1 ${f(n.cx+dx*r)} ${f(cy+dy*r)}A${s} ${s} 0 0 0 ${f(n.cx+dx)} ${T}`});
+ return{bar:d+`H${W+2}V${H+2}H-2Z`,well:''}}
+function navTarget(){const nv=$('#nav'),b=nv&&nv.querySelector('button.on');if(!b)return null;const mid=b.classList.contains('mid');return{id:b.dataset.v,cx:b.offsetLeft+b.offsetWidth/2,cy:NAVT+(mid?16:18),R:(mid?27:24)+6,k:1}}
+function navDraw(L){const nv=$('#nav');if(!nv)return;let g=$('#navbg');if(!g){nv.insertAdjacentHTML('afterbegin','<svg id="navbg" aria-hidden="true"><path class="bar"/></svg>');g=$('#navbg')}
+ const W=nv.clientWidth,H=nv.clientHeight,p=navPath(W,H,L);g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.querySelector('.bar').setAttribute('d',p.bar)}
+// switching tabs: the old circle sinks back into the bar while the new one pops up
+function navBar(anim){const to=navTarget(),old=navSt;cancelAnimationFrame(navRaf);
+ if(!anim||!old||!to||old.id===to.id||matchMedia('(prefers-reduced-motion: reduce)').matches){navSt=to;return navDraw([to])}
+ const nv=$('#nav'),ob=nv.querySelector(`button[data-v="${old.id}"]`);if(ob)old.cx=ob.offsetLeft+ob.offsetWidth/2;
+ const t0=performance.now(),out=t=>1-(1-t)**3,pop=t=>{const c=1.7;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
+ const step=now=>{const k=Math.min(1,(now-t0)/320);navDraw([Object.assign({},old,{k:1-out(Math.min(1,k*1.4))}),Object.assign({},to,{k:pop(k)})]);if(k<1)navRaf=requestAnimationFrame(step);else{navSt=to;navDraw([to])}};
  navRaf=requestAnimationFrame(step)}
 addEventListener('resize',()=>navBar(false));
 function renderNav(){const t=tabsOf(),cur=document.querySelector('.view.on')?.id.slice(2);$('#nav').innerHTML=tabBtn(t[0])+tabBtn(t[1])+worldBtn()+tabBtn(t[2])+tabBtn(t[3]);
