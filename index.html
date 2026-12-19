@@ -1449,6 +1449,10 @@ nav>button:not(.mid)>svg{transition:top .32s cubic-bezier(.34,1.5,.64,1),backgro
 nav .mid .orb{transition:top .32s cubic-bezier(.34,1.5,.64,1),box-shadow .25s!important}
 #navbg .bar{stroke:rgba(0,0,0,.14)}
 #nowo{bottom:0!important;padding-bottom:calc(var(--navh,84px) + 8px)}
+
+/* no dark flash when tapping on iPhone */
+*{-webkit-tap-highlight-color:transparent}
+nav button,.round,#wdock button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
