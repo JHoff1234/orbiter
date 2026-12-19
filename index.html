@@ -1464,6 +1464,10 @@ nav button,.round,#wdock button{-webkit-touch-callout:none;-webkit-user-select:n
 #nowo .nwback{display:block;margin:0 0 10px;color:var(--acc,#005FCC);font-weight:600;background:none;border:0;padding:6px 0;font-size:16px}
 #nowo .nwjf input{width:100%;box-sizing:border-box;margin-bottom:12px}
 #nowo .nwsm{font-size:14px;margin-top:14px}
+
+/* five equal columns no matter how long a label is, so the middle button sits dead centre */
+nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#navbg{left:0!important;right:0!important;width:100%!important}
 </style>
 </head>
 <body>
@@ -4991,6 +4995,9 @@ function navBar(anim){const to=navTarget(),old=navSt;cancelAnimationFrame(navRaf
  const step=now=>{const k=Math.min(1,(now-t0)/320);navDraw([Object.assign({},old,{k:1-out(Math.min(1,k*1.4))}),Object.assign({},to,{k:pop(k)})]);if(k<1)navRaf=requestAnimationFrame(step);else{navSt=to;navDraw([to])}};
  navRaf=requestAnimationFrame(step)}
 addEventListener('resize',()=>navBar(false));
+// redraw the bar whenever it changes size (iPhones settle the screen size after opening), so the middle bump stays centred
+if(window.ResizeObserver){let rw=0;new ResizeObserver(()=>{const n=$('#nav');if(!n||n.clientWidth===rw)return;rw=n.clientWidth;navBar(false)}).observe(document.documentElement);setTimeout(()=>{const n=$('#nav');n&&new ResizeObserver(()=>navBar(false)).observe(n)},0)}
+window.visualViewport&&visualViewport.addEventListener('resize',()=>navBar(false));addEventListener('pageshow',()=>navBar(false));document.fonts&&document.fonts.ready.then(()=>navBar(false));
 function renderNav(){const t=tabsOf(),cur=document.querySelector('.view.on')?.id.slice(2);$('#nav').innerHTML=tabBtn(t[0])+tabBtn(t[1])+worldBtn()+tabBtn(t[2])+tabBtn(t[3]);
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur));
  if(!t.includes('msg'))$('#nav').insertAdjacentHTML('beforeend','<span id="mdot" hidden></span>');if(!t.includes('daily'))$('#nav').insertAdjacentHTML('beforeend','<span id="ddot" hidden></span>');navSt=null;navBar(false)}
