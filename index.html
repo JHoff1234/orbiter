@@ -1457,6 +1457,13 @@ nav button,.round,#wdock button{-webkit-touch-callout:none;-webkit-user-select:n
 /* stay below the iPhone status bar so top buttons can always be tapped */
 #app{margin-top:env(safe-area-inset-top,0px)!important;height:calc(100% - env(safe-area-inset-top,0px))!important}
 .wtop{padding-top:12px!important}
+
+/* first screen: join or create a map */
+.nwk .nwki{width:46px;height:46px;flex:none;border-radius:14px;background:var(--acc2,#EAF2FF);display:grid;place-items:center}.nwk .nwki svg{width:24px;height:24px;fill:none;stroke:var(--acc,#005FCC);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nwk b{display:block;font-size:17px}.nwk small{display:block;color:var(--mute,#6C6C70);font-size:14px;line-height:1.35;margin-top:2px}
+#nowo .nwback{display:block;margin:0 0 10px;color:var(--acc,#005FCC);font-weight:600;background:none;border:0;padding:6px 0;font-size:16px}
+#nowo .nwjf input{width:100%;box-sizing:border-box;margin-bottom:12px}
+#nowo .nwsm{font-size:14px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -2058,7 +2065,7 @@ function personEl(m,x,y){
  el.style.left=x*Z+'px';el.style.top=y*Z+'px';el.style.zIndex=Math.round(y);
  el.onpointerdown=()=>{clearTimeout(el._lp);el._lp=setTimeout(()=>{el.classList.add('peek');el._peek=1},330)};
  el.onpointerup=el.onpointercancel=el.onpointerleave=()=>{clearTimeout(el._lp);if(el._peek)setTimeout(()=>el.classList.remove('peek'),1600)};
- el.onclick=e=>{e.stopPropagation();if(dragged)return;if(el._peek){el._peek=0;return}if(m.f&&m.id!=='me'){select(null);return openDM(m.id)}select(sel===m.id?null:m.id)};
+ el.onclick=e=>{e.stopPropagation();if(dragged)return;if(el._peek){el._peek=0;return}if(m.f&&m.id!=='me'){select(null);return openDM(m.id)}if(m.id==='me'){select(null);return editProfile()}select(sel===m.id?null:m.id)};
  return el;
 }
 function select(id){
@@ -2951,7 +2958,7 @@ const invName=()=>NPD&&NPD.name?NPD.name:NOWORLD?'your new world':wn();
 function invite(){
  sheet(`<h2>Invite a friend</h2><p class="mute">Have them scan this with their phone camera, or send them the link. They join ${esc(invName())} once you're friends.</p>
  <div class="row"><button class="btn" id="icopy">Copy link</button>${navigator.share?'<button class="btn alt" id="ishare">Share</button>':''}<button class="btn alt" id="iprev">See what they'll see</button></div>
- <div class="qrcard"><div class="qrbox" id="qrbox"><span class="mute">Making your code…</span></div><div class="qrname">${av(me)}<b>${esc(invName())}</b><small>${window.CLOUD?'Scan to join':'Invite code 7Q2K'}</small></div></div>
+ <div class="qrcard"><div class="qrbox" id="qrbox"><span class="mute">Making your code…</span></div><div class="qrname">${av(me)}<b>${esc(invName())}</b><small>${window.CLOUD&&CLOUD.wid()?'Invite code '+CLOUD.wid():window.CLOUD?'Scan to join':'Invite code 7Q2K'}</small></div></div>
 ${window.CLOUD?(NOWORLD?'<p class="mute" style="margin-top:14px">Make your world first, then invite friends to it.</p>':''):`<p class="mute" style="margin:14px 0 6px">Prototype: see what happens when a friend says yes.${SOLO?'':` ${esc(wn())} has room for 10 people to live here.`}</p><button class="btn alt" id="simjoin" style="width:100%">Simulate a friend joining</button>${SOLO?`<p class="invcnt" id="invcnt" role="status">${invCount()}</p>`:''}`}`);
  $('#iprev').onclick=()=>{closeSheet();openLanding()};
  $('#icopy').onclick=()=>navigator.clipboard?.writeText(invUrl()).then(()=>toast('Invite link copied'),()=>toast('Copy is blocked here'));
@@ -3347,7 +3354,7 @@ function islandEdit(id){const p=plOf(id),b=B(id);if(!p||!b)return;let lc=p.lc||n
 /* ---------- moons (two people) and suns (big groups) ---------- */
 const WK=PLANET?(PLANET.kind||'planet'):'earth';
 const PARTNER=WK==='moon'?((PLANET.who||[])[0]||null):null;
-const WKN={planet:['Planet','A world for one group, like a trip or a friend group.'],moon:['Moon','Just two of you. Built for couples, best friends, siblings, anyone close.'],sun:['Sun','For big groups: teams, clubs, classes, work. Announcements, teams and polls built in.']};
+const WKN={planet:['Planet','For one group, like a trip or a friend group.'],moon:['Moon','Just two of you. Built for couples, best friends, siblings, anyone close.'],sun:['Sun','For big groups: teams, clubs, classes, work. Announcements, teams and polls built in.']};
 const RELS=['Best friends','Siblings','Roommates','Other','Couple'],PURP=['Team','Club','Class','Work','Party','Other'];
 Object.assign(PK,{dq:{n:'Daily question',art:'dq',d:'One question a day. See their answer once you answer'},an:{n:'Announcements',art:'an',d:'Posts everyone should see, with who has seen them'},tm:{n:'Teams',art:'tm',d:'Split the group into teams and keep score'}});
 Object.assign(AIC,{dq:'M5 5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2M12 15h.01',an:'M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zM16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',tm:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2 6 5'});
@@ -3706,7 +3713,7 @@ function openMusic(b){const P=bdOf(b.id,{songs:[]});const L=P.songs.slice().sort
 /* ---------- Daily: one board for everyone in this world. Draw, add text and photos. Clears at midnight ---------- */
 const DBW=1000,DBH=1400,DSZ=[['Thin',6],['Medium',14],['Thick',30]];
 let dTool='pen',dCol=null,dSz=14,dLive=null,dDrag=null,dKey=null;
-const dWorld=()=>NOWORLD?'Create world':S.wname||(PLANET?PLANET.name:'Your world');
+const dWorld=()=>NOWORLD?'Get started':S.wname||(PLANET?PLANET.name:'Your world');
 const dWho=()=>friendsList().filter(m=>!m.hidden);
 function dBoard(){if(dKey){const W=S.wb=S.wb||{};return W[dKey]=W[dKey]||{items:[]}}let b=S.dboard;if(!b||b.day!==today()){b=S.dboard={day:today(),items:[],sim:0};if(!FRESH)dSeed(b);save()}return b}
 function doodle(kind,cx,cy,s){const P=[],pts=(f,n)=>{const a=[];for(let i=0;i<=n;i++)a.push(f(i/n));return a},T=Math.PI*2;
@@ -4904,9 +4911,19 @@ function badgeSVG(sz){const b=S.badge||{k:'flag'},f=flagN(S.flag||DFLAG),c3=f.c3
 function noWorldUI(v){let o=$('#nowo');if(!o){o=document.createElement('section');o.id='nowo';$('#app').appendChild(o)}const nav=$('#nav');o.style.setProperty('--navh',(nav?nav.offsetHeight:84)+'px');
  const nm={msg:'Messages',settings:'Notes',daily:'Board',photos:'Photos',profile:'your profile'}[v]||((document.querySelector(`nav [data-v="${v}"]`)||{}).textContent||'this').trim();
  const kinds=['planet','moon','sun'].map(k=>`<button class="nwk" data-nwk="${k}"><span class="plball" style="${plBall({k:k==='planet'?'earth':k})}"></span><span class="grow"><b>${WKN[k][0]}</b><small>${WKN[k][1]}</small></span><svg class="plch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`).join('');
- o.innerHTML=v==='world'?`<div class="nwin"><span class="plball big" style="${plBall({k:'earth'})}"></span><h1>Create your world</h1><p>A world is a shared space for your people: a main island to hang out on, and islands for chat, notes, photos and more.</p><div class="nwl">${kinds}</div></div>`
-  :`<div class="nwin sm"><div class="nwico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h1>Create a world to use ${esc(nm)}</h1><p>Everything here lives inside a world. Make one, then invite your people.</p><button class="btn" id="nwgo">Create world</button></div>`;
- o.querySelectorAll('[data-nwk]').forEach(b=>b.onclick=()=>newPlanet(b.dataset.nwk));const g=$('#nwgo');if(g)g.onclick=()=>show('world')}
+ const ICJ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l4 4-4 4M14 12H4"/></svg>',ICC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',CH='<svg class="plch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+ const step=noWorldUI.step||'start';
+ o.innerHTML=v==='world'&&step==='start'?`<div class="nwin"><span class="plball big" style="${plBall({k:'earth'})}"></span><h1>Join or create a map</h1><p>A map is like a group chat you can do a ton of stuff in. Chat, make plans, share photos, play games and see where everyone is hanging out.</p><div class="nwl"><button class="nwk" id="nwjoin"><span class="nwki">${ICJ}</span><span class="grow"><b>Join a map</b><small>A friend sent you an invite link or code</small></span>${CH}</button><button class="nwk" id="nwmake"><span class="nwki">${ICC}</span><span class="grow"><b>Create a map</b><small>Start one for your friends, then invite them</small></span>${CH}</button></div></div>`
+  :v==='world'&&step==='join'?`<div class="nwin"><button class="linkb nwback" id="nwback">‹ Back</button><h1>Join a map</h1><p>Paste the invite link your friend sent you, or type their invite code.</p><form id="nwjf" class="nwjf"><input type="text" id="nwjin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Invite link or code" aria-label="Invite link or code"><button class="btn" id="nwjgo" style="width:100%">Join</button></form><p class="mute nwsm">Opening the link on your phone joins too. Codes are under the QR code on your friend's Invite screen.</p></div>`
+  :v==='world'?`<div class="nwin"><button class="linkb nwback" id="nwback">‹ Back</button><h1>Create a map</h1><p>Pick the kind that fits your group. Each one gets a main island to hang out on, plus islands for chat, plans, photos and games.</p><div class="nwl">${kinds}</div></div>`
+  :`<div class="nwin sm"><div class="nwico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h1>Join or create a map to use ${esc(nm)}</h1><p>Everything here happens inside a map, your group's shared space.</p><button class="btn" id="nwgo">Get started</button></div>`;
+ o.querySelectorAll('[data-nwk]').forEach(b=>b.onclick=()=>newPlanet(b.dataset.nwk));const g=$('#nwgo');if(g)g.onclick=()=>{noWorldUI.step='start';show('world')};
+ const go=st=>{noWorldUI.step=st;noWorldUI('world');o.scrollTop=0;const f=o.querySelector('input,button');f&&f.focus()};
+ if($('#nwjoin'))$('#nwjoin').onclick=()=>go('join');if($('#nwmake'))$('#nwmake').onclick=()=>go('make');if($('#nwback'))$('#nwback').onclick=()=>go('start');
+ if($('#nwjf'))$('#nwjf').onsubmit=e=>{e.preventDefault();const t=$('#nwjin').value.trim();if(!t)return toast('Paste the link or type the code');
+  let c=t;try{const u=new URL(t);c=u.searchParams.get('join')||''}catch(x){}c=c.replace(/[^a-z0-9]/gi,'');
+  if(!c)return toast('That link doesn\'t have an invite in it');if(!window.CLOUD)return toast('Joining needs the online version of the app');
+  location.href=location.pathname+'?join='+encodeURIComponent(c)}}
 function worldBtn(){return `<button data-v="world" class="mid" aria-label="${NOWORLD?'Create world':esc(dWorld())+', your world'}"><span class="orb wb${NOWORLD?' nwp':''}">${NOWORLD?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>':badgeSVG(54)}</span><span class="wbl">${esc(dWorld())}</span></button>`}
 function openBadge(){const b=Object.assign({k:'flag'},S.badge||{}),u=Object.assign({mode:'world'},S.ui||{});
  const K=[['flag','Flag'],['emblem','Emblem'],['logo','Logo'],['pic','Picture']];
