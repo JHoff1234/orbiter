@@ -1,0 +1,52 @@
+rules_version = '2';
+// The Empire: who can read and change what
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isMember(w) { return signedIn() && me() in get(/databases/$(db)/documents/worlds/$(w)).data.members; }
+
+    // your own account: only you
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+
+    match /worlds/{w} {
+      allow read: if signedIn() && me() in resource.data.members;
+      allow create: if signedIn() && request.resource.data.owner == me() && request.resource.data.members == [me()];
+      allow update: if signedIn() && (
+        // members can rename the world or change its look
+        (me() in resource.data.members && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['p']))
+        // someone with the invite link can add themselves, and nobody else
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+            && request.resource.data.members.hasAll(resource.data.members)
+            && request.resource.data.members.toSet().difference(resource.data.members.toSet()).hasOnly([me()])
+            && request.resource.data.members.size() <= 60)
+        // a member can leave
+        || (me() in resource.data.members
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+            && request.resource.data.members.toSet() == resource.data.members.toSet().difference([me()].toSet()))
+      );
+
+      // each person's card (name, picture, where they are): everyone in the world reads, only you write yours
+      match /members/{uid} {
+        allow read: if isMember(w);
+        allow write: if isMember(w) && me() == uid;
+      }
+      // shared things: islands, chats, plans, photos
+      match /state/{doc} { allow read, write: if isMember(w); }
+      match /items/{doc} { allow read, write: if isMember(w); }
+      // game results: everyone reads, you only post your own
+      match /scores/{doc} {
+        allow read: if isMember(w);
+        allow write: if isMember(w) && request.resource.data.u == me() && doc.matches('.*_' + me());
+      }
+      // direct messages: only the two people in them
+      match /dm/{doc} {
+        allow read, delete: if isMember(w) && me() in resource.data.u;
+        allow create: if isMember(w) && me() in request.resource.data.u && request.resource.data.u.size() == 2;
+        allow update: if isMember(w) && me() in resource.data.u && request.resource.data.u == resource.data.u;
+      }
+    }
+  }
+}
