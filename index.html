@@ -5082,7 +5082,7 @@ function cloudRefresh(ks){try{
  const v=document.querySelector('.view.on')?.id.slice(2);if(R[v]&&!typing)R[v]();
  if(curRoom&&$('#room').classList.contains('on'))reopenRoom();
  }catch(e){console.warn(e)}}
-function cloudChats(){const pc=(S.chats||[]).find(c=>c.id==='pl');if(!pc)return;const w=new Set(pc.who||[]);['me',...MEMBERS.filter(m=>m.f).map(m=>m.id)].forEach(i=>w.add(i));if(w.size!==(pc.who||[]).length){pc.who=[...w];save()}}
+function cloudChats(){const real=new Set(['me',...(CLOUD.members||[]).map(m=>m.id),...MEMBERS.filter(m=>m.f&&m.id.length>=20).map(m=>m.id)]);let ch=0;(S.chats||[]).forEach(c=>{if(!Array.isArray(c.who))return;const w=c.who.filter(i=>real.has(i));if(c.id==='pl')real.forEach(i=>{if(!w.includes(i))w.push(i)});if(w.length!==c.who.length||w.some((x,i)=>x!==c.who[i])){c.who=w;ch=1}});if(ch)save()}
 if(window.CLOUD){CLOUD.attach({S:()=>S,toast,look:()=>me.look,refresh:ks=>{cloudChats();cloudRefresh(ks)},addMember:m=>{if(!MEMBERS.includes(m))MEMBERS.push(m);FRIENDS.add(m.id);if(PLANET&&!(PLANET.who||[]).includes(m.id))PLANET.who=[...(PLANET.who||[]),m.id];cloudChats()}});cloudChats();if(CLOUD.newUser||!S.me.pic||!S.me.username)setTimeout(()=>editProfile(true),600);else if(CLOUD.wid()&&localStorage.getItem('realm-invnext')===CLOUD.wid()){localStorage.removeItem('realm-invnext');setTimeout(invite,900)}}
 }
 </script>
