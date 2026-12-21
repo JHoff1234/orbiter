@@ -5174,7 +5174,9 @@ if(window.CLOUD){CLOUD.attach({S:()=>S,toast,look:()=>me.look,refresh:ks=>{cloud
 (function(){
 // Paste your Firebase web config here (Project settings > Your apps > Web app). It is safe to be public.
 const FB_CONFIG={apiKey:"AIzaSyDUf93SnBVnepKNETydGcRKYbBN_A2-rOs",authDomain:"orbiter-38bc1.firebaseapp.com",projectId:"orbiter-38bc1",storageBucket:"orbiter-38bc1.firebasestorage.app",messagingSenderId:"758379796303",appId:"1:758379796303:web:63ef64e2169563465c173a"};
-const TST=window.REALM_FB_TEST,CFG=TST?TST.config:FB_CONFIG;
+// App Check: paste your reCAPTCHA v3 SITE key here (Firebase console > App Check > Apps > your web app). The site key is public; never put the SECRET key here.
+const APPCHECK_KEY='';
+const TST=window.REALM_FB_TEST,CFG=TST?TST.config:FB_CONFIG,AC=!!APPCHECK_KEY&&!TST;
 let started=0;
 const runApp=()=>{if(started)return;started=1;const s=document.createElement('script');s.textContent=document.getElementById('appjs').textContent;document.body.appendChild(s)};
 if(!CFG){runApp();return}
@@ -5381,8 +5383,11 @@ const api={
  async newWorld(p){await makeWorld(p)},
  wid:()=>wid,
 };
-load(BASE+'firebase-app-compat.js').then(()=>Promise.all([load(BASE+'firebase-auth-compat.js'),load(BASE+'firebase-firestore-compat.js')])).then(()=>{
- fb=firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();
+load(BASE+'firebase-app-compat.js').then(()=>Promise.all([load(BASE+'firebase-auth-compat.js'),load(BASE+'firebase-firestore-compat.js'),AC?load(BASE+'firebase-app-check-compat.js').catch(()=>{}):0])).then(()=>{
+ fb=firebase.initializeApp(CFG);
+ // proves requests come from this app, so others can't use your project with a copied config
+ if(AC&&firebase.appCheck){try{firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(APPCHECK_KEY),true)}catch(e){console.warn('App Check',e)}}
+ auth=firebase.auth();db=firebase.firestore();
  if(TST&&TST.emu){auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true});db.useEmulator('127.0.0.1',8080)}
  busy('Loading…');
  const off=auth.onAuthStateChanged(user=>{off();if(user)boot(user).catch(e=>{console.error(e);overlay(`<h1>Couldn't open your world</h1><p>${esc(e.message||'Check your connection and try again.')}</p><button class="cgo" onclick="location.reload()">Try again</button>`)});else showAuth(joinId()?'up':'in')});
