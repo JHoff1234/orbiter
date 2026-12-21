@@ -1501,7 +1501,8 @@ nav .tadd svg rect{fill:none}
 .pfpick{position:relative;display:inline-block;cursor:pointer}.pfpick i{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;border:3px solid var(--card,#fff)}.pfpick i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}.pfpick.need{animation:pfp 1.6s ease-in-out 2}@keyframes pfp{50%{transform:scale(1.06)}}
 </style>
 <style id="skin26">
-#map{background:radial-gradient(120% 80% at 50% 42%,#F3F9FE 0,#DDEDF9 55%,#CFE4F5 100%)!important}
+#map{background:radial-gradient(ellipse 78% 46% at 50% 50%,#BFDDF5 0,#CFE5F7 38%,#E6F1FB 68%,#F6F9FD 88%,#F9FBFE 100%)!important}
+#v-world{background:#F9FBFE}
 #v-world .wtop{background:transparent!important;border-bottom:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #v-world .wtop .round,.wtop #bell{background:rgba(255,255,255,.72)!important;box-shadow:0 0 0 .5px rgba(120,90,80,.22),0 2px 6px rgba(0,0,0,.05)!important}
 #wdock{left:16px!important;right:16px!important;justify-content:space-around;border-radius:24px!important;padding:6px!important;background:rgba(255,255,255,.82)!important;box-shadow:0 10px 28px rgba(60,110,160,.16),0 0 0 .5px rgba(0,0,0,.06)!important}
@@ -1519,6 +1520,13 @@ nav .tadd svg rect{fill:none}
 #wdock .dkim,#wdock .round>svg,#wdock #wsetb.dk1>svg{width:22px!important;height:22px!important;margin:0!important;flex:none}
 #wdock .dkim{transform:scale(1.25)}
 #wdock .round[data-cap]::after,#wdock #wsetb.dk1[data-cap]::after{font-size:10.5px!important;line-height:1!important;font-weight:600!important}
+#wdock{top:auto;width:304px!important;max-width:calc(100% - 24px);height:52px!important;box-sizing:border-box;padding:4px!important;gap:0!important;border-radius:26px!important;background:rgba(255,255,255,.86)!important;box-shadow:0 6px 18px rgba(70,120,170,.14),0 0 0 .5px rgba(30,60,90,.08)!important}
+#wdock .round,#wdock #wsetb.dk1{flex:1 1 0!important;min-width:44px!important;height:44px!important;padding:0 2px!important;border-radius:22px!important}
+#wdock .dkim,#wdock .round>svg,#wdock #wsetb.dk1>svg{width:21px!important;height:21px!important}
+#wdock .round>svg,#wdock #wsetb.dk1>svg{stroke-width:1.5!important}
+#wdock #home.here{background:rgba(100,160,230,.16)!important}
+#wdock .round[data-cap]::after,#wdock #wsetb.dk1[data-cap]::after{font-size:10px!important;font-weight:500!important;color:#2C2C2E!important}
+body:has(#v-world.on) .toast{top:calc(env(safe-area-inset-top,0px) + 70px)!important;padding:8px 14px!important;font-size:14px!important}
 </style>
 </head>
 <body>
@@ -2286,6 +2294,7 @@ uniform vec2 res;uniform float R;uniform mat3 rot;uniform sampler2D tex;uniform 
 float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float landH(vec3 g){vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7))*1.6;return n3(wg*1.25)*.62+n3(wg*3.1+7.)*.28+n3(g*11.)*.1;}
 void main(){
  vec2 q=gl_FragCoord.xy-res*.5;q.y=-q.y;
  float r=length(q)/R;
@@ -2295,7 +2304,8 @@ void main(){
  float th=acos(clamp(g.z,-1.,1.)),ph=atan(g.y,g.x);
  float d=th/tmax*.5;
  vec2 uv=vec2(.5)+d*vec2(cos(ph),sin(ph));
- vec3 sea=mix(seaC,seaC*.92,smoothstep(.5,1.4,d));
+ vec3 Ls=normalize(vec3(-.5,-.62,.7));float dif=max(dot(n,Ls),0.);
+ vec3 sea=mix(seaC*vec3(.78,.88,.99),seaC*1.04,smoothstep(.05,.95,dif));
  vec3 col=sea;
  vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7))*1.6;
  float l=n3(wg*1.25)*.62+n3(wg*3.1+7.)*.28+n3(g*11.)*.1;
@@ -2304,16 +2314,19 @@ void main(){
  vec3 lc=mix(landC,landC*vec3(.86,.93,.84),smoothstep(.45,.7,bio));
  lc=mix(lc,mix(landC,vec3(.55,.72,.5),.55),smoothstep(.62,.8,wet)*.8);
  lc=mix(lc,landC*1.06,smoothstep(.7,.85,1.-bio)*.5);
- lc=mix(lc,mix(lc,vec3(.62,.66,.6),.5),smoothstep(.62,.66,v)*.6);
+ vec3 Lw=rot*Ls;float hill=clamp((l-landH(normalize(g+Lw*.014)))*30.,-1.,1.);
+ lc*=1.+(hill*.10+smoothstep(.6,.75,v)*.05)*smoothstep(.556,.59,v);
  lc=mix(lc,vec3(.97,.98,1.),cold*.85);
  lc=mix(lc,edgeC,(1.-smoothstep(.006,.02,v-.552))*.95);
  float lake=smoothstep(.70,.72,n3(g*8.+5.))*smoothstep(.6,.64,v);
  col=mix(sea,lc,smoothstep(.548,.556,v));col=mix(col,seaC*1.04,lake);
  col=mix(col,edgeC*.97,(1.-smoothstep(.0,.007,abs(v-.552)))*.9*far);
  if(d<.5){vec3 t=ready>.5?mix(texture2D(tex,uv).rgb,seaC,hide):seaC;col=mix(t,col,smoothstep(.44,.5,d));}
- float lit=.9+.14*max(dot(n,normalize(vec3(-.45,-.55,.75))),0.);
- col*=lit;
- col=mix(col,vec3(.86,.94,1.),pow(1.-n.z,2.2)*.45);
+ float m=smoothstep(.548,.556,v)*(1.-lake);
+ col*=mix(.9,1.04,dif);
+ col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),24.)*.09*(1.-m);
+ col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),6.)*.03;
+ col=mix(col,vec3(.9,.96,1.),pow(1.-n.z,3.)*.45);
  gl_FragColor=vec4(col,1.);}`));
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 'link';
   gl.useProgram(pr);
@@ -2328,7 +2341,7 @@ void main(){
 }
 // paint the island map into the globe's texture (once)
 // the sea around the islands matches the app's grey, with a hint of the planet's colour
-function seaGrey(){return mixH(LOOK.sea||'#C9E4F5','#8CC6EC',.42)}
+function seaGrey(){return mixH(LOOK.sea||'#BFDDF2','#A3CFEE',.3)}
 function glTex(){
  if(!GL.ok||GL.loading)return;GL.loading=1;
  const TS=GL.gl.getParameter(GL.gl.MAX_TEXTURE_SIZE)>=4096?4096:2048;
@@ -3663,7 +3676,7 @@ function addChooser(){endPlace();setTimeout(()=>tip('add'),400);const row=k=>{co
 function startPlace(k){placing=k;mapEl.classList.add('placing');let bar=$('#placebar');if(!bar){bar=document.createElement('div');bar.id='placebar';bar.setAttribute('role','status');$('#v-world').appendChild(bar)}
  bar.innerHTML=BLANK?`<span>Tap the ${WK==='sun'?'sky':'sea'} where the new island should go</span><button id="placeany">Anywhere</button><button id="placeno">Cancel</button>`:`<span>Tap the island to place your ${PK[k].n.toLowerCase()}</span><button id="placeno">Cancel</button>`;$('#placeno').onclick=endPlace;if($('#placeany'))$('#placeany').onclick=()=>{const[x,y]=isleSpot();addIsle(x,y)};if(iEdit){iEdit=false;mapEl.classList.remove('isedit')}flyHome()}
 function addIsle(x,y){const k=placing,g=k==='gm'?placeGm:null,gn=g&&(GAMES.find(z=>z[0]===g)||[])[1],n=(S.placed||[]).filter(p=>p.kind===k&&(!g||p.game===g)).length,name=(gn||PK[k].n)+(n?' '+(n+1):''),p={id:'u'+Date.now().toString(36),kind:k,name,x,y};if(g)p.game=g;placeGm=null;
- (S.placed=S.placed||[]).push(p);syncPlaced();save();endPlace();redrawIsles();feedAdd('me',`added a new ${PK[k].n.toLowerCase()} island`,{});toast(`${name} island added. Tap it to open`)}
+ (S.placed=S.placed||[]).push(p);syncPlaced();save();endPlace();redrawIsles();feedAdd('me',`added a new ${PK[k].n.toLowerCase()} island`,{});toast(`${name} island added`)}
 function endPlace(){placing=null;mapEl.classList.remove('placing');$('#placebar')?.remove()}
 function placeAt(e){if(artF()<.5)return toast('Zoom in a little first');const r=$('#art').getBoundingClientRect(),mx=Math.round((e.clientX-r.left)/r.width*MW),my=Math.round((e.clientY-r.top)/r.height*MH),d=Math.hypot(mx-C.x,my-C.y);
  if(BLANK){const bad=isleBad(mx,my);if(bad)return toast(bad);return addIsle(mx,my+TDY)}
@@ -4312,7 +4325,7 @@ for(const th in ACCENT){const c=ISLC[th]||ISLC.kingdom;PAL[th]=Object.assign({},
 // Apple-style flat map: pale water, soft land, white tiles
 const APPLE=true;
 const APL={kingdom:{land:'#D3E6C5',edge:'#BCD5AC',tree:['#A3CA8F','#94BF80']},office:{land:'#DDE4E8',edge:'#C6D0D6',tree:['#A9CB98','#9ABF88']},beach:{land:'#EFE4C8',edge:'#DDCDA6',tree:['#A9CF95','#9AC487']},jungle:{land:'#C8E0B6',edge:'#AECB99',tree:['#8DBE77','#7FB168']}};
-const LOOKS={earth:{n:'Earth',land:'#9ED47F',edge:'#F1E5C4',sea:'#C9E4F5',tree:['#A3CA8F','#94BF80']},forest:{n:'Forest',land:'#B9D7A2',edge:'#9DC384',sea:'#CFE3E8',tree:['#5E9C5C','#4E8A50']},desert:{n:'Desert',land:'#EBD9AE',edge:'#D9C08B',sea:'#CFE6EE',tree:['#C9B577','#BBA66A']},autumn:{n:'Autumn',land:'#EAD7B4',edge:'#D7BE92',sea:'#D9E5EE',tree:['#E39B4F','#D2763C']},snow:{n:'Snow',land:'#F5F7FA',edge:'#DDE4EC',sea:'#C7DAEA',tree:['#8FB3A2','#7FA393']},ocean:{n:'Ocean',land:'#CBE6C0',edge:'#ADD3A0',sea:'#A3D3EE',tree:['#7DBE8A','#6DB07B']},mars:{n:'Red rock',land:'#E8B99E',edge:'#D59D7E',sea:'#F2DDD0',tree:['#C9805E','#B86F50']},moon:{n:'Moon',land:'#ECEDF1',edge:'#C9CDD6',sea:'#D3D8E0',tree:['#B9BEC9','#A9AEBA']},sun:{n:'Sun',land:'#FFE7A8',edge:'#F2B64C',sea:'#FFD27A',tree:['#F5B04A','#EE9B36']},lava:{n:'Lava',land:'#4A3A36',edge:'#2E2422',sea:'#F06A32',tree:['#2E2422','#3B2E2A']}};
+const LOOKS={earth:{n:'Earth',land:'#A6DDB2',edge:'#F2E4C0',sea:'#BFDDF2',tree:['#A3CA8F','#94BF80']},forest:{n:'Forest',land:'#B9D7A2',edge:'#9DC384',sea:'#CFE3E8',tree:['#5E9C5C','#4E8A50']},desert:{n:'Desert',land:'#EBD9AE',edge:'#D9C08B',sea:'#CFE6EE',tree:['#C9B577','#BBA66A']},autumn:{n:'Autumn',land:'#EAD7B4',edge:'#D7BE92',sea:'#D9E5EE',tree:['#E39B4F','#D2763C']},snow:{n:'Snow',land:'#F5F7FA',edge:'#DDE4EC',sea:'#C7DAEA',tree:['#8FB3A2','#7FA393']},ocean:{n:'Ocean',land:'#CBE6C0',edge:'#ADD3A0',sea:'#A3D3EE',tree:['#7DBE8A','#6DB07B']},mars:{n:'Red rock',land:'#E8B99E',edge:'#D59D7E',sea:'#F2DDD0',tree:['#C9805E','#B86F50']},moon:{n:'Moon',land:'#ECEDF1',edge:'#C9CDD6',sea:'#D3D8E0',tree:['#B9BEC9','#A9AEBA']},sun:{n:'Sun',land:'#FFE7A8',edge:'#F2B64C',sea:'#FFD27A',tree:['#F5B04A','#EE9B36']},lava:{n:'Lava',land:'#4A3A36',edge:'#2E2422',sea:'#F06A32',tree:['#2E2422','#3B2E2A']}};
 const shadeHex=(h,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.substr(i,2),16)*(1+k))))).map(v=>v.toString(16).padStart(2,'0')).join('');
 const lookFrom=L=>{L=L||{};const b=LOOKS[L.k]||LOOKS.earth;return Object.assign({},b,L.land?{land:L.land,edge:shadeHex(L.land,-.1)}:{},L.sea?{sea:L.sea}:{})};
 const LOOK=lookFrom(S.look);
@@ -4738,6 +4751,10 @@ function dockBtns(){const v=$('#v-world');if(!v)return;let d=$('#wdock');if(!d){
  ['wsetb','addb','home','planetb'].forEach(id=>{const b=$('#'+id);if(b&&b.parentElement!==d)d.appendChild(b)});
  const w=$('#wsetb');if(w&&!w.classList.contains('dk1'))w.classList.add('dk1')}
 setInterval(dockBtns,1000);
+// keep the small map bar just under the globe, above the tab bar
+function dockPos(){const d=$('#wdock'),v=$('#v-world');if(!d||!v||!mapEl.clientHeight)return;const vr=v.getBoundingClientRect(),mr=mapEl.getBoundingClientRect(),h=mapEl.clientHeight,R=(GL.ok&&BLANK?fitZ()*HALF/TM:h*.3);
+ let t=mr.top-vr.top+h/2+R+14;const nav=$('nav'),lim=(nav?Math.min(nav.getBoundingClientRect().top,mr.bottom):mr.bottom)-vr.top-12-52;t=Math.max(0,Math.min(t,lim));d.style.setProperty('top',t.toFixed(0)+'px','important');d.style.setProperty('bottom','auto','important')}
+setInterval(dockPos,500);addEventListener('resize',dockPos);
 setInterval(()=>{const h=$('#wdock #home');if(h)h.classList.toggle('here',typeof atHome==='function'&&atHome())},400);
 function renderPlanetBtn(){if($('#planetb'))return;const b=document.createElement('button');b.id='planetb';b.className='round';b.setAttribute('aria-label','Planets');
  b.dataset.cap='Planets';b.innerHTML='<img class="dkim" src="isl/planets.webp" alt="" draggable="false">';
