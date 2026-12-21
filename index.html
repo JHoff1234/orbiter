@@ -1501,7 +1501,7 @@ nav .tadd svg rect{fill:none}
 .pfpick{position:relative;display:inline-block;cursor:pointer}.pfpick i{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;border:3px solid var(--card,#fff)}.pfpick i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}.pfpick.need{animation:pfp 1.6s ease-in-out 2}@keyframes pfp{50%{transform:scale(1.06)}}
 </style>
 <style id="skin26">
-#map{background:radial-gradient(ellipse 60% 34% at 50% 47%,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 70%),var(--bg2,#F2F2F7)!important}
+#map{background:radial-gradient(circle at 50% 50%,rgba(90,200,255,.22) 0,rgba(90,200,255,.08) 38%,rgba(90,200,255,0) 60%),var(--bg2,#F2F2F7)!important}
 #v-world{background:var(--bg2,#F2F2F7)}
 #v-world .wtop{background:transparent!important;border-bottom:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #v-world .wtop .round,.wtop #bell{background:rgba(255,255,255,.72)!important;box-shadow:0 0 0 .5px rgba(120,90,80,.22),0 2px 6px rgba(0,0,0,.05)!important}
@@ -1511,7 +1511,7 @@ nav .tadd svg rect{fill:none}
 #wdock #home.here{background:rgba(120,170,230,.18)!important}
 #wdock .round,#wdock #wsetb.dk1{flex:1;max-width:96px;border-radius:18px!important}
 #wdock .round[data-cap]::after,#wdock #wsetb.dk1[data-cap]::after{font-size:12px!important;color:#1C1C1E!important}
-.ilab.icon b,.ilab.home b{font-weight:600!important;font-size:13px!important;color:#111!important;text-shadow:0 0 5px rgba(255,255,255,.85)!important;max-width:96px}
+.ilab.icon b,.ilab.home b{font-weight:800!important;font-size:13.5px!important;color:#111!important;text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,0 0 6px rgba(255,255,255,.9)!important;max-width:100px}
 #map.gon .ilab.home{display:none!important}
 #wdock .dkim{width:34px!important;height:34px!important;margin:-3px 0!important}#wdock .round>svg,#wdock #wsetb.dk1>svg{width:26px!important;height:26px!important;object-fit:contain;display:block}
 #wdock .round,#wdock #wsetb.dk1{gap:4px!important}
@@ -1543,6 +1543,7 @@ body.bdedit #sheet{max-height:calc(100% - 250px)!important}
 .wtop #wsetb.tset::after{display:none!important;content:none!important}
 .wtop #wsetb.tset svg{width:21px!important;height:21px!important;stroke:#1C1C1E!important;fill:none!important;stroke-width:1.9!important;margin:0!important}
 #wdock{width:232px!important}
+#gisl .clay{filter:drop-shadow(0 3px 4px rgba(0,70,140,.25))}#gisl .hubd{filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
 </style>
 </head>
 <body>
@@ -2314,14 +2315,14 @@ float landH(vec3 g){vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7)
 void main(){
  vec2 q=gl_FragCoord.xy-res*.5;q.y=-q.y;
  float r=length(q)/R;
- if(r>1.){vec2 s=vec2(q.x/(R*.62),(q.y-R*1.07)/(R*.055));float sh=exp(-dot(s,s)*1.2)*.26;vec2 s2=vec2(q.x/(R*.85),(q.y-R*1.09)/(R*.13));sh+=exp(-dot(s2,s2)*1.4)*.08;float g=exp(-(r-1.)*R/(R*.03+3.))*.35;gl_FragColor=vec4(mix(vec3(.12,.2,.32),vec3(1.),g/(g+sh+1e-4)),clamp(sh+g,0.,1.));return;}
+ if(r>1.){vec2 s=vec2(q.x/(R*.62),(q.y-R*1.07)/(R*.055));float sh=exp(-dot(s,s)*1.2)*.18;float g=exp(-(r-1.)*R/(R*.03+3.))*.35;float hl=exp(-(r-1.)*R/(R*.09+6.))*.5;float tot=sh+g+hl+1e-4;vec3 c=(vec3(.12,.25,.42)*sh+vec3(1.)*g+vec3(.42,.8,1.)*hl)/tot;gl_FragColor=vec4(c,clamp(tot,0.,1.));return;}
  vec3 n=vec3(q/R,sqrt(1.-r*r));
  vec3 g=rot*n;
  float th=acos(clamp(g.z,-1.,1.)),ph=atan(g.y,g.x);
  float d=th/tmax*.5;
  vec2 uv=vec2(.5)+d*vec2(cos(ph),sin(ph));
  vec3 Ls=normalize(vec3(-.5,-.62,.7));float dif=max(dot(n,Ls),0.);
- vec3 sea=mix(seaC*vec3(.78,.88,.99),seaC*1.04,smoothstep(.05,.95,dif));
+ vec3 sea=mix(seaC*vec3(.42,.6,.95),min(seaC*1.12+vec3(.0,.06,.04),vec3(1.)),smoothstep(.0,.95,dif));
  vec3 col=sea;
  vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7))*1.6;
  float l=n3(wg*1.25)*.62+n3(wg*3.1+7.)*.28+n3(g*11.)*.1;
@@ -2333,7 +2334,7 @@ void main(){
  vec3 Lw=rot*Ls;float hill=clamp((l-landH(normalize(g+Lw*.014)))*30.,-1.,1.);
  lc*=1.+(hill*.10+smoothstep(.6,.75,v)*.05)*smoothstep(.556,.59,v);
  lc=mix(lc,vec3(.97,.98,1.),cold*.85);
- lc=mix(lc,edgeC,(1.-smoothstep(.006,.02,v-.552))*.95);
+ lc=mix(lc,edgeC,(1.-smoothstep(.01,.03,v-.552))*.95);
  float lake=smoothstep(.70,.72,n3(g*8.+5.))*smoothstep(.6,.64,v);
  col=mix(sea,lc,smoothstep(.548,.556,v));col=mix(col,sea*1.03,lake);
  col=mix(col,edgeC*.97,(1.-smoothstep(.0,.007,abs(v-.552)))*.9*far);
@@ -2342,7 +2343,7 @@ void main(){
  col*=mix(.9,1.04,dif);
  col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),24.)*.09*(1.-m);
  col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),6.)*.03;
- col=mix(col,vec3(.9,.96,1.),pow(1.-n.z,3.)*.45);
+ col=mix(col,vec3(.75,.93,1.),pow(1.-n.z,3.)*.5);
  gl_FragColor=vec4(col,1.);}`));
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 'link';
   gl.useProgram(pr);
@@ -2357,7 +2358,7 @@ void main(){
 }
 // paint the island map into the globe's texture (once)
 // the sea around the islands matches the app's grey, with a hint of the planet's colour
-function seaGrey(){return mixH(LOOK.sea||'#BFDDF2','#A3CFEE',.3)}
+function seaGrey(){return LOOK.sea||'#2FB2EE'}
 function glTex(){
  if(!GL.ok||GL.loading)return;GL.loading=1;
  const TS=GL.gl.getParameter(GL.gl.MAX_TEXTURE_SIZE)>=4096?4096:2048;
@@ -2419,6 +2420,9 @@ function gIsles(){const g=$('#gisl');if(!g)return;const f=artF(),u=gOv(),L=BLANK
   return[w/2+(M[0]*v[0]+M[1]*v[1]+M[2]*v[2])*R,h/2+(M[3]*v[0]+M[4]*v[1]+M[5]*v[2])*R,M[6]*v[0]+M[7]*v[1]+M[8]*v[2]]};
  const sh0=0,shad=(x,y,z,r)=>blob(x+r*.06,y+r*.16,z,r*1.04,'rgba(20,50,90,.16)','none',0),blob=(x,y,z,r,fill,edge,sw)=>{const a=Math.atan2(y-h/2,x-w/2)*180/Math.PI,sq=Math.max(.25,z);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r*sq).toFixed(1)}" ry="${r.toFixed(1)}" transform="rotate(${a.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${fill}" stroke="${edge}" stroke-width="${sw}"/>`};
  const sun=WK==='sun',base=(APL[S.theme]||APL.kingdom),shore='#FBF0DC',dock=sun?'#E9D2A6':'#FFF7E8';
+ const clay=(x,y,r,seed)=>{let s=7;for(const ch of String(seed))s=(s*31+ch.charCodeAt(0))%9973;const n=8,P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2+s*.01,k=.9+.16*Math.sin(s*.37+i*2.1)+.08*Math.cos(s*.11+i*3.7);P.push([Math.cos(a)*r*k,Math.sin(a)*r*.7*k])}
+  const path=(dx,dy,sc)=>{const Q=P.map(([px,py])=>[x+px*sc+dx,y+py*sc+dy]);let d=`M${((Q[n-1][0]+Q[0][0])/2).toFixed(1)} ${((Q[n-1][1]+Q[0][1])/2).toFixed(1)}`;for(let i=0;i<n;i++){const a=Q[i],b=Q[(i+1)%n];d+=`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}`}return d+'Z'};
+  return `<g class="clay"><path d="${path(0,r*.17,1.03)}" fill="#E3BC5C"/><path d="${path(0,r*.07,1.04)}" fill="#F8E39A"/><path d="${path(0,0,.93)}" fill="#7ED43A"/><path d="${path(-r*.1,-r*.09,.66)}" fill="#A8EC62" opacity=".6"/></g>`};
  const cnt={home:0},isl=items.map(it=>[it.p.id,it.x,it.y]),mem={},list={home:[]};Object.keys(pos).sort((a,c)=>a==='me'?-1:c==='me'?1:a<c?-1:1).forEach(id=>{const m=MEMBERS.find(x=>x.id===id);if(!m||m.hidden||!pos[id])return;const[px,py]=pos[id];let best='home';if(Math.hypot(px-C.x,py-C.y)>(typeof HOME_L!=='undefined'?HOME_L:1100)+200){let bd=IR*1.8;best=null;isl.forEach(([iid,ix,iy])=>{const d=Math.hypot(px-ix,py-iy);if(d<bd){bd=d;best=iid}})}if(!best)return;cnt[best]=(cnt[best]||0)+1;mem[id]=best;(list[best]=list[best]||[]).push(id)});const ISP={};
  const pw=Math.max(20,Math.min(28,R*.13)),pins=(x,y,ids)=>{if(!ids||!ids.length)return '';const L=[...ids].sort((a,b)=>(a==='me')-(b==='me')),sh=L.slice(-5),gap=pw*.78;let o='';sh.forEach((id,i)=>{const m=MEMBERS.find(z=>z.id===id);if(!m)return;const px=x+(i-(sh.length-1)/2)*gap,ph=pw*4/3;o+=`<g transform="translate(${(px-pw/2).toFixed(1)} ${(y-ph).toFixed(1)})" class="gpin">${pinSVG(pcol(m),pIni(m),pw,pOn(m))}</g>`});if(L.length>5)o+=`<text x="${(x+(sh.length/2)*gap+4).toFixed(1)}" y="${(y-pw*.6).toFixed(1)}" font-size="${(pw*.55).toFixed(1)}" font-weight="700" fill="#3A3A3C" font-family="-apple-system,system-ui,sans-serif">+${L.length-5}</text>`;return o};
  const badge=(x,y,r,n)=>{if(!n)return '';const br=Math.max(10,r*.26),t=n>99?'99+':String(n);return `<g class="gbadge"><circle cx="${(x+r*.72).toFixed(1)}" cy="${(y-r*.72).toFixed(1)}" r="${(br+1.5).toFixed(1)}" fill="#fff"/><rect x="${(x+r*.72-br-(t.length-1)*br*.32).toFixed(1)}" y="${(y-r*.72-br).toFixed(1)}" width="${(br*2+(t.length-1)*br*.64).toFixed(1)}" height="${(br*2).toFixed(1)}" rx="${br.toFixed(1)}" fill="#FF3B30"/><text x="${(x+r*.72).toFixed(1)}" y="${(y-r*.72).toFixed(1)}" dy=".36em" text-anchor="middle" font-size="${(br*1.15).toFixed(1)}" font-weight="700" fill="#fff" font-family="-apple-system,Inter,system-ui,sans-serif">${t}</text></g>`};let badges='';
@@ -2426,9 +2430,9 @@ function gIsles(){const g=$('#gisl');if(!g)return;const f=artF(),u=gOv(),L=BLANK
  items.forEach(it=>{const n=10,P=[];for(let i=0;i<=n;i++){const t=i/n;P.push(proj(C.x+(it.x-C.x)*t,C.y+(it.y-C.y)*t))}
   if(P[n][2]<.05)return;docks+=`<path d="M${P.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="${dock}" stroke-width="${Math.max(2,(1-q)*62*Z+q*R*.028).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const[x,y,z]=P[n],b=B(it.p.id),land=it.p.lc||(sun?'#C9B6A3':(APL[isTh(it.p.id)]||base).land),ic=b&&(AIC[b.art]||AIC.villa),s2=rIs*.78/12;
-  ISP[it.p.id]=[x,y,rIs,z];out+=`<g class="gi" data-gi="${it.p.id}" role="button" aria-label="${esc(b?tName(b)[0]:'Island')}">${(()=>{const S2=Math.max(34,rIs*1.7),h=S2/2,u=ISI[it.p.kind],c=tileCol(it.p.kind,bcOf(it.p.id));return `<rect x="${(x-h).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${S2.toFixed(1)}" height="${S2.toFixed(1)}" rx="${(S2*.23).toFixed(1)}" fill="${c}" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))"/>`+(u?`<image href="isl/g/${u}.webp" x="${(x-h).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${S2.toFixed(1)}" height="${S2.toFixed(1)}"/>`:ic?`<g transform="translate(${(x-12*s2).toFixed(1)} ${(y-12*s2).toFixed(1)}) scale(${s2.toFixed(3)})"><path d="${ic}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`:'')})()}</g>`;badges+=pins(x,y-Math.max(34,rIs*1.7)/2+3,list[it.p.id])});
- const[hx,hy,hz]=proj(C.x,C.y);ISP.home=[hx,hy,rHome,hz];const home=hz>.05?`${shad(hx,hy,hz,rHome*1.08)}${blob(hx,hy,hz,rHome*1.08,shore,'rgba(0,0,0,.06)',1)}${blob(hx,hy,hz,rHome,shadeC(sun?'#E8C27A':base.land,-.06),shadeC(sun?'#E8C27A':base.land,-.2),1.4)}${(S.badge||{}).k==='pic'&&(S.badge||{}).src?blob(hx,hy,hz,rHome*.34,'#FCF1E1',shadeC('#F3E3C6',-.05),1):''}`:'';
- gLogo(hx,hy,rHome*((S.badge||{}).k==='pic'&&(S.badge||{}).src?(.3+.2*q):.52),hz);const hb=hz>.05?pins(hx,hy-rHome*.5,list.home):'';g.innerHTML=docks+home+out+(f<.5?badges+hb:'');g.dataset.on=1;g.style.opacity=1;GIS={isl:ISP,mem,list,few}}
+  ISP[it.p.id]=[x,y,rIs,z];out+=`<g class="gi" data-gi="${it.p.id}" role="button" aria-label="${esc(b?tName(b)[0]:'Island')}">${clay(x,y+Math.max(34,rIs*1.7)*.24,Math.max(34,rIs*1.7)*1.08,it.p.id)}${(()=>{const S2=Math.max(34,rIs*1.7),h=S2/2,u=ISI[it.p.kind],c=tileCol(it.p.kind,bcOf(it.p.id));return `<rect x="${(x-h).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${S2.toFixed(1)}" height="${S2.toFixed(1)}" rx="${(S2*.23).toFixed(1)}" fill="${c}" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))"/>`+(u?`<image href="isl/g/${u}.webp" x="${(x-h).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${S2.toFixed(1)}" height="${S2.toFixed(1)}"/>`:ic?`<g transform="translate(${(x-12*s2).toFixed(1)} ${(y-12*s2).toFixed(1)}) scale(${s2.toFixed(3)})"><path d="${ic}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`:'')})()}</g>`;badges+=pins(x,y-Math.max(34,rIs*1.7)/2+3,list[it.p.id])});
+ const[hx,hy,hz]=proj(C.x,C.y);ISP.home=[hx,hy,rHome,hz];const BG0=S.badge||{},isPic=BG0.k==='pic'&&BG0.src,home=hz>.05?`${clay(hx,hy+rHome*.14,rHome*1.5,'home')}${isPic?'':`<circle class="hubd" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(rHome*.66).toFixed(1)}" fill="${BG0.bg||'#B3122A'}" stroke="rgba(255,255,255,.28)" stroke-width="${Math.max(1.5,rHome*.06).toFixed(1)}"/>`}`:'';
+ gLogo(hx,hy,rHome*((S.badge||{}).k==='pic'&&(S.badge||{}).src?(.3+.2*q):.4),hz);const hb=hz>.05?pins(hx,hy-rHome*.6,list.home):'';g.innerHTML=docks+home+out+(f<.5?badges+hb:'');g.dataset.on=1;g.style.opacity=1;GIS={isl:ISP,mem,list,few}}
 // zoomed all the way out: your other planets float around this one
 function orbitUI(){if(!GL.ok||typeof PLANETS==='undefined')return;let o=$('#orbit');
  const w=mapEl.clientWidth,h=mapEl.clientHeight,R=Rpx(),mr=mapEl.getBoundingClientRect(),hb=$('.wtop'),bt=$('#planetb')||$('#bell'),top=(hb?hb.getBoundingClientRect().bottom-mr.top:90)+50,bot=(bt?bt.getBoundingClientRect().top-mr.top:h-100)-56,f=Math.max(0,Math.min(1,(zMin()*1.4-Z)/(zMin()*.35)));
@@ -4354,7 +4358,7 @@ for(const th in ACCENT){const c=ISLC[th]||ISLC.kingdom;PAL[th]=Object.assign({},
 // Apple-style flat map: pale water, soft land, white tiles
 const APPLE=true;
 const APL={kingdom:{land:'#D3E6C5',edge:'#BCD5AC',tree:['#A3CA8F','#94BF80']},office:{land:'#DDE4E8',edge:'#C6D0D6',tree:['#A9CB98','#9ABF88']},beach:{land:'#EFE4C8',edge:'#DDCDA6',tree:['#A9CF95','#9AC487']},jungle:{land:'#C8E0B6',edge:'#AECB99',tree:['#8DBE77','#7FB168']}};
-const LOOKS={earth:{n:'Earth',land:'#A6DDB2',edge:'#F2E4C0',sea:'#BFDDF2',tree:['#A3CA8F','#94BF80']},forest:{n:'Forest',land:'#B9D7A2',edge:'#9DC384',sea:'#CFE3E8',tree:['#5E9C5C','#4E8A50']},desert:{n:'Desert',land:'#EBD9AE',edge:'#D9C08B',sea:'#CFE6EE',tree:['#C9B577','#BBA66A']},autumn:{n:'Autumn',land:'#EAD7B4',edge:'#D7BE92',sea:'#D9E5EE',tree:['#E39B4F','#D2763C']},snow:{n:'Snow',land:'#F5F7FA',edge:'#DDE4EC',sea:'#C7DAEA',tree:['#8FB3A2','#7FA393']},ocean:{n:'Ocean',land:'#CBE6C0',edge:'#ADD3A0',sea:'#A3D3EE',tree:['#7DBE8A','#6DB07B']},mars:{n:'Red rock',land:'#E8B99E',edge:'#D59D7E',sea:'#F2DDD0',tree:['#C9805E','#B86F50']},moon:{n:'Moon',land:'#ECEDF1',edge:'#C9CDD6',sea:'#D3D8E0',tree:['#B9BEC9','#A9AEBA']},sun:{n:'Sun',land:'#FFE7A8',edge:'#F2B64C',sea:'#FFD27A',tree:['#F5B04A','#EE9B36']},lava:{n:'Lava',land:'#4A3A36',edge:'#2E2422',sea:'#F06A32',tree:['#2E2422','#3B2E2A']}};
+const LOOKS={earth:{n:'Earth',land:'#84D63E',edge:'#F6DF8A',sea:'#2FB2EE',tree:['#A3CA8F','#94BF80']},forest:{n:'Forest',land:'#B9D7A2',edge:'#9DC384',sea:'#CFE3E8',tree:['#5E9C5C','#4E8A50']},desert:{n:'Desert',land:'#EBD9AE',edge:'#D9C08B',sea:'#CFE6EE',tree:['#C9B577','#BBA66A']},autumn:{n:'Autumn',land:'#EAD7B4',edge:'#D7BE92',sea:'#D9E5EE',tree:['#E39B4F','#D2763C']},snow:{n:'Snow',land:'#F5F7FA',edge:'#DDE4EC',sea:'#C7DAEA',tree:['#8FB3A2','#7FA393']},ocean:{n:'Ocean',land:'#CBE6C0',edge:'#ADD3A0',sea:'#A3D3EE',tree:['#7DBE8A','#6DB07B']},mars:{n:'Red rock',land:'#E8B99E',edge:'#D59D7E',sea:'#F2DDD0',tree:['#C9805E','#B86F50']},moon:{n:'Moon',land:'#ECEDF1',edge:'#C9CDD6',sea:'#D3D8E0',tree:['#B9BEC9','#A9AEBA']},sun:{n:'Sun',land:'#FFE7A8',edge:'#F2B64C',sea:'#FFD27A',tree:['#F5B04A','#EE9B36']},lava:{n:'Lava',land:'#4A3A36',edge:'#2E2422',sea:'#F06A32',tree:['#2E2422','#3B2E2A']}};
 const shadeHex=(h,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.substr(i,2),16)*(1+k))))).map(v=>v.toString(16).padStart(2,'0')).join('');
 const lookFrom=L=>{L=L||{};const b=LOOKS[L.k]||LOOKS.earth;return Object.assign({},b,L.land?{land:L.land,edge:shadeHex(L.land,-.1)}:{},L.sea?{sea:L.sea}:{})};
 const LOOK=lookFrom(S.look);
