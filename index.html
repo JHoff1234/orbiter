@@ -5386,7 +5386,9 @@ const api={
 load(BASE+'firebase-app-compat.js').then(()=>Promise.all([load(BASE+'firebase-auth-compat.js'),load(BASE+'firebase-firestore-compat.js'),AC?load(BASE+'firebase-app-check-compat.js').catch(()=>{}):0])).then(()=>{
  fb=firebase.initializeApp(CFG);
  // proves requests come from this app, so others can't use your project with a copied config
- if(AC&&firebase.appCheck){try{firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true)}catch(e){console.warn('App Check',e)}}
+ if(AC&&firebase.appCheck){try{firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true);
+  // if the check fails, say why once, so it can be fixed (it doesn't block anything until enforcement is on)
+  setTimeout(()=>firebase.appCheck().getToken().then(()=>{lsSet('realm-acerr','')}).catch(e=>{const m=String(e&&(e.code||e.message)||e).slice(0,160);console.warn('App Check',e);if(lsGet('realm-acerr')!==m){lsSet('realm-acerr',m);setTimeout(()=>{if(typeof toast==='function')toast('Security check failed: '+m)},4000)}}),3000)}catch(e){console.warn('App Check',e)}}
  auth=firebase.auth();db=firebase.firestore();
  if(TST&&TST.emu){auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true});db.useEmulator('127.0.0.1',8080)}
  busy('Loading…');
