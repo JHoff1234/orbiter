@@ -1494,6 +1494,7 @@ nav .tadd svg rect{fill:none}
 .ilab.icon .ilu{top:-6px;right:-6px}
 .ieprev{background:var(--bg2,#F2F2F7)!important}
 #map.gon .ilab.icon .itile{display:none}#map.gon .ilab.icon{gap:0}
+.ilab.icon{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .invcode{text-align:center;background:var(--card,#fff);border-radius:16px;padding:12px;margin:6px 0 12px}.invcode small{display:block;color:var(--mute);font-size:13px}.invcode b{font:600 17px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;word-break:break-all;user-select:all;-webkit-user-select:all}.invbt{display:flex;gap:10px}.invbt .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}.invbt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pfpick{position:relative;display:inline-block;cursor:pointer}.pfpick i{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;border:3px solid var(--card,#fff)}.pfpick i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}.pfpick.need{animation:pfp 1.6s ease-in-out 2}@keyframes pfp{50%{transform:scale(1.06)}}
 </style>
@@ -2457,9 +2458,17 @@ window.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.poin
  else{cam.x=down.cx-dx;cam.y=down.cy-dy;clampCam()}});
 const up=e=>{pts.delete(e.pointerId);if(pinch){if(!pts.size){pinch=null;setTimeout(()=>dragged=false,0)}return}if(!down)return;if(performance.now()-down.t>90)cam.vx=cam.vy=0;down=null;mapEl.classList.remove('drag');setTimeout(()=>dragged=false,0)};
 window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+// which island is under a point: its name label, or its tile on the planet
+function isleAt(e){const l=e.target.closest&&e.target.closest('.ilab[data-ib]');if(l)return l.dataset.ib;if(e.target.closest&&e.target.closest('button'))return null;let hit=null,bd=1e9;document.querySelectorAll('#gisl .gi').forEach(g=>{const r=(g.querySelector('rect')||g).getBoundingClientRect();if(!(r.width>0&&e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8))return;const d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);if(d<bd){bd=d;hit=g}});return hit?hit.dataset.gi:null}
+// hold an island to change how it looks
+{let ht=0,hx=0,hy=0,held=0;const stop=()=>{clearTimeout(ht);ht=0};
+ mapEl.addEventListener('pointerdown',e=>{stop();held=0;if(iEdit||placing||e.button>0)return;const id=isleAt(e);if(!id||!plOf(id))return;hx=e.clientX;hy=e.clientY;ht=setTimeout(()=>{ht=0;held=1;navigator.vibrate&&navigator.vibrate(10);down=null;islandEdit(id)},480)},true);
+ window.addEventListener('pointermove',e=>{if(ht&&Math.hypot(e.clientX-hx,e.clientY-hy)>8)stop()});['pointerup','pointercancel'].forEach(k=>window.addEventListener(k,stop));
+ mapEl.addEventListener('click',e=>{if(held){held=0;e.stopPropagation();e.preventDefault()}},true);
+ mapEl.addEventListener('contextmenu',e=>{if(isleAt(e))e.preventDefault()})}
 mapEl.addEventListener('click',e=>{
  // islands are their icons: a tap on one opens it, at any zoom
- if(!dragged&&!placing&&!e.target.closest('button')){const hit=[...document.querySelectorAll('#gisl .gi')].find(g=>{const r=(g.querySelector('rect')||g).getBoundingClientRect();return r.width>0&&e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8});if(hit){e.stopPropagation();return isleTap(hit.dataset.gi)}}
+ if(!dragged&&!placing&&!e.target.closest('button')){const id=isleAt(e);if(id){e.stopPropagation();return isleTap(id)}}
  if(dragged||iEdit)return;if(placing){e.stopPropagation();return placeAt(e)}$('#hint').style.opacity=0;
  let bEl=e.target.closest('[data-b]'),hEl=e.target.closest('[data-h]');if(artF()<.5)bEl=hEl=null;
  if(artF()>=.5){const sk=e.target.closest('[data-stk]');if(sk){const[bid,i]=sk.dataset.stk.split('|'),x=stkOf(bid)[+i];if(x){const w=x.by==='me'?'You':(M(x.by)||me).name;toast(`${w} stuck ${STK[x.k][0].toLowerCase()} here ${ago(x.t)}`)}return}if(e.target.closest('[data-flag]')){select(null);return openBadge()}if(e.target.closest('[data-ji]')){select(null);return openJoke()}}
@@ -3330,7 +3339,7 @@ const plOf=id=>(S.placed||[]).find(p=>p.id===id);
 const ihash=id=>{let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return h};
 function isleSpot(skip){for(const r of ISL_R){const n=Math.floor(2*Math.PI*r/1400),off=r===ISL_R[1]?Math.PI/n:0;for(let i=0;i<n;i++){const a=-Math.PI/2+off+i/n*2*Math.PI,x=Math.round(C.x+Math.cos(a)*r),y=Math.round(C.y+Math.sin(a)*r);if(!isleBad(x,y,skip))return[x,y+TDY]}}return[C.x,C.y+ISL_R[2]+TDY]}
 function isleBad(x,y,skip){const d=Math.hypot(x-C.x,y-C.y);if(d<HOME_L+IR+170)return 'Too close to the main island';if(x<IR+160||y<IR+160||x>MW-IR-160||y>MH-IR-160)return 'Too close to the edge of the world';
- if((S.placed||[]).some(p=>p.id!==skip&&Math.hypot(p.x-x,p.y-TDY-y)<IR*2+200))return 'Too close to another island';return ''}
+ if((S.placed||[]).some(p=>p.id!==skip&&Math.hypot(p.x-x,p.y-TDY-y)<1400))return 'Too close to another island';return ''}
 function sunSea(){let o='',t=97;const r=()=>{t=(t*16807)%2147483647;return t/2147483647};
  o+=`<defs><radialGradient id="sunglow" cx="${C.x}" cy="${C.y}" r="${MW*.5}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3C9"/><stop offset=".35" stop-color="#FFE29A" stop-opacity=".7"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient></defs><rect width="${MW}" height="${MH}" fill="url(#sunglow)"/>`;
  for(let i=0;i<340;i++){const x=r()*MW,y=r()*MH,rr=50+r()*170;o+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rr.toFixed(0)}" fill="${r()<.5?'#FFE6A6':'#FBC25E'}" opacity="${(.18+r()*.3).toFixed(2)}"/>`}return o}
