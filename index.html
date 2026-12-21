@@ -1501,8 +1501,8 @@ nav .tadd svg rect{fill:none}
 .pfpick{position:relative;display:inline-block;cursor:pointer}.pfpick i{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;border:3px solid var(--card,#fff)}.pfpick i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}.pfpick.need{animation:pfp 1.6s ease-in-out 2}@keyframes pfp{50%{transform:scale(1.06)}}
 </style>
 <style id="skin26">
-#map{background:radial-gradient(ellipse 78% 46% at 50% 50%,#BFDDF5 0,#CFE5F7 38%,#E6F1FB 68%,#F6F9FD 88%,#F9FBFE 100%)!important}
-#v-world{background:#F9FBFE}
+#map{background:radial-gradient(ellipse 70% 42% at 50% 47%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 70%),var(--bg2,#F2F2F7)!important}
+#v-world{background:var(--bg2,#F2F2F7)}
 #v-world .wtop{background:transparent!important;border-bottom:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #v-world .wtop .round,.wtop #bell{background:rgba(255,255,255,.72)!important;box-shadow:0 0 0 .5px rgba(120,90,80,.22),0 2px 6px rgba(0,0,0,.05)!important}
 #wdock{left:16px!important;right:16px!important;justify-content:space-around;border-radius:24px!important;padding:6px!important;background:rgba(255,255,255,.82)!important;box-shadow:0 10px 28px rgba(60,110,160,.16),0 0 0 .5px rgba(0,0,0,.06)!important}
@@ -1527,6 +1527,13 @@ nav .tadd svg rect{fill:none}
 #wdock #home.here{background:rgba(100,160,230,.16)!important}
 #wdock .round[data-cap]::after,#wdock #wsetb.dk1[data-cap]::after{font-size:10px!important;font-weight:500!important;color:#2C2C2E!important}
 body:has(#v-world.on) .toast{top:calc(env(safe-area-inset-top,0px) + 70px)!important;padding:8px 14px!important;font-size:14px!important}
+#sheet .flsw button,#sheet .fcust{width:36px!important;height:36px!important;min-width:36px!important;min-height:0!important;max-height:36px!important;aspect-ratio:1/1;border-radius:50%!important;padding:0!important;flex:0 0 36px!important}
+#bdbig{position:fixed;left:50%;z-index:60;transform:translate(-50%,0) scale(.6);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .2s,top .25s;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+#bdbig.on{transform:translate(-50%,0) scale(1);opacity:1}
+#bdbig .bbo{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 14px 30px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.08)}
+#bdbig .bbo>*{width:116px!important;height:116px!important;border-radius:50%;object-fit:cover}
+#bdbig b{font:700 17px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#1C1C1E}
+body.bdedit #sheet{max-height:calc(100% - 250px)!important}
 </style>
 </head>
 <body>
@@ -2298,7 +2305,7 @@ float landH(vec3 g){vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7)
 void main(){
  vec2 q=gl_FragCoord.xy-res*.5;q.y=-q.y;
  float r=length(q)/R;
- if(r>1.){float g=exp(-(r-1.)*R/(R*.08+8.))*.9;gl_FragColor=vec4(.78,.89,.98,g*.55);return;}
+ if(r>1.){vec2 s=vec2(q.x/(R*.62),(q.y-R*1.07)/(R*.055));float sh=exp(-dot(s,s)*1.2)*.26;vec2 s2=vec2(q.x/(R*.85),(q.y-R*1.09)/(R*.13));sh+=exp(-dot(s2,s2)*1.4)*.08;float g=exp(-(r-1.)*R/(R*.03+3.))*.35;gl_FragColor=vec4(mix(vec3(.12,.2,.32),vec3(1.),g/(g+sh+1e-4)),clamp(sh+g,0.,1.));return;}
  vec3 n=vec3(q/R,sqrt(1.-r*r));
  vec3 g=rot*n;
  float th=acos(clamp(g.z,-1.,1.)),ph=atan(g.y,g.x);
@@ -2319,9 +2326,9 @@ void main(){
  lc=mix(lc,vec3(.97,.98,1.),cold*.85);
  lc=mix(lc,edgeC,(1.-smoothstep(.006,.02,v-.552))*.95);
  float lake=smoothstep(.70,.72,n3(g*8.+5.))*smoothstep(.6,.64,v);
- col=mix(sea,lc,smoothstep(.548,.556,v));col=mix(col,seaC*1.04,lake);
+ col=mix(sea,lc,smoothstep(.548,.556,v));col=mix(col,sea*1.03,lake);
  col=mix(col,edgeC*.97,(1.-smoothstep(.0,.007,abs(v-.552)))*.9*far);
- if(d<.5){vec3 t=ready>.5?mix(texture2D(tex,uv).rgb,seaC,hide):seaC;col=mix(t,col,smoothstep(.44,.5,d));}
+ if(d<.5){vec3 t=ready>.5?mix(texture2D(tex,uv).rgb,sea,hide):sea;col=mix(t,col,smoothstep(.44,.5,d));}
  float m=smoothstep(.548,.556,v)*(1.-lake);
  col*=mix(.9,1.04,dif);
  col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),24.)*.09*(1.-m);
@@ -4753,7 +4760,7 @@ function dockBtns(){const v=$('#v-world');if(!v)return;let d=$('#wdock');if(!d){
 setInterval(dockBtns,1000);
 // keep the small map bar just under the globe, above the tab bar
 function dockPos(){const d=$('#wdock'),v=$('#v-world');if(!d||!v||!mapEl.clientHeight)return;const vr=v.getBoundingClientRect(),mr=mapEl.getBoundingClientRect(),h=mapEl.clientHeight,R=(GL.ok&&BLANK?fitZ()*HALF/TM:h*.3);
- let t=mr.top-vr.top+h/2+R+14;const nav=$('nav'),lim=(nav?Math.min(nav.getBoundingClientRect().top,mr.bottom):mr.bottom)-vr.top-12-52;t=Math.max(0,Math.min(t,lim));d.style.setProperty('top',t.toFixed(0)+'px','important');d.style.setProperty('bottom','auto','important')}
+ let t=mr.top-vr.top+h/2+R*1.2+6;const nav=$('nav'),lim=(nav?Math.min(nav.getBoundingClientRect().top,mr.bottom):mr.bottom)-vr.top-12-52;t=Math.max(0,Math.min(t,lim));d.style.setProperty('top',t.toFixed(0)+'px','important');d.style.setProperty('bottom','auto','important')}
 setInterval(dockPos,500);addEventListener('resize',dockPos);
 setInterval(()=>{const h=$('#wdock #home');if(h)h.classList.toggle('here',typeof atHome==='function'&&atHome())},400);
 function renderPlanetBtn(){if($('#planetb'))return;const b=document.createElement('button');b.id='planetb';b.className='round';b.setAttribute('aria-label','Planets');
@@ -5037,7 +5044,7 @@ function avgCol(src,cb){const im=new Image();im.onload=()=>{const c=document.cre
 function openBadge(){const b=Object.assign({k:'logo',bg:'#B3122A',fg:'#F2C94C',em:'crown'},S.badge||{}),u=Object.assign({mode:'world'},S.ui||{});if(b.k!=='pic')b.k='logo';
  const sw=(key,cur)=>`<div class="flsw bdsw" role="group" aria-label="${key==='fg'?'Symbol colour':'Background colour'}">${FCOL.map(c=>`<button data-bc="${key}" data-c="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${cur===c}" class="${cur===c?'on':''}"></button>`).join('')}<label class="fcust${FCOL.includes(cur)?'':' on'}" aria-label="Any colour"><input type="color" data-bcc="${key}" value="${cur}"><span></span></label></div>`;
  const draw=()=>{S.badge=b;const sv=badgeSVG(84);
-  $('#bdgb').innerHTML=`<div class="bdgprev"><span class="orb wb big">${sv}</span><b>${esc(dWorld())}</b></div>
+  bigPrev(sv);$('#bdgb').innerHTML=`
   <div class="seg" role="tablist" aria-label="Group picture">${[['logo','Logo'],['pic','Photo']].map(([k,n])=>`<button role="tab" data-bk="${k}" aria-selected="${b.k===k}" class="${b.k===k?'on':''}">${n}</button>`).join('')}</div>
   ${b.k==='logo'?`<h3>Symbol</h3><div class="bdem">${Object.keys(EMB).map(k=>`<button data-bem="${k}" class="${b.em===k?'on':''}" aria-label="${k}" aria-pressed="${b.em===k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EMB[k]}"/></svg></button>`).join('')}</div>
   <h3>Symbol colour</h3>${sw('fg',b.fg)}<h3>Background</h3>${sw('bg',b.bg)}`
@@ -5048,16 +5055,20 @@ function openBadge(){const b=Object.assign({k:'logo',bg:'#B3122A',fg:'#F2C94C',e
   document.querySelectorAll('[data-bk]').forEach(x=>x.onclick=()=>{if(x.dataset.bk==='pic'&&!b.src)return pick();b.k=x.dataset.bk;prev()});
   document.querySelectorAll('[data-bem]').forEach(x=>x.onclick=()=>{b.em=x.dataset.bem;prev()});
   document.querySelectorAll('[data-bc]').forEach(x=>x.onclick=()=>{b[x.dataset.bc]=x.dataset.c;prev()});
-  document.querySelectorAll('[data-bcc]').forEach(x=>{x.oninput=e=>{b[x.dataset.bcc]=e.target.value.toUpperCase();S.badge=b;$('.bdgprev .orb').innerHTML=badgeSVG(84)};x.onchange=()=>prev()});
+  document.querySelectorAll('[data-bcc]').forEach(x=>{x.oninput=e=>{b[x.dataset.bcc]=e.target.value.toUpperCase();S.badge=b;bigPrev(badgeSVG(116))};x.onchange=()=>prev()});
   document.querySelectorAll('[data-um]').forEach(x=>x.onclick=()=>{u.mode=x.dataset.um;if(u.mode==='custom'&&!u.acc)u.acc='#005FCC';prev()});
   document.querySelectorAll('[data-uc]').forEach(x=>x.onclick=()=>{u.acc=x.dataset.uc;prev()});
   if($('#ucc'))$('#ucc').onchange=e=>{u.acc=e.target.value.toUpperCase();prev()};
   if($('#bdpic'))$('#bdpic').onclick=pick;
   $('#bdgo').onclick=()=>{fin();closeSheet();toast('Group picture updated')}};
  const pick=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>shrink(f.files[0],src=>avgCol(src,c=>{b.src=src;b.c=c;b.k='pic';prev()}),240);f.click()};
- const prev=()=>{S.badge=b;S.ui=u;applyUI();draw()};
+ const prev=()=>{S.badge=b;S.ui=u;applyUI();draw();try{renderNav()}catch(e){}};
  const fin=()=>{S.badge=Object.assign({},b);S.ui=u;save();applyUI();renderNav()};
- sheet(`<h2>Group picture</h2><div id="bdgb"></div>`);draw()}
+ sheet(`<h2>Group picture</h2><div id="bdgb"></div>`);document.body.classList.add('bdedit');draw();
+ const tk=setInterval(()=>{const sh=$('#sheet');if(!sh||!sh.classList.contains('on')||!$('#bdgb')){clearInterval(tk);document.body.classList.remove('bdedit');const e=$('#bdbig');if(e){e.classList.remove('on');setTimeout(()=>{if(!document.body.classList.contains('bdedit'))e.remove()},300)}}else placeBig()},250)}
+function bigPrev(sv){let e=$('#bdbig');if(!e){e=document.createElement('div');e.id='bdbig';e.setAttribute('aria-hidden','true');e.innerHTML='<span class="bbo"></span><b></b>';document.body.appendChild(e);requestAnimationFrame(()=>e.classList.add('on'))}
+ e.querySelector('.bbo').innerHTML=sv.replace(/width="\d+" height="\d+"/,'width="116" height="116"').replace(/width:\d+px;height:\d+px/,'width:116px;height:116px');e.querySelector('b').textContent=dWorld();placeBig()}
+function placeBig(){const e=$('#bdbig'),sh=$('#sheet');if(!e||!sh)return;const t=sh.getBoundingClientRect().top,h=e.offsetHeight||170;const hb=$('.wtop'),top0=hb?hb.getBoundingClientRect().bottom:60;e.style.top=Math.max(8,Math.max(top0,(t-h)/2)).toFixed(0)+'px'}
 /* ---------- world settings: one tidy page, opened from the map ---------- */
 const WSI={badge:['#5856D6','M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8Z'],flag:['#D70015','M5 21V4M5 4h11l-2 4 2 4H5'],col:['#FF9500','M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.4-1-2.4 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3ZM7.5 11.5h.01M10 7.5h.01M15 7.5h.01'],theme:['#34C759','M3 20c3-6 6-9 9-9s6 3 9 9M8 9a3 3 0 1 1 6 0'],name:['#8E8E93','M4 20h4L19 9l-4-4L4 16Z'],tabs:['#007AFF','M3 17h18v4H3zM7 19h.01M12 19h.01M17 19h.01M5 3h14v11H5z'],priv:['#636366','M6 10V7a6 6 0 0 1 12 0v3M5 10h14v11H5z'],inv:['#34C759','M15 19c0-2.8-2.7-5-6-5s-6 2.2-6 5M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM19 8v6M16 11h6'],mem:['#007AFF','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2 6 5'],hall:['#FF9500','M4 4h16v12H4zM8 20h8M12 16v4'],king:['#C9A227','M3 19V8l5 4 4-7 4 7 5-4v11Z'],joke:['#30B0C7','M3 16c2-3 5-4 9-4s7 1 9 4c-2 2-5 3-9 3s-7-1-9-3zM12 12V5l4 2'],lore:['#A2845E','M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z']};
 function resetApp(){sheet(`<h2>Reset the app?</h2><p class="mute">Everything is deleted: your friends, islands, planets, moons and suns, messages, photos and settings. You start again with an empty island, just you.</p><button class="btn" id="rsgo" style="width:100%;background:#D70015">Reset everything</button>`);$('#rsgo').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('realm-')&&k!=='realm-reset').forEach(k=>localStorage.removeItem(k));localStorage.setItem('realm-solo','1')}catch(e){}location.reload()}}
