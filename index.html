@@ -1568,6 +1568,7 @@ body.apopen #nav{z-index:61!important}
 #appdr .apt b{font-size:12px;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #appdr .apnew .apic{background:rgba(120,120,128,.14)}#appdr .apnew svg{width:28px!important;height:28px!important;fill:none;stroke:#8E8E93;stroke-width:2;stroke-linecap:round}
 #appdr .apn{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#FF3B30;color:#fff;font:700 12px/20px -apple-system,system-ui,sans-serif;font-style:normal;text-align:center;border:2px solid var(--panel,#fff);box-sizing:content-box}
+#appdr .apic.lt .itile img,#appdr .apic.lt .itile svg{filter:brightness(0);opacity:.82}#appdr .apic .itile{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
 #appdr .apt:active .apic{transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){#appdr,#appsc{transition:none}}
 </style>
@@ -5211,9 +5212,9 @@ function appsDr(open){let d=$('#appdr');if(open===false&&!d)return;if(!d){d=docu
   let y0=null;d.addEventListener('pointerdown',e=>{if(d.querySelector('.apgrid').scrollTop>0&&!e.target.closest('.aphead'))return;y0=e.clientY});d.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;if(dy>0)d.style.transform=`translateY(${dy}px)`});
   const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;d.style.transform='';if(dy>70)appsDr(false)};d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up)}
  const on=open===undefined?!d.classList.contains('on'):open;
- if(on){const L=appsList(),who={};if(typeof GIS!=='undefined'&&GIS&&GIS.mem)Object.entries(GIS.mem).forEach(([id,i])=>{(who[i]=who[i]||[]).push(id)});
+ if(on){const L=appsList(),who={},BG=S.badge||{},lc=(BG.k==='pic'&&BG.c)?BG.c:(BG.bg||'#B3122A'),lt=cRatio(lc,'#FFFFFF')<2;if(typeof GIS!=='undefined'&&GIS&&GIS.mem)Object.entries(GIS.mem).forEach(([id,i])=>{(who[i]=who[i]||[]).push(id)});
   d.innerHTML=`<div class="aphead"><i class="apgrab"></i><div class="aprow"><h2>Apps</h2><button class="ibtn" id="apedit" aria-label="Manage islands"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button><button class="ibtn acc" id="apadd" aria-label="Add an app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><p class="mute">Shared with everyone in ${esc(dWorld())}</p></div>
-  <div class="apgrid">${L.map(p=>{const b=B(p.id),c=S.chats.find(x=>x.b===p.id),n=c?unread(c):0;return `<button class="apt" data-apo="${p.id}"><span class="apic">${isTile(b,bcOf(p.id))}${n?`<i class="apn">${n>99?'99+':n}</i>`:''}</span><b>${esc(short(tName(b)[0],14))}</b></button>`}).join('')}<button class="apt apnew" id="apnew"><span class="apic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Add</b></button></div>`;
+  <div class="apgrid">${L.map(p=>{const b=B(p.id),c=S.chats.find(x=>x.b===p.id),n=c?unread(c):0;return `<button class="apt" data-apo="${p.id}"><span class="apic${lt?' lt':''}">${isTile(b,lc)}${n?`<i class="apn">${n>99?'99+':n}</i>`:''}</span><b>${esc(short(tName(b)[0],14))}</b></button>`}).join('')}<button class="apt apnew" id="apnew"><span class="apic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Add</b></button></div>`;
   const go=id=>{appsDr(false);closeSheet();const v=APPV[id];if(v&&v!=='msg')return show(v);show('world');openBuilding(id)};
   d.querySelectorAll('[data-apo]').forEach(x=>x.onclick=()=>go(x.dataset.apo));
   const add=()=>{appsDr(false);if(!$('#v-world').classList.contains('on'))show('world');addChooser()};$('#apadd').onclick=add;$('#apnew').onclick=add;
