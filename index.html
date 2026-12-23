@@ -1581,6 +1581,20 @@ body.h3on #wdock,body.h3on #gisl,body.h3on #glogo,body.h3on #orbit{display:none!
 .skyb{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;transform:translate(-50%,0);animation:skyf 7s ease-in-out infinite}
 .skyb b{font:800 13.5px -apple-system,system-ui,sans-serif;color:#111;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;white-space:nowrap}
 .skyo{position:relative;display:block;border-radius:50%}
+#h3sky .skyb{animation-duration:9s}
+#h3sky .skyo{width:var(--d)!important;height:var(--d)!important;opacity:1}
+#h3sky .skyo{background:none!important;box-shadow:none!important}#h3sky .skyo::before{content:'';position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,var(--pc) 0,transparent 68%);opacity:.55}
+#h3sky .sk-sun{--pc:#FFC83D}#h3sky .sk-moon{--pc:#B9C6E8}#h3sky .sk-mars{--pc:#F26B3A}#h3sky .sk-saturn{--pc:#E9C27A}
+#h3sky .skya .itile{box-shadow:0 2px 6px rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.9)!important}
+#h3sky .sk-sun .skyo,#h3sky .sk-moon .skyo,#h3sky .sk-mars .skyo,#h3sky .sk-saturn .skyo{background-clip:padding-box}
+#h3sky .skya{position:absolute;padding:0;border:0;background:none;border-radius:50%;transition:transform .15s}
+#h3sky .skya .itile{width:100%!important;height:100%!important;border-radius:50%!important;display:grid!important;box-shadow:0 2px 5px rgba(0,0,0,.22),inset 0 0 0 1.5px rgba(255,255,255,.35)!important}
+#h3sky .skya .itile svg{width:58%;height:58%}
+#h3sky .skya:not(.have) .itile{opacity:.8}
+#h3sky .skya.on::after{content:'';position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#34C759;border:1.5px solid #fff}
+#h3sky .skya:active{transform:scale(.88)}
+#h3sky .skyl{background:none;border:0;padding:2px 6px;font:800 13.5px -apple-system,system-ui,sans-serif;color:#111;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;white-space:nowrap}
+#h3sky .skyo .ring{z-index:2;pointer-events:none;opacity:.8}
 .sk-sun{left:24%;top:4%}.sk-sun .skyo{width:92px;height:92px;background:radial-gradient(circle at 38% 34%,#FFF6B8,#FFD23F 45%,#FF9F1C 100%);box-shadow:0 0 0 8px rgba(255,210,63,.22),0 0 40px 12px rgba(255,170,30,.45)}
 .sk-moon{left:76%;top:0;animation-delay:-2s}.sk-moon .skyo{width:70px;height:70px;background:radial-gradient(circle at 70% 64%,rgba(0,0,0,.12) 0 9%,transparent 10%),radial-gradient(circle at 34% 60%,rgba(0,0,0,.1) 0 7%,transparent 8%),radial-gradient(circle at 52% 30%,rgba(0,0,0,.09) 0 11%,transparent 12%),radial-gradient(circle at 36% 32%,#FFFFFF,#E3E5EA 55%,#B6BAC4);box-shadow:0 0 24px 4px rgba(200,215,255,.55)}
 .sk-mars{left:74%;top:52%;animation-delay:-4s}.sk-mars .skyo{width:58px;height:58px;background:radial-gradient(circle at 62% 66%,rgba(120,30,0,.25) 0 12%,transparent 13%),radial-gradient(circle at 36% 32%,#FFB38A,#F26B3A 50%,#A8321A);box-shadow:0 0 22px 2px rgba(242,107,58,.4)}
@@ -2500,8 +2514,8 @@ const SKYK={talk:['gc','an','po','dq','sh','wr','ht'],plan:['pl','cd','ck','ex',
 const dockOf=()=>{let d=(S.dock||[]).filter(id=>id&&B(id)&&B(id).placed&&plOf(id));if(!S.dock){const L=(S.placed||[]).filter(p=>p.kind!=='lg'&&p.x>0).map(p=>p.id);d=['s_chat','s_notes','s_board','s_album',...L].filter((v,i,a)=>a.indexOf(v)===i&&B(v)&&plOf(v)).slice(0,6)}return d.slice(0,6)};
 const logoCol=()=>{const BG=S.badge||{};return (BG.k==='pic'&&BG.c)?BG.c:(BG.bg||'#B3122A')};
 function openApp(id){closeSheet();const v={s_notes:'settings',s_board:'daily',s_album:'photos'}[id];if(v)return show(v);if(!$('#v-world').classList.contains('on'))show('world');openBuilding(id)}
-let h3W=0;function h3Build(){const v=$('#v-world');if(!v||$('#h3'))return;const d=document.createElement('div');d.id='h3';d.innerHTML=`<div id="h3sky">${SKY.map(([b,c,n])=>`<button class="skyb sk-${b}" data-sky="${c}" aria-label="${n} apps"><span class="skyo">${b==='saturn'?'<i class="ring"></i>':''}</span><b>${n}</b></button>`).join('')}</div><div id="h3pins"></div><div id="h3dock" role="toolbar" aria-label="Your apps"></div>`;v.appendChild(d);
- d.querySelectorAll('[data-sky]').forEach(x=>x.onclick=()=>openLib(x.dataset.sky));
+let h3W=0;function h3Build(){const v=$('#v-world');if(!v||$('#h3'))return;const d=document.createElement('div');d.id='h3';d.innerHTML=`<div id="h3sky"></div><div id="h3pins"></div><div id="h3dock" role="toolbar" aria-label="Your apps"></div>`;v.appendChild(d);
+ $('#h3sky').onclick=e=>{const a=e.target.closest('[data-sa]');if(a){const[c,i]=a.dataset.sa.split('|');const it=libItems(c)[+i];if(it)libApp(it,c);return}const l=e.target.closest('[data-sky]');if(l)openLib(l.dataset.sky)};
  $('#h3pins').onclick=e=>{const p=e.target.closest('[data-pid]');if(!p)return;const id=p.dataset.pid;if(id==='me')return show('profile');openFriend(id)};
  const dk=$('#h3dock');let ht=0,held=0;dk.addEventListener('pointerdown',e=>{const a=e.target.closest('[data-dk]');held=0;if(!a)return;clearTimeout(ht);ht=setTimeout(()=>{held=1;navigator.vibrate&&navigator.vibrate(8);const id=a.dataset.dk,b=B(id);popMenu(a,[{id:'dk_open',t:'Open',ic:'<path d="M7 17 17 7M9 7h8v8"/>',go:()=>openApp(id)},'-',{id:'dk_rm',t:'Remove from home screen',ic:'<path d="M5 12h14"/>',go:()=>{S.dock=dockOf().filter(x=>x!==id);save();h3Draw();toast('Removed. It\'s still on its planet')}}],{title:b?tName(b)[0]:''})},480)});
  ['pointerup','pointerleave','pointercancel'].forEach(k=>dk.addEventListener(k,()=>clearTimeout(ht)));
@@ -2509,7 +2523,12 @@ let h3W=0;function h3Build(){const v=$('#v-world');if(!v||$('#h3'))return;const 
  if(!h3W){h3W=1;addEventListener('resize',()=>{AGc=null;h3Draw()});setInterval(()=>{if($('#v-world').classList.contains('on'))h3Pins()},2500)}}
 function h3Draw(){h3Build();const G=arcGeo(),d=$('#h3');if(!d)return;d.style.setProperty('--tip',G.tip+'px');d.style.setProperty('--dock',G.dock+'px');
  const D=dockOf(),lc=logoCol(),lt=cRatio(lc,'#FFFFFF')<2;$('#h3dock').innerHTML=[...Array(6)].map((_,i)=>{const id=D[i],b=id&&B(id);if(!b)return `<button class="dkadd" aria-label="Add an app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`;const c=S.chats.find(x=>x.b===id),n=c?unread(c):0;return `<button class="dka${lt?' lt':''}" data-dk="${id}" aria-label="${esc(tName(b)[0])}">${isTile(b,lc)}${n?`<i class="apn">${n>99?'99+':n}</i>`:''}</button>`}).join('');
- const sk=$('#h3sky');sk.style.height=Math.max(140,G.tip-40)+'px';h3Pins()}
+ const sk=$('#h3sky');sk.style.height=Math.max(140,G.tip-40)+'px';
+ // each planet is made of its apps: bubbles packed into a ball, like a sunflower head
+ const skyH=Math.max(140,G.tip-40-74),big=Math.max(.62,Math.min(1.1,Math.min(G.w/390,skyH/470)));
+ sk.innerHTML=SKY.map(([bd,c,n])=>{const it=libItems(c),N=it.length,bs=Math.round((bd==='sun'?42:38)*big),k=bs*.54,P=it.map((_,i)=>{const r=k*Math.sqrt(i+.5),t=i*2.39996;return[Math.cos(t)*r,Math.sin(t)*r]}),R=Math.max(...P.map(p=>Math.hypot(p[0],p[1])))+bs/2+2;
+  return `<div class="skyb sk-${bd}" style="--d:${(R*2).toFixed(0)}px"><span class="skyo">${bd==='saturn'?'<i class="ring"></i>':''}${it.map((a,i)=>{const gm=a.g&&GAMES.find(z=>z[0]===a.g),on=a.have&&D.includes(a.have);return `<button class="skya${a.have?' have':''}${on?' on':''}" data-sa="${c}|${i}" style="left:calc(50% + ${P[i][0].toFixed(1)}px - ${bs/2}px);top:calc(50% + ${P[i][1].toFixed(1)}px - ${bs/2}px);width:${bs}px;height:${bs}px" aria-label="${esc(a.n)}">${gm?`<span class="itile" style="--tc:${gm[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`:kTile(a.k,a.have?lc:undefined)}</button>`}).join('')}</span><button class="skyl" data-sky="${c}" aria-label="All ${n} apps">${n}</button></div>`}).join('');
+ h3Pins()}
 function h3Pins(){const P=$('#h3pins');if(!P)return;const G=arcGeo(),L=[MEMBERS.find(m=>m.id==='me'),...dWho()].filter(Boolean),sh=L.slice(0,9),pw=26,gap=32;
  P.innerHTML=sh.map((m,i)=>{const x=G.cx+(i-(sh.length-1)/2)*gap,y=G.cy-Math.sqrt(Math.max(0,G.R*G.R-(x-G.cx)**2)),ang=Math.asin(Math.max(-1,Math.min(1,(x-G.cx)/G.R)))*180/Math.PI;return `<button class="h3p" data-pid="${m.id}" style="left:${(x-pw/2).toFixed(1)}px;top:${(y-pw*4/3+3).toFixed(1)}px;transform:rotate(${ang.toFixed(1)}deg)" aria-label="${esc(m.id==='me'?'You':m.name)}">${pinSVG(pcol(m),pIni(m),pw,pOn(m))}</button>`}).join('')+(L.length>9?`<span class="h3more" style="left:${(G.cx+(sh.length/2)*gap).toFixed(0)}px;top:${(G.tip-26).toFixed(0)}px">+${L.length-9}</span>`:'')}
 // a planet's apps, laid out in a honeycomb you can drag around like on a watch
@@ -2529,16 +2548,16 @@ function openLib(cat){const S0=SKY.find(s=>s[1]===cat);if(!S0)return;let o=$('#l
  $('#lbx').onclick=closeLib;
  sc.querySelectorAll('[data-li]').forEach(x=>x.onclick=()=>{if(dg&&dg.m)return;libApp(it[+x.dataset.li],cat)})}
 function closeLib(){const o=$('#lib');if(o)o.classList.remove('on');h3Draw()}
-function libApp(a,cat){const D=dockOf(),on=a.have&&D.includes(a.have),pk=PK[a.k]||{},gm=a.g&&GAMES.find(z=>z[0]===a.g);
+function libApp(a,cat){const LR=()=>{if($('#lib')&&$('#lib').classList.contains('on'))openLib(cat);h3Draw()};const D=dockOf(),on=a.have&&D.includes(a.have),pk=PK[a.k]||{},gm=a.g&&GAMES.find(z=>z[0]===a.g);
  sheet(`<div class="libsh"><span class="lbic big">${gm?`<span class="itile" style="--tc:${gm[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`:kTile(a.k,a.have?logoCol():undefined)}</span><h2>${esc(a.n)}</h2><p class="mute">${esc(a.d||pk.d||'')}</p></div>
  ${a.have?`<button class="btn" id="laopen" style="width:100%">Open</button>${on?`<button class="btn sec" id="larm" style="width:100%;margin-top:10px">Remove from home screen</button>`:`<button class="btn sec" id="laadd" style="width:100%;margin-top:10px">Add to home screen</button>`}`:`<button class="btn" id="laget" style="width:100%">Get</button><p class="mute" style="text-align:center;font-size:13px;margin-top:8px">Adds it for everyone in ${esc(dWorld())} and puts it on your home screen</p>`}`);
  const pin=id=>{const d=dockOf();if(d.includes(id))return true;if(d.length<6){S.dock=[...d,id];save();h3Draw();return true}
   sheet(`<h2>Your home screen is full</h2><p class="mute">Pick one to swap out. It stays on its planet.</p><div class="pkl">${d.map(x=>{const b=B(x);return b?`<button class="pkr" data-sw="${x}"><span class="pki im">${isTile(b,logoCol())}</span><span class="grow"><b>${esc(tName(b)[0])}</b></span></button>`:''}).join('')}</div>`);
-  document.querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>{S.dock=dockOf().map(y=>y===x.dataset.sw?id:y);save();h3Draw();closeSheet();openLib(cat);toast('Added to your home screen')});return false};
+  document.querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>{S.dock=dockOf().map(y=>y===x.dataset.sw?id:y);save();h3Draw();closeSheet();LR();toast('Added to your home screen')});return false};
  if($('#laopen'))$('#laopen').onclick=()=>{closeLib();openApp(a.have)};
- if($('#laadd'))$('#laadd').onclick=()=>{if(pin(a.have)){closeSheet();openLib(cat);toast('Added to your home screen')}};
- if($('#larm'))$('#larm').onclick=()=>{S.dock=dockOf().filter(x=>x!==a.have);save();h3Draw();closeSheet();openLib(cat);toast('Removed from your home screen')};
- if($('#laget'))$('#laget').onclick=()=>{placing=a.k;placeGm=a.g||null;const[x,y]=isleSpot();const before=(S.placed||[]).length;addIsle(x,y);const p=(S.placed||[])[before];if(!p)return;openLib(cat);if(pin(p.id)){closeSheet();openLib(cat);toast(`${a.n} added to your home screen`)}}}
+ if($('#laadd'))$('#laadd').onclick=()=>{if(pin(a.have)){closeSheet();LR();toast('Added to your home screen')}};
+ if($('#larm'))$('#larm').onclick=()=>{S.dock=dockOf().filter(x=>x!==a.have);save();h3Draw();closeSheet();LR();toast('Removed from your home screen')};
+ if($('#laget'))$('#laget').onclick=()=>{placing=a.k;placeGm=a.g||null;const[x,y]=isleSpot();const before=(S.placed||[]).length;addIsle(x,y);const p=(S.placed||[])[before];if(!p)return;LR();if(pin(p.id)){closeSheet();LR();toast(`${a.n} added to your home screen`)}}}
 /* ---------- Social: post notes and see your friends ---------- */
 const avat=(m,s=44)=>{const pic=m.id==='me'?S.me.pic:m.pic;return `<span class="sav" style="--s:${s}px;--c:${pcol(m)}">${pic?`<img src="${pic}" alt="">`:`<b>${esc(pIni(m))}</b>`}${pOn(m)?'<i></i>':''}</span>`};
 // Settings lives in its own tab: the same rows as the settings sheet, laid out as a page
