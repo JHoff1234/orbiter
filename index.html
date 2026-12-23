@@ -1571,6 +1571,77 @@ body.apopen #nav{z-index:61!important}
 #appdr .apic.lt .itile img,#appdr .apic.lt .itile svg{filter:brightness(0);opacity:.82}#appdr .apic .itile{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
 #appdr .apt:active .apic{transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){#appdr,#appsc{transition:none}}
+/* home screen */
+#h3{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .25s}
+body.h3on #v-world.on #h3{opacity:1}
+body.h3on #h3 button{pointer-events:auto}
+body.h3on #wdock,body.h3on #gisl,body.h3on #glogo,body.h3on #orbit{display:none!important}
+#map.arc #gisl,#map.arc #glogo{opacity:0!important;pointer-events:none!important}
+#h3sky{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 74px)}
+.skyb{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;transform:translate(-50%,0);animation:skyf 7s ease-in-out infinite}
+.skyb b{font:800 13.5px -apple-system,system-ui,sans-serif;color:#111;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;white-space:nowrap}
+.skyo{position:relative;display:block;border-radius:50%}
+.sk-sun{left:24%;top:4%}.sk-sun .skyo{width:92px;height:92px;background:radial-gradient(circle at 38% 34%,#FFF6B8,#FFD23F 45%,#FF9F1C 100%);box-shadow:0 0 0 8px rgba(255,210,63,.22),0 0 40px 12px rgba(255,170,30,.45)}
+.sk-moon{left:76%;top:0;animation-delay:-2s}.sk-moon .skyo{width:70px;height:70px;background:radial-gradient(circle at 70% 64%,rgba(0,0,0,.12) 0 9%,transparent 10%),radial-gradient(circle at 34% 60%,rgba(0,0,0,.1) 0 7%,transparent 8%),radial-gradient(circle at 52% 30%,rgba(0,0,0,.09) 0 11%,transparent 12%),radial-gradient(circle at 36% 32%,#FFFFFF,#E3E5EA 55%,#B6BAC4);box-shadow:0 0 24px 4px rgba(200,215,255,.55)}
+.sk-mars{left:74%;top:52%;animation-delay:-4s}.sk-mars .skyo{width:58px;height:58px;background:radial-gradient(circle at 62% 66%,rgba(120,30,0,.25) 0 12%,transparent 13%),radial-gradient(circle at 36% 32%,#FFB38A,#F26B3A 50%,#A8321A);box-shadow:0 0 22px 2px rgba(242,107,58,.4)}
+.sk-saturn{left:27%;top:58%;animation-delay:-5.5s}.sk-saturn .skyo{width:58px;height:58px;background:linear-gradient(160deg,transparent 30%,rgba(150,100,40,.18) 31% 38%,transparent 39% 55%,rgba(150,100,40,.15) 56% 62%,transparent 63%),radial-gradient(circle at 36% 32%,#FFF1C9,#E9C27A 55%,#B98A45);box-shadow:0 0 22px 2px rgba(233,194,122,.45)}
+.skyo .ring{position:absolute;left:-30%;top:38%;width:160%;height:26%;border-radius:50%;border:4px solid rgba(214,176,110,.9);border-top-color:transparent;transform:rotate(-16deg);box-sizing:border-box}
+.skyo .ring::before{content:'';position:absolute;inset:-8px -10px;border-radius:50%;border:2px solid rgba(214,176,110,.45);border-top-color:transparent}
+@keyframes skyf{0%,100%{margin-top:0}50%{margin-top:-7px}}
+.skyb.nudge .skyo{animation:skyn .5s cubic-bezier(.2,.9,.3,1.3)}@keyframes skyn{50%{transform:scale(1.15)}}
+.skyb:active .skyo{transform:scale(.94)}
+#h3pins .h3p{position:absolute;background:none;border:0;padding:0;width:26px;height:35px;transform-origin:50% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+#h3pins .h3p svg{display:block}
+.h3more{position:absolute;font:700 13px -apple-system,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#h3dock{position:absolute;left:50%;top:var(--dock);transform:translateX(-50%);display:flex;gap:10px;padding:9px 12px;border-radius:30px;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55),0 6px 20px rgba(0,30,60,.18)}
+#h3dock>button{position:relative;width:min(50px,calc((100vw - 98px)/6));aspect-ratio:1;border:0;padding:0;background:none;border-radius:13px}
+#h3dock .itile{width:100%!important;height:100%!important;border-radius:23%!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important;display:grid!important}
+#h3dock .dka.lt .itile img,#h3dock .dka.lt .itile svg{filter:brightness(0);opacity:.82}
+#h3dock .dkadd{border:2px dashed rgba(255,255,255,.85);display:grid;place-items:center}#h3dock .dkadd svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+#h3dock .apn{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#FF3B30;color:#fff;font:700 11px/18px -apple-system,system-ui,sans-serif;font-style:normal;text-align:center;border:2px solid #fff;box-sizing:content-box}
+#h3dock>button:active{transform:scale(.92)}
+/* planet app library */
+#lib{position:fixed;inset:0;z-index:70;background:radial-gradient(circle at 50% 0%,var(--lbg,#2a3a6a),#05070F 70%);color:#fff;display:none;flex-direction:column}
+body:has(#lib.on) #sheet{z-index:73!important}body:has(#lib.on) #shade{z-index:72!important}body:has(#lib.on) .toast{z-index:74!important}
+#lib.on{display:flex;animation:lbin .3s ease}@keyframes lbin{from{opacity:0;transform:scale(1.04)}}
+#lib.lb-sun{--lbg:#7a4a10}#lib.lb-moon{--lbg:#3a4560}#lib.lb-mars{--lbg:#6a2412}#lib.lb-saturn{--lbg:#5c4720}
+#lib .lbtop{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 6px;display:flex;flex-direction:column;gap:12px}
+#lib .lbx{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);display:grid;place-items:center}#lib .lbx svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+#lib .lbt{display:flex;align-items:center;gap:14px}#lib .lbt h2{margin:0;font-size:28px;letter-spacing:-.02em}#lib .lbt p{margin:2px 0 0;color:rgba(255,255,255,.7);font-size:14px}
+#lib .lbo{width:54px;height:54px;flex:none}
+#lib.lb-sun .lbo{background:radial-gradient(circle at 38% 34%,#FFF6B8,#FFD23F 45%,#FF9F1C);box-shadow:0 0 26px 6px rgba(255,170,30,.5)}
+#lib.lb-moon .lbo{background:radial-gradient(circle at 36% 32%,#fff,#E3E5EA 55%,#B6BAC4);box-shadow:0 0 22px 4px rgba(200,215,255,.45)}
+#lib.lb-mars .lbo{background:radial-gradient(circle at 36% 32%,#FFB38A,#F26B3A 50%,#A8321A);box-shadow:0 0 22px 4px rgba(242,107,58,.45)}
+#lib.lb-saturn .lbo{background:radial-gradient(circle at 36% 32%,#FFF1C9,#E9C27A 55%,#B98A45);box-shadow:0 0 22px 4px rgba(233,194,122,.45)}
+#lib .lbsc{flex:1;overflow:auto;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}#lib .lbsc::-webkit-scrollbar{display:none}
+#lib .lbin{position:relative}
+#lib .lbi{position:absolute;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:#fff;font:inherit;transition:transform .08s linear}
+#lib .lbic{position:relative;width:76px;height:76px;border-radius:50%;overflow:visible;display:block}
+#lib .lbic .itile{width:76px!important;height:76px!important;border-radius:50%!important;display:grid!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+#lib .lbi:not(.have) .lbic .itile{box-shadow:0 0 0 2px rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.35)!important}
+#lib .lbi b{font-size:12px;font-weight:600;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#lib .lbck{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#34C759;border:2px solid #0b0e18;display:grid;place-items:center}#lib .lbck svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#lib .lbhint{text-align:center;color:rgba(255,255,255,.6);font-size:13px;margin:6px 0 calc(env(safe-area-inset-bottom,0px) + 16px)}
+#sheet .libsh{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-bottom:14px}#sheet .libsh h2{margin:8px 0 0}
+#sheet .lbic.big{width:88px;height:88px;display:block}#sheet .lbic.big .itile{width:88px!important;height:88px!important;display:grid!important;border-radius:23%!important}
+/* social */
+#v-social{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 120px;overflow-y:auto}
+.sav{position:relative;flex:none;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;overflow:visible}
+.sav img{width:100%;height:100%;border-radius:50%;object-fit:cover}.sav b{font:700 calc(var(--s)*.4) -apple-system,system-ui,sans-serif}
+.sav i{position:absolute;right:0;bottom:0;width:calc(var(--s)*.26);height:calc(var(--s)*.26);border-radius:50%;background:#34C759;border:2px solid var(--panel,#fff)}
+.socpost{display:flex;align-items:flex-start;gap:10px;background:var(--panel,#fff);border-radius:18px;padding:10px;margin:8px 0 16px}
+.socpost textarea{flex:1;border:0!important;background:none!important;resize:none;font:16px -apple-system,system-ui,sans-serif;padding:9px 2px!important;margin:0!important;min-height:22px;box-shadow:none!important;outline:none}
+.socgo{border:0;border-radius:999px;background:var(--acc,#007AFF);color:#fff;font:600 15px -apple-system,system-ui,sans-serif;padding:9px 16px;align-self:center}.socgo:disabled{opacity:.4}
+.socfr{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.socfr::-webkit-scrollbar{display:none}
+.socf{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;color:inherit;width:66px}.socf b{font-size:12.5px;font-weight:500}
+.socfeed{display:flex;flex-direction:column;gap:10px}
+.socn{display:flex;gap:10px;background:var(--panel,#fff);border-radius:18px;padding:12px}
+.socwho{background:none;border:0;padding:0;align-self:flex-start}
+.socmeta{display:flex;align-items:center;gap:8px}.socmeta span{color:#8E8E93;font-size:13px;flex:1}
+.socn p{margin:3px 0 0;font-size:15.5px;line-height:1.35;white-space:pre-wrap;word-break:break-word}.socn .socsong{color:#6C6C70;font-size:14px}
+.socdel{border:0;background:none;color:#8E8E93;font-size:20px;width:28px;height:28px;padding:0}
+.soclk{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:0;background:none;padding:2px 0;color:#8E8E93;font:600 13px -apple-system,system-ui,sans-serif}
+.soclk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.soclk.on{color:#FF2D55}.soclk.on svg{fill:currentColor}
 </style>
 </head>
 <body>
@@ -1593,6 +1664,7 @@ body.apopen #nav{z-index:61!important}
     <section class="view" id="v-profile"></section>
     <section class="view" id="v-photos"></section>
     <section class="view" id="v-settings"></section>
+    <section class="view" id="v-social"></section>
     <div id="room"></div>
     <div id="shade"></div>
     <div id="sheet"><div class="grab"></div><button class="shx" id="shx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="sheetc"></div></div>
@@ -2334,13 +2406,13 @@ function glInit(){
   const pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
   gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;
-uniform vec2 res;uniform float R;uniform mat3 rot;uniform sampler2D tex;uniform float ready;uniform float hide;uniform float night;uniform float tmax;uniform vec3 seaC;uniform vec3 landC;uniform vec3 edgeC;
+uniform vec2 res;uniform vec2 off;uniform float R;uniform mat3 rot;uniform sampler2D tex;uniform float ready;uniform float hide;uniform float night;uniform float tmax;uniform vec3 seaC;uniform vec3 landC;uniform vec3 edgeC;
 float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float landH(vec3 g){vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7))*1.6;return n3(wg*1.25)*.62+n3(wg*3.1+7.)*.28+n3(g*11.)*.1;}
 void main(){
- vec2 q=gl_FragCoord.xy-res*.5;q.y=-q.y;
+ vec2 q=gl_FragCoord.xy-res*.5-off;q.y=-q.y;
  float r=length(q)/R;
  if(r>1.){vec2 s=vec2(q.x/(R*.62),(q.y-R*1.07)/(R*.055));float sh=exp(-dot(s,s)*1.2)*.18;float g=exp(-(r-1.)*R/(R*.03+3.))*.35;float hl=exp(-(r-1.)*R/(R*.09+6.))*.5;float tot=sh+g+hl+1e-4;vec3 c=(vec3(.12,.25,.42)*sh+vec3(1.)*g+vec3(.42,.8,1.)*hl)/tot;gl_FragColor=vec4(c,clamp(tot,0.,1.));return;}
  vec3 n=vec3(q/R,sqrt(1.-r*r));
@@ -2376,7 +2448,7 @@ void main(){
   gl.useProgram(pr);
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const U={};['res','R','rot','tex','ready','hide','night','tmax','seaC','landC','edgeC'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const U={};['res','R','rot','tex','ready','hide','night','tmax','seaC','landC','edgeC','off'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
   const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([245,233,214,255]));
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   Object.assign(GL,{gl,U,tx,c});
@@ -2395,11 +2467,72 @@ function glTex(){
   gl.bindTexture(gl.TEXTURE_2D,GL.tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);GL.ready=1}catch(e){}URL.revokeObjectURL(u)};
  img.onerror=()=>URL.revokeObjectURL(u);img.src=u;
 }
+/* ---------- home screen: the Earth as an arc across the bottom, your six apps on it, genres up in the sky ---------- */
+const H3=()=>BLANK&&GL.ok&&!NOWORLD;
+function arcK(){if(!H3())return 0;const zA=fitZ(),zO=zMin()*1.45;if(zA<=zO)return 1;const t=Math.max(0,Math.min(1,(Z-zO)/(zA-zO)));return t*t*(3-2*t)}
+let AGc=null;function arcGeo(){const w=mapEl.clientWidth,h=mapEl.clientHeight,nv=$('#nav'),mr=mapEl.getBoundingClientRect(),nt=nv?nv.getBoundingClientRect().top-mr.top:h-96,key=w+'|'+h+'|'+Math.round(nt);if(AGc&&AGc.key===key)return AGc;
+ const R=Math.min(Math.max(w*1.08,360),900),dock=nt-12-68,tip=dock-Math.max(70,Math.min(130,h*.11));return AGc={key,R,tip,cy:tip+R,cx:w/2,dock,nt,w,h}}
+const SKY=[['moon','talk','Talk','Chat, polls and news'],['sun','plan','Plan','Plans, countdowns and costs'],['mars','work','Get things done','Notes, lists and goals'],['saturn','fun','Fun','Photos, games and music']];
+const SKYK={talk:['gc','an','po','dq'],plan:['pl','cd','ck','ex'],work:['nt','bd','wb','fc','hb','gl','su','lk'],fun:['al','gm','mu','tm']};
+const dockOf=()=>{let d=(S.dock||[]).filter(id=>id&&B(id)&&B(id).placed&&plOf(id));if(!S.dock){const L=(S.placed||[]).filter(p=>p.kind!=='lg'&&p.x>0).map(p=>p.id);d=['s_chat','s_notes','s_board','s_album',...L].filter((v,i,a)=>a.indexOf(v)===i&&B(v)&&plOf(v)).slice(0,6)}return d.slice(0,6)};
+const logoCol=()=>{const BG=S.badge||{};return (BG.k==='pic'&&BG.c)?BG.c:(BG.bg||'#B3122A')};
+function openApp(id){closeSheet();const v={s_notes:'settings',s_board:'daily',s_album:'photos'}[id];if(v)return show(v);if(!$('#v-world').classList.contains('on'))show('world');openBuilding(id)}
+let h3W=0;function h3Build(){const v=$('#v-world');if(!v||$('#h3'))return;const d=document.createElement('div');d.id='h3';d.innerHTML=`<div id="h3sky">${SKY.map(([b,c,n])=>`<button class="skyb sk-${b}" data-sky="${c}" aria-label="${n} apps"><span class="skyo">${b==='saturn'?'<i class="ring"></i>':''}</span><b>${n}</b></button>`).join('')}</div><div id="h3pins"></div><div id="h3dock" role="toolbar" aria-label="Your apps"></div>`;v.appendChild(d);
+ d.querySelectorAll('[data-sky]').forEach(x=>x.onclick=()=>openLib(x.dataset.sky));
+ $('#h3pins').onclick=e=>{const p=e.target.closest('[data-pid]');if(!p)return;const id=p.dataset.pid;if(id==='me')return show('profile');openFriend(id)};
+ const dk=$('#h3dock');let ht=0,held=0;dk.addEventListener('pointerdown',e=>{const a=e.target.closest('[data-dk]');held=0;if(!a)return;clearTimeout(ht);ht=setTimeout(()=>{held=1;navigator.vibrate&&navigator.vibrate(8);const id=a.dataset.dk,b=B(id);popMenu(a,[{id:'dk_open',t:'Open',ic:'<path d="M7 17 17 7M9 7h8v8"/>',go:()=>openApp(id)},'-',{id:'dk_rm',t:'Remove from home screen',ic:'<path d="M5 12h14"/>',go:()=>{S.dock=dockOf().filter(x=>x!==id);save();h3Draw();toast('Removed. It\'s still on its planet')}}],{title:b?tName(b)[0]:''})},480)});
+ ['pointerup','pointerleave','pointercancel'].forEach(k=>dk.addEventListener(k,()=>clearTimeout(ht)));
+ dk.addEventListener('click',e=>{if(held){held=0;return}const a=e.target.closest('[data-dk]');if(a)return openApp(a.dataset.dk);if(e.target.closest('.dkadd')){document.querySelectorAll('.skyb').forEach((s,i)=>{s.classList.remove('nudge');void s.offsetWidth;setTimeout(()=>s.classList.add('nudge'),i*90)});toast('Tap a planet to pick an app')}});
+ if(!h3W){h3W=1;addEventListener('resize',()=>{AGc=null;h3Draw()});setInterval(()=>{if($('#v-world').classList.contains('on'))h3Pins()},2500)}}
+function h3Draw(){h3Build();const G=arcGeo(),d=$('#h3');if(!d)return;d.style.setProperty('--tip',G.tip+'px');d.style.setProperty('--dock',G.dock+'px');
+ const D=dockOf(),lc=logoCol(),lt=cRatio(lc,'#FFFFFF')<2;$('#h3dock').innerHTML=[...Array(6)].map((_,i)=>{const id=D[i],b=id&&B(id);if(!b)return `<button class="dkadd" aria-label="Add an app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`;const c=S.chats.find(x=>x.b===id),n=c?unread(c):0;return `<button class="dka${lt?' lt':''}" data-dk="${id}" aria-label="${esc(tName(b)[0])}">${isTile(b,lc)}${n?`<i class="apn">${n>99?'99+':n}</i>`:''}</button>`}).join('');
+ const sk=$('#h3sky');sk.style.height=Math.max(140,G.tip-40)+'px';h3Pins()}
+function h3Pins(){const P=$('#h3pins');if(!P)return;const G=arcGeo(),L=[MEMBERS.find(m=>m.id==='me'),...dWho()].filter(Boolean),sh=L.slice(0,9),pw=26,gap=32;
+ P.innerHTML=sh.map((m,i)=>{const x=G.cx+(i-(sh.length-1)/2)*gap,y=G.cy-Math.sqrt(Math.max(0,G.R*G.R-(x-G.cx)**2)),ang=Math.asin(Math.max(-1,Math.min(1,(x-G.cx)/G.R)))*180/Math.PI;return `<button class="h3p" data-pid="${m.id}" style="left:${(x-pw/2).toFixed(1)}px;top:${(y-pw*4/3+3).toFixed(1)}px;transform:rotate(${ang.toFixed(1)}deg)" aria-label="${esc(m.id==='me'?'You':m.name)}">${pinSVG(pcol(m),pIni(m),pw,pOn(m))}</button>`}).join('')+(L.length>9?`<span class="h3more" style="left:${(G.cx+(sh.length/2)*gap).toFixed(0)}px;top:${(G.tip-26).toFixed(0)}px">+${L.length-9}</span>`:'')}
+// a planet's apps, laid out in a honeycomb you can drag around like on a watch
+function libItems(cat){const out=[];(SKYK[cat]||[]).forEach(k=>{const p=PK[k];if(!p&&k!=='gm')return;if(k==='gm'){GAMES.forEach(([g,n,d])=>{const have=(S.placed||[]).find(q=>q.kind==='gm'&&q.game===g);out.push({k,g,n,d,have:have&&have.id})});return}
+ const have=(S.placed||[]).filter(q=>q.kind===k&&B(q.id));if(have.length)have.forEach(q=>out.push({k,n:tName(B(q.id))[0],d:p.d,have:q.id}));else out.push({k,n:p.n,d:p.d,have:null})});return out}
+function openLib(cat){const S0=SKY.find(s=>s[1]===cat);if(!S0)return;let o=$('#lib');if(!o){o=document.createElement('div');o.id='lib';o.setAttribute('role','dialog');$('#app').appendChild(o)}o.setAttribute('aria-label',S0[2]+' apps');o.className='on lb-'+S0[0];
+ const it=libItems(cat),D=dockOf(),lc=logoCol(),sp=112,pos=[[0,0]];for(let r=1;pos.length<it.length;r++){let x=r,y=0;const dirs=[[-.5,1],[-1,0],[-.5,-1],[.5,-1],[1,0],[.5,1]];for(const[dx,dy]of dirs)for(let s=0;s<r;s++){pos.push([x,y]);x+=dx;y+=dy}}
+ pos.length=it.length;const mx=pos.reduce((s,p)=>s+p[0],0)/(pos.length||1),my=pos.reduce((s,p)=>s+p[1],0)/(pos.length||1);pos.forEach(p=>{p[0]-=mx;p[1]-=my});const W=Math.max(innerWidth,700),H=Math.max(innerHeight,900);
+ o.innerHTML=`<div class="lbtop"><button class="lbx" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbt"><span class="lbo skyo">${S0[0]==='saturn'?'<i class="ring"></i>':''}</span><div><h2>${S0[2]}</h2><p>${S0[3]}</p></div></div></div>
+ <div class="lbsc" id="lbsc"><div class="lbin" style="width:${W}px;height:${H}px">${it.map((a,i)=>{const[x,y]=pos[i],on=a.have&&D.includes(a.have);return `<button class="lbi${a.have?' have':''}${on?' on':''}" data-li="${i}" style="left:${(W/2+x*sp-38).toFixed(0)}px;top:${(H/2+y*sp*.9-38).toFixed(0)}px"><span class="lbic">${a.g?`<span class="itile" style="--tc:${(GAMES.find(z=>z[0]===a.g)||[])[4]||'#C03A7B'}"><svg viewBox="0 0 24 24" aria-hidden="true">${(GAMES.find(z=>z[0]===a.g)||[])[3]||''}</svg></span>`:kTile(a.k,a.have?lc:undefined)}${on?'<i class="lbck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg></i>':''}</span><b>${esc(short(a.n,14))}</b></button>`}).join('')}</div></div>
+ <p class="lbhint">Tap an app to add it to your home screen</p>`;
+ const sc=$('#lbsc');sc.scrollLeft=(W-sc.clientWidth)/2;sc.scrollTop=(H-sc.clientHeight)/2-20;
+ const fish=()=>{const r=sc.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R0=Math.min(r.width,r.height)*.32,R1=Math.min(r.width,r.height)*.34;sc.querySelectorAll('.lbi').forEach(e=>{const b=e.getBoundingClientRect(),d=Math.hypot(b.left+b.width/2-cx,b.top+b.height/2-cy),k=d<R0?1:Math.max(.35,1-(d-R0)/R1);e.style.transform=`scale(${k.toFixed(3)})`;e.style.opacity=Math.max(.25,k).toFixed(2)})};
+ sc.onscroll=()=>requestAnimationFrame(fish);fish();
+ // drag to pan with a mouse too
+ let dg=null;sc.onpointerdown=e=>{if(e.pointerType!=='mouse')return;dg={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop,m:0}};addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(Math.abs(dx)+Math.abs(dy)>5)dg.m=1;sc.scrollLeft=dg.l-dx;sc.scrollTop=dg.t-dy});addEventListener('pointerup',()=>{setTimeout(()=>dg=null,0)});
+ $('#lbx').onclick=closeLib;
+ sc.querySelectorAll('[data-li]').forEach(x=>x.onclick=()=>{if(dg&&dg.m)return;libApp(it[+x.dataset.li],cat)})}
+function closeLib(){const o=$('#lib');if(o)o.classList.remove('on');h3Draw()}
+function libApp(a,cat){const D=dockOf(),on=a.have&&D.includes(a.have),pk=PK[a.k]||{},gm=a.g&&GAMES.find(z=>z[0]===a.g);
+ sheet(`<div class="libsh"><span class="lbic big">${gm?`<span class="itile" style="--tc:${gm[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`:kTile(a.k,a.have?logoCol():undefined)}</span><h2>${esc(a.n)}</h2><p class="mute">${esc(a.d||pk.d||'')}</p></div>
+ ${a.have?`<button class="btn" id="laopen" style="width:100%">Open</button>${on?`<button class="btn sec" id="larm" style="width:100%;margin-top:10px">Remove from home screen</button>`:`<button class="btn sec" id="laadd" style="width:100%;margin-top:10px">Add to home screen</button>`}`:`<button class="btn" id="laget" style="width:100%">Get</button><p class="mute" style="text-align:center;font-size:13px;margin-top:8px">Adds it for everyone in ${esc(dWorld())} and puts it on your home screen</p>`}`);
+ const pin=id=>{const d=dockOf();if(d.includes(id))return true;if(d.length<6){S.dock=[...d,id];save();h3Draw();return true}
+  sheet(`<h2>Your home screen is full</h2><p class="mute">Pick one to swap out. It stays on its planet.</p><div class="pkl">${d.map(x=>{const b=B(x);return b?`<button class="pkr" data-sw="${x}"><span class="pki im">${isTile(b,logoCol())}</span><span class="grow"><b>${esc(tName(b)[0])}</b></span></button>`:''}).join('')}</div>`);
+  document.querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>{S.dock=dockOf().map(y=>y===x.dataset.sw?id:y);save();h3Draw();closeSheet();openLib(cat);toast('Added to your home screen')});return false};
+ if($('#laopen'))$('#laopen').onclick=()=>{closeLib();openApp(a.have)};
+ if($('#laadd'))$('#laadd').onclick=()=>{if(pin(a.have)){closeSheet();openLib(cat);toast('Added to your home screen')}};
+ if($('#larm'))$('#larm').onclick=()=>{S.dock=dockOf().filter(x=>x!==a.have);save();h3Draw();closeSheet();openLib(cat);toast('Removed from your home screen')};
+ if($('#laget'))$('#laget').onclick=()=>{placing=a.k;placeGm=a.g||null;const[x,y]=isleSpot();const before=(S.placed||[]).length;addIsle(x,y);const p=(S.placed||[])[before];if(!p)return;if(pin(p.id)){closeSheet();openLib(cat);toast(`${a.n} added to your home screen`)}}}
+/* ---------- Social: post notes and see your friends ---------- */
+const avat=(m,s=44)=>{const pic=m.id==='me'?S.me.pic:m.pic;return `<span class="sav" style="--s:${s}px;--c:${pcol(m)}">${pic?`<img src="${pic}" alt="">`:`<b>${esc(pIni(m))}</b>`}${pOn(m)?'<i></i>':''}</span>`};
+function renderSocial(){const v=$('#v-social');if(!v)return;const me0=MEMBERS.find(m=>m.id==='me'),fr=dWho(),P=(S.posts||[]).filter(p=>p&&(p.text||p.song)).slice().sort((a,b)=>b.t-a.t).slice(0,60),mine=p=>p.who==='me';
+ v.innerHTML=`<div class="dhead"><div class="grow"><h1 class="hq">Social</h1></div></div>
+ <div class="socpost">${me0?avat(me0,40):''}<textarea id="soct" rows="1" maxlength="280" placeholder="Post a note…" aria-label="Write a note"></textarea><button class="socgo" id="socgo" disabled>Post</button></div>
+ <h3 class="wsg">Friends · ${fr.length}</h3>${fr.length?`<div class="socfr">${fr.map(m=>`<button class="socf" data-fr="${m.id}">${avat(m,58)}<b>${esc(short(m.name,10))}</b></button>`).join('')}</div>`:`<p class="mute">No friends here yet. Invite people from Settings.</p>`}
+ <h3 class="wsg">Notes</h3>${P.length?`<div class="socfeed">${P.map(p=>{const m=M(p.who)||{id:p.who,name:dName(p.who)},lk=p.lk||[],me1=lk.includes('me');return `<div class="socn"><button class="socwho" data-fr="${p.who}">${avat(m,36)}</button><div class="grow"><div class="socmeta"><b>${esc(p.who==='me'?'You':m.name||dName(p.who))}</b><span>${ago(p.t)}</span>${mine(p)?`<button class="socdel" data-sd="${p.id}" aria-label="Delete note">×</button>`:''}</div>${p.text?`<p>${esc(p.text)}</p>`:''}${p.song?`<p class="socsong">♫ ${esc(p.song)}${p.artist?' · '+esc(p.artist):''}</p>`:''}<button class="soclk${me1?' on':''}" data-lk="${p.id}" aria-pressed="${me1}" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>${lk.length||''}</button></div></div>`}).join('')}</div>`:`<p class="mute">No notes yet. Post the first one.</p>`}`;
+ const t=$('#soct'),go=$('#socgo');t.oninput=()=>{t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight)+'px';go.disabled=!t.value.trim()};
+ go.onclick=()=>{const x=t.value.trim();if(!x)return;S.posts=[...(S.posts||[]),{id:'m'+Date.now().toString(36),who:'me',t:Date.now(),day:today(),likes:0,text:x}].slice(-60);save();feedAdd&&feedAdd('me','posted a note',{});renderSocial();toast('Posted')};
+ v.querySelectorAll('[data-fr]').forEach(x=>x.onclick=()=>{const id=x.dataset.fr;if(id==='me')return show('profile');if(M(id))openFriend(id)});
+ v.querySelectorAll('[data-lk]').forEach(x=>x.onclick=()=>{const p=(S.posts||[]).find(q=>q.id===x.dataset.lk);if(!p)return;const l=p.lk||[];p.lk=l.includes('me')?l.filter(y=>y!=='me'):[...l,'me'];save();renderSocial()});
+ v.querySelectorAll('[data-sd]').forEach(x=>x.onclick=()=>{if(!confirm('Delete this note?'))return;S.posts=(S.posts||[]).filter(q=>q.id!==x.dataset.sd);save();renderSocial()})}
 function drawGlobe(){
  const{gl,U,c}=GL,dpr=Math.min(2,window.devicePixelRatio||1),w=mapEl.clientWidth,h=mapEl.clientHeight;
  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
  gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
- gl.uniform2f(U.res,c.width,c.height);gl.uniform1f(U.R,Rpx()*dpr);gl.uniformMatrix3fv(U.rot,false,rotM(GL.a,GL.b));
+ gl.uniform2f(U.res,c.width,c.height);const ak=arcK(),AG=arcGeo(),Rr=Rpx()+(AG.R-Rpx())*ak,oy=(AG.cy-h/2)*ak;gl.uniform1f(U.R,Rr*dpr);gl.uniform2f(U.off,0,-oy*dpr);mapEl.classList.toggle('arc',ak>.02);document.body.classList.toggle('h3on',ak>.5);if(ak>.02&&!document.getElementById('h3'))h3Draw();gl.uniformMatrix3fv(U.rot,false,rotM(GL.a,GL.b));
  gl.uniform1i(U.tex,0);gl.uniform1f(U.ready,GL.ready);gl.uniform1f(U.hide,gOv());gl.uniform1f(U.night,document.documentElement.classList.contains('night')?1:0);gl.uniform1f(U.tmax,TM);const h3=x=>{const n=parseInt(x.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};gl.uniform3fv(U.seaC,h3(seaGrey()));gl.uniform3fv(U.landC,h3(LOOK.land));gl.uniform3fv(U.edgeC,h3(LOOK.edge));
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gIsles();
 }
@@ -2418,7 +2551,7 @@ function gpins(){
 }
 let zAnim=null;
 var viewKey='',pAnim={},dynBusy=false;
-const zMax=()=>APPLE?homeZ()*1.08:1.4;
+const zMax=()=>H3()?fitZ():APPLE?homeZ()*1.08:1.4;
 const homeZ=()=>APPLE?Math.max(.25,Math.min(.5,mapEl.clientWidth/1500)):Math.max(.3,Math.min(.6,mapEl.clientWidth/1080));
 // how much of the crisp flat town shows on top of the globe (1 = all of it). Further out, the globe alone.
 // zoom that shows your whole home island
@@ -5085,7 +5218,7 @@ function closeDoc(){const ov=$('#docov');if(!ov)return;if(docTm){clearTimeout(do
 function renderSettings(){renderNotes()}
 
 /* ---------- tabs ---------- */
-const R={daily:renderDaily,msg:renderMsg,profile:renderProfile,settings:renderSettings,photos:renderPhotos};
+const R={daily:renderDaily,msg:renderMsg,profile:renderProfile,settings:renderSettings,photos:renderPhotos,social:renderSocial,world:()=>setTimeout(h3Draw,30)};
 function show(v){setTimeout(()=>{if(!$('#sheet').classList.contains('on'))tip(v)},700);
  window._noteCommit&&window._noteCommit();
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
@@ -5221,7 +5354,7 @@ function appsDr(open){let d=$('#appdr');if(open===false&&!d)return;if(!d){d=docu
   $('#apedit').onclick=()=>{appsDr(false);if(!$('#v-world').classList.contains('on'))show('world');islandsMenu()}}
  d.classList.toggle('on',on);$('#appsc').classList.toggle('on',on);document.body.classList.toggle('apopen',on);document.querySelectorAll('#nav [data-v="+apps"]').forEach(b=>b.setAttribute('aria-expanded',on))}
 {let y0=null,x0=0;const nv=$('#nav');nv.addEventListener('pointerdown',e=>{y0=e.clientY;x0=e.clientX});addEventListener('pointermove',e=>{if(y0==null)return;if(y0-e.clientY>24&&Math.abs(e.clientX-x0)<60){y0=null;nv.dataset.sw=1;appsDr(true)}});['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{y0=null;setTimeout(()=>nv.dataset.sw='',60)}));nv.addEventListener('click',e=>{if(nv.dataset.sw){nv.dataset.sw='';e.stopImmediatePropagation();e.preventDefault()}},true)}
-function renderNav(){const t=tabsOf(),cur=document.querySelector('.view.on')?.id.slice(2);$('#nav').innerHTML=NAVB.msg+NAVB.profile+worldBtn()+`<button data-v="+ws" aria-label="Settings"><svg viewBox="-4 -4 32 32" style="stroke-width:1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button><button data-v="+apps" class="tapps" aria-label="Apps" aria-expanded="false"><svg viewBox="0 0 32 32"><rect x="5" y="5" width="9" height="9" rx="2.5"/><rect x="18" y="5" width="9" height="9" rx="2.5"/><rect x="5" y="18" width="9" height="9" rx="2.5"/><rect x="18" y="18" width="9" height="9" rx="2.5"/></svg>Apps</button>`;
+function renderNav(){const t=tabsOf(),cur=document.querySelector('.view.on')?.id.slice(2);$('#nav').innerHTML=`<button data-v="+ws" aria-label="Settings"><svg viewBox="-4 -4 32 32" style="stroke-width:1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button><button data-v="social" aria-label="Social"><svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="4.5"/><path d="M3.5 26c0-4.8 3.8-8 8.5-8s8.5 3.2 8.5 8"/><circle cx="22.5" cy="12" r="3.5"/><path d="M21 18.2c4.2-.3 7.5 2.4 7.5 6.8"/></svg>Social</button>`+worldBtn()+NAVB.msg+NAVB.profile;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur));
  if(!$('#ddot'))$('#nav').insertAdjacentHTML('beforeend','<span id="ddot" hidden></span>');navSt=null;navBar(false)}
 function tabOpts(){const o=Object.entries(TABV).map(([k,n])=>[k,n]);BLD.filter(b=>bOn(b)&&(b.placed||chatAt(b.id))).forEach(b=>{const c=S.chats.find(x=>x.b===b.id);o.push(['b:'+b.id,(c?c.name:b.name)+' (building)'])});return o}
