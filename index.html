@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orbiter">
 <meta name="theme-color" content="#f9f9f9">
-<script>/* reload by itself when a newer version is deployed */(function(){var B="1797998293";function chk(){if(location.protocol.indexOf('http')!==0)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!==B){var u=location.pathname+'?v='+j.b+location.hash;try{if(sessionStorage.getItem('orb-up')===j.b)return;sessionStorage.setItem('orb-up',j.b)}catch(e){}location.replace(u)}}).catch(function(){})}setTimeout(chk,3000);setInterval(chk,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});addEventListener('pageshow',function(e){if(e.persisted)chk()})})();</script>
+<script>/* reload by itself when a newer version is deployed */(function(){var B="1797999297";function chk(){if(location.protocol.indexOf('http')!==0)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!==B){var u=location.pathname+'?v='+j.b+location.hash;try{if(sessionStorage.getItem('orb-up')===j.b)return;sessionStorage.setItem('orb-up',j.b)}catch(e){}location.replace(u)}}).catch(function(){})}setTimeout(chk,3000);setInterval(chk,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});addEventListener('pageshow',function(e){if(e.persisted)chk()})})();</script>
 <meta name="claude:search" content="The Empire: a social map prototype for a small friend group, with a calm interface and an expressive world. Daily is a cluster of note bubbles, each a friend's picture ringed in their mood colour, with your own note editable at the top. A mood pill at the top of the map opens a grey pop-up menu of feelings, and a bell button opens upcoming plans and activity. Profile options (edit, customize, share) live in a grey gear menu. Every building's room is a bright illustrated dining room with a window view, chairs round a table and a cork board of wall photos; walls, floor and window view are customizable, and photos can be removed from the wall. Friend islands stack above and below yours. A planet button on the map lets you create separate planets for friend groups (like a trip), each its own world with chosen friends and its own colour look: earthy presets, a lava planet, or custom land and water colours. Daily note bubbles drift away from the cursor and bounce when tapped. The Forum flag has a shape, colour and symbol editor. Friends give each other ridiculous titles, and what they do (renames, upgrades, decorations) shows once as a moment on the map, with buildings popping in and upgrades sparkling. Mix-and-match kingdom cosmetics (one hat, one frame, one item) on profile pictures and map pins. Light, Apple-style design: a clean map with pale water and green islands, white building tiles with icons, large titles, grouped lists and blue accents. A shared island with group-chat buildings, role houses where offline friends go, a shack that appears for the 11th resident and can found its own island, renameable places, a group flag, room upgrades voted on together, a photo wall, meeting islands with idea boards, a pickup field, a what's-new feed, plans you can share into group chats, stickers on buildings, one-tap waves, polls in group chats, plans that become photo memories, a birthday card the group signs, a free-to-hang status, a question of the day, a lore book of inside jokes, a weekly gazette, a shared song mix per chat, quiet hours, winter snow, an invite preview, a penalty shootout mini-game, chat countdowns, an activity glow on the map, and black serif-styled Settings, Daily, Messages and Profile tabs. Press and hold a friend's pin to wave. Press and hold a building to peek inside (who is there, latest message, plan). Harbor Blue (#3A78BE) water and blue UI accent. Natural island colours: green land, sand beaches. Settings preview of a bigger world: 5 islands with 10 people each. Mute for group chats and DMs. Daily ends with an all-caught-up note. Plans with Maybe answers and a who's-bringing-what checklist. Royal decree from the mascot king on the Forum rim. Keyboard access to buildings. Daily time capsule: sealed notes that all open on New Year's Day. Profile trophy shelf with Colosseum record, shootout best, memories and lore written.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Pinyon+Script&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -1610,7 +1610,7 @@ body.h3on #wdock,body.h3on #gisl,body.h3on #glogo,body.h3on #orbit{display:none!
 #h3pins .h3p{position:absolute;background:none;border:0;padding:0;width:26px;height:35px;transform-origin:50% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 #h3pins .h3p svg{display:block}
 .h3more{position:absolute;font:700 13px -apple-system,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-#h3dock{position:absolute;left:50%;top:var(--dock);transform:translateX(-50%);display:flex;gap:10px;padding:9px 12px;border-radius:30px;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55),0 6px 20px rgba(0,30,60,.18)}
+#h3dock{position:absolute;left:50%;top:var(--dock);transform:translateX(-50%);display:grid;grid-template-columns:repeat(6,auto);gap:10px;padding:9px 12px;border-radius:30px;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55),0 6px 20px rgba(0,30,60,.18)}
 #h3dock>button{position:relative;width:min(50px,calc((100vw - 98px)/6));aspect-ratio:1;border:0;padding:0;background:none;border-radius:13px}
 #h3dock .itile{width:100%!important;height:100%!important;border-radius:23%!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important;display:grid!important}
 #h3dock .dka.lt .itile img,#h3dock .dka.lt .itile svg{filter:brightness(0);opacity:.82}
@@ -1692,11 +1692,17 @@ body:has(#lib.on) #sheet{z-index:73!important}body:has(#lib.on) #shade{z-index:7
 #asph .asb b{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;font:700 11.5px -apple-system,system-ui,sans-serif;color:#111;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 0 #fff,-1px -1px 0 #fff;opacity:0;transition:opacity .2s;pointer-events:none}
 #asph .asb.lab b{opacity:1}
 #asph.nudge{animation:skyn .5s cubic-bezier(.2,.9,.3,1.3)}
-.asleg{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px;pointer-events:auto}
-.asleg button{border:0;border-radius:999px;padding:6px 11px;font:600 12.5px -apple-system,system-ui,sans-serif;color:#1C1C1E;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.asleg button::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0;background:var(--g)}
-.asleg .sg-moon{--g:#1A54D3}.asleg .sg-sun{--g:#E8590C}.asleg .sg-mars{--g:#0C7541}.asleg .sg-saturn{--g:#AA2363}
+.asleg{display:flex;justify-content:center;gap:5px;flex-wrap:nowrap;margin-top:6px;pointer-events:auto}
+.asleg button{border:0;border-radius:999px;padding:6px 9px;white-space:nowrap;font:600 12.5px -apple-system,system-ui,sans-serif;color:#1C1C1E;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.asleg button::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:0;background:var(--g)}
+.asleg .sg-moon{--g:#1A54D3}.asleg .sg-sun{--g:#E8590C}.asleg .sg-mars{--g:#0C7541}.asleg .sg-saturn{--g:#AA2363}.asleg .sg-comet{--g:#0B7285}
 body.h3on #v-world.on #map{pointer-events:none}
+.tbrow{display:flex;gap:8px;align-items:center}.tbrow input{flex:1;min-width:0;margin:0}
+.tbbar{height:10px;border-radius:99px;background:#E5E5EA;overflow:hidden;margin:4px 0 12px}.tbbar i{display:block;height:100%;border-radius:99px}
+.tbday{font-size:14px;margin:-2px 0 12px;color:#3A3A3C}.tbinc{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 12px}
+.tpn{display:flex;align-items:center;gap:12px;margin:0 0 12px}.tpn b{font-size:20px;min-width:28px;text-align:center}
+.cxl{font-weight:600;white-space:nowrap}.cxbox{display:flex;align-items:center;gap:8px;margin:0 0 12px}.cxbox label{flex:1;min-width:0}.cxbox small{display:block;color:#6C6C70;margin-bottom:4px}.cxbox input{font-size:20px;font-weight:700;width:100%;margin:0}.cxbox span{font-size:20px;color:#8E8E93}
+.rrc{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;background:#fff;margin-bottom:8px}.rrc small{display:block;color:#6C6C70;font-size:13px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -2171,12 +2177,12 @@ const AIC={star:'M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.
  rhouse:'M4 12 12 5l8 7M6 11v9h12v-9M9 5.5 10.5 3 12 5l1.5-2L15 5.5'};
 AIC.workshop=AIC.forge;
 // the island emblems: one picture per kind of island
-const ISI={gc:'chat',an:'an',po:'poll',dq:'dq',pl:'plans',wb:'wb',bd:'wb',al:'album',gm:'gm',tm:'tm',nt:'notes'};
-const ICOL={gc:'#1A54D3',an:'#124DD2',po:'#134DD1',dq:'#114DD1',pl:'#C9441B',wb:'#0C7541',bd:'#0C7541',al:'#AA2363',gm:'#AA2363',tm:'#AA2263',nt:'#136545',ex:'#1E9E55',sh:'#1A54D3',wr:'#3B5BDB',ht:'#E8590C',br:'#C9441B',rd:'#D9480F',fo:'#E67700',dy:'#C2410C',ch:'#0C7541',id:'#2B8A3E',rm:'#087F5B',bk:'#AA2363',ml:'#9C36B5',dc:'#C2255C'};
+const ISI={gc:'chat',an:'an',po:'poll',dq:'dq',pl:'plans',wb:'wb',al:'album',gm:'gm',tm:'tm',nt:'notes'};
+const ICOL={gc:'#1A54D3',an:'#124DD2',po:'#134DD1',dq:'#114DD1',pl:'#C9441B',wb:'#0C7541',bd:'#0C7541',al:'#AA2363',gm:'#AA2363',tm:'#AA2263',nt:'#136545',ex:'#1E9E55',sh:'#1A54D3',wr:'#3B5BDB',ht:'#E8590C',br:'#C9441B',rd:'#D9480F',fo:'#E67700',dy:'#C2410C',ch:'#0C7541',id:'#2B8A3E',rm:'#087F5B',bk:'#AA2363',ml:'#9C36B5',dc:'#C2255C',tb:'#0B7285',ow:'#1864AB',kt:'#087F5B',tp:'#5F3DC4',cx:'#0C8599',rr:'#364FC7',ex:'#0B7285',fo:'#C92A2A'};
 // every island is its icon: a white symbol on a colour you can change
 const tileCol=(k,col)=>col||ICOL[k]||(typeof catCol==='function'?catCol(k):'#6E6E73');
 const kTile=(k,col,art)=>{const u=ISI[k]?'isl/g/'+ISI[k]+'.webp':null;return `<span class="itile" style="--tc:${tileCol(k,col)}">${u?`<img src="${u}" alt="" draggable="false">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AIC[art||(PK[k]||{}).art]||AIC.villa}"/></svg>`}</span>`};
-const isTile=(b,col)=>kTile(kOf(b),col!==undefined?col:bcOf(b.id),b.art);
+const isTile=(b,col)=>{const k=kOf(b),cc=col!==undefined?col:bcOf(b.id);if(k==='gm'){const g=((typeof plOf==='function'&&plOf(b.id))||{}).game||b.game,gm=g&&GAMES.find(z=>z[0]===g);if(gm)return `<span class="itile" style="--tc:${tileCol(k,cc)}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`}return kTile(k,cc,b.art)};
 const isUrl=k=>ISI[k]?'isl/'+ISI[k]+'.webp':null,kOf=b=>b?((typeof plOf==='function'&&plOf(b.id)||{}).kind||b.kind):null;
 const isImg=(k,cls)=>{const u=isUrl(k);return u?`<img class="${cls}" src="${u}" alt="" draggable="false">`:''};
 const aGlyph=(k,x,y,sz,c='#1C1C1E')=>`<g transform="translate(${x-sz/2} ${y-sz/2}) scale(${sz/24})"><path d="${AIC[k]||AIC.villa}" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
@@ -2462,7 +2468,7 @@ function glInit(){
   const pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
   gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;
-uniform vec2 res;uniform vec2 off;uniform float R;uniform mat3 rot;uniform sampler2D tex;uniform float ready;uniform float hide;uniform float night;uniform float tmax;uniform vec3 seaC;uniform vec3 landC;uniform vec3 edgeC;
+uniform vec2 res;uniform vec2 off;uniform float R;uniform mat3 rot;uniform sampler2D tex;uniform float ready;uniform float hide;uniform float night;uniform float tmax;uniform vec3 seaC;uniform vec3 landC;uniform vec3 edgeC;uniform float arc;
 float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -2470,7 +2476,7 @@ float landH(vec3 g){vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7)
 void main(){
  vec2 q=gl_FragCoord.xy-res*.5-off;q.y=-q.y;
  float r=length(q)/R;
- if(r>1.){vec2 s=vec2(q.x/(R*.62),(q.y-R*1.07)/(R*.055));float sh=exp(-dot(s,s)*1.2)*.18;float g=exp(-(r-1.)*R/(R*.03+3.))*.35;float hl=exp(-(r-1.)*R/(R*.09+6.))*.5;float tot=sh+g+hl+1e-4;vec3 c=(vec3(.12,.25,.42)*sh+vec3(1.)*g+vec3(.42,.8,1.)*hl)/tot;gl_FragColor=vec4(c,clamp(tot,0.,1.));return;}
+ if(r>1.){vec2 s=vec2(q.x/(R*.62),(q.y-R*1.07)/(R*.055));float sh=exp(-dot(s,s)*1.2)*.18;float g=exp(-(r-1.)*R/(R*.03+3.))*.35;float hl=exp(-(r-1.)*R/(R*.09+6.))*.5;float tot=sh+g+hl+1e-4;vec3 c=(vec3(.12,.25,.42)*sh+vec3(1.)*g+vec3(.42,.8,1.)*hl)/tot;float at=exp(-(r-1.)*R/(R*.05+10.))*.55*arc;c=mix(c,vec3(.45,.75,1.),at/(tot+at+1e-4));gl_FragColor=vec4(c,clamp(tot*(1.-arc*.5)+at,0.,1.));return;}
  vec3 n=vec3(q/R,sqrt(1.-r*r));
  vec3 g=rot*n;
  float th=acos(clamp(g.z,-1.,1.)),ph=atan(g.y,g.x);
@@ -2478,6 +2484,7 @@ void main(){
  vec2 uv=vec2(.5)+d*vec2(cos(ph),sin(ph));
  vec3 Ls=normalize(vec3(-.5,-.62,.7));float dif=max(dot(n,Ls),0.);
  vec3 sea=mix(seaC*vec3(.42,.6,.95),min(seaC*1.12+vec3(.0,.06,.04),vec3(1.)),smoothstep(.0,.95,dif));
+ sea=mix(sea,mix(vec3(.05,.27,.62),vec3(.2,.55,.92),smoothstep(.0,.95,dif)),arc*.85);
  vec3 col=sea;
  vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7))*1.6;
  float l=n3(wg*1.25)*.62+n3(wg*3.1+7.)*.28+n3(g*11.)*.1;
@@ -2488,6 +2495,7 @@ void main(){
  lc=mix(lc,landC*1.06,smoothstep(.7,.85,1.-bio)*.5);
  vec3 Lw=rot*Ls;float hill=clamp((l-landH(normalize(g+Lw*.014)))*30.,-1.,1.);
  lc*=1.+(hill*.10+smoothstep(.6,.75,v)*.05)*smoothstep(.556,.59,v);
+ lc=mix(lc,mix(vec3(.24,.56,.26),vec3(.52,.74,.34),bio)*(1.+hill*.12),arc*.75);
  lc=mix(lc,vec3(.97,.98,1.),cold*.85);
  lc=mix(lc,edgeC,(1.-smoothstep(.01,.03,v-.552))*.95);
  float lake=smoothstep(.70,.72,n3(g*8.+5.))*smoothstep(.6,.64,v);
@@ -2498,13 +2506,16 @@ void main(){
  col*=mix(.9,1.04,dif);
  col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),24.)*.09*(1.-m);
  col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),6.)*.03;
- col=mix(col,vec3(.75,.93,1.),pow(1.-n.z,3.)*.5);
- gl_FragColor=vec4(col,1.);}`));
+ col=mix(col,vec3(.75,.93,1.),pow(1.-n.z,3.)*.5*(1.-arc*.75));
+ if(arc>0.){float cl=smoothstep(.56,.78,n3(g*4.2+vec3(0.,0.,3.))*.65+n3(g*9.+1.)*.35);col=mix(col,vec3(1.),cl*.7*arc);
+  float L=dot(col,vec3(.299,.587,.114));col=mix(vec3(L),col,1.+.1*arc);
+  col=mix(col,vec3(.62,.86,1.),smoothstep(.9,1.,r)*.35*arc);}
+ gl_FragColor=vec4(clamp(col,0.,1.),1.);}`));
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 'link';
   gl.useProgram(pr);
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const U={};['res','R','rot','tex','ready','hide','night','tmax','seaC','landC','edgeC','off'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const U={};['res','R','rot','tex','ready','hide','night','tmax','seaC','landC','edgeC','off','arc'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
   const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([245,233,214,255]));
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   Object.assign(GL,{gl,U,tx,c});
@@ -2526,11 +2537,12 @@ function glTex(){
 /* ---------- home screen: the Earth as an arc across the bottom, your six apps on it, genres up in the sky ---------- */
 const H3=()=>BLANK&&GL.ok&&!NOWORLD;
 function arcK(){if(!H3())return 0;const zA=fitZ(),zO=zMin()*1.45;if(zA<=zO)return 1;const t=Math.max(0,Math.min(1,(Z-zO)/(zA-zO)));return t*t*(3-2*t)}
-let AGc=null;function arcGeo(){const w=mapEl.clientWidth,h=mapEl.clientHeight,nv=$('#nav'),mr=mapEl.getBoundingClientRect(),nt=nv?nv.getBoundingClientRect().top-mr.top:h-96,key=w+'|'+h+'|'+Math.round(nt);if(AGc&&AGc.key===key)return AGc;
- const R=Math.min(Math.max(w*1.08,360),900),dock=nt-12-68,tip=dock-Math.max(70,Math.min(130,h*.11));return AGc={key,R,tip,cy:tip+R,cx:w/2,dock,nt,w,h}}
-const SKY=[['moon','talk','Talk','Chat, polls and news'],['sun','plan','Plan','Plans, countdowns and costs'],['mars','work','Get things done','Notes, lists and goals'],['saturn','fun','Fun','Photos, games and music']];
-const SKYK={talk:['gc','an','po','dq','sh','wr','ht'],plan:['pl','cd','ck','ex','br','rd','fo','dy'],work:['nt','bd','wb','ch','id','rm','fc','hb','gl','su','lk'],fun:['al','gm','mu','tm','bk','ml','dc']};
-const dockOf=()=>{let d=(S.dock||[]).filter(id=>id&&B(id)&&B(id).placed&&plOf(id));if(!S.dock){const L=(S.placed||[]).filter(p=>p.kind!=='lg'&&p.x>0).map(p=>p.id);d=['s_chat','s_notes','s_board','s_album',...L].filter((v,i,a)=>a.indexOf(v)===i&&B(v)&&plOf(v)).slice(0,6)}return d.slice(0,6)};
+let AGc=null;function arcGeo(){const w=mapEl.clientWidth,h=mapEl.clientHeight,nv=$('#nav'),mr=mapEl.getBoundingClientRect(),nt=nv?nv.getBoundingClientRect().top-mr.top:h-96,rows=dockRows(),key=w+'|'+h+'|'+Math.round(nt)+'|'+rows;if(AGc&&AGc.key===key)return AGc;
+ const R=Math.min(Math.max(w*1.08,360),900),dock=nt-12-68-(rows-1)*60,tip=dock-Math.max(70,Math.min(130,h*.11));return AGc={key,R,tip,cy:tip+R,cx:w/2,dock,nt,w,h}}
+const SKY=[['moon','talk','Talk','Chat, polls and news'],['sun','plan','Plan','Plans, countdowns and costs'],['mars','work','Get things done','Notes, lists and goals'],['saturn','fun','Fun','Photos, games and music'],['comet','trip','Trip','Money, rooms and the bill']];
+const SKYK={talk:['gc','an','po','dq','sh','wr','ht'],plan:['pl','cd','ck','br','rd','dy'],trip:['ex','fo','tb','ow','kt','tp','cx','rr'],work:['nt','wb','ch','id','rm','lk'],fun:['al','gm','mu','tm','bk','ml','dc']};
+const dockOf=()=>{let d=(S.dock||[]).filter(id=>id&&B(id)&&B(id).placed&&plOf(id));if(!S.dock){const L=(S.placed||[]).filter(p=>p.kind!=='lg'&&p.x>0).map(p=>p.id);d=['s_chat','s_notes','s_board','s_album',...L].filter((v,i,a)=>a.indexOf(v)===i&&B(v)&&plOf(v)).slice(0,6)}return d.slice(0,DOCKMAX)};
+const DOCKMAX=12,dockRows=()=>{try{return Math.max(1,Math.ceil(Math.min(DOCKMAX,dockOf().length+1)/6))}catch(e){return 1}};
 const logoCol=()=>{const BG=S.badge||{};return (BG.k==='pic'&&BG.c)?BG.c:(BG.bg||'#B3122A')};
 function openApp(id){closeSheet();const v={s_notes:'settings',s_board:'daily',s_album:'photos'}[id];if(v)return show(v);if(!$('#v-world').classList.contains('on'))show('world');openBuilding(id)}
 // spinning: drag turns the ball, it keeps rolling a little, then drifts slowly on its own
@@ -2556,19 +2568,20 @@ let h3W=0;function h3Build(){const v=$('#v-world');if(!v||$('#h3'))return;const 
  dk.addEventListener('click',e=>{if(held){held=0;return}const a=e.target.closest('[data-dk]');if(a)return openApp(a.dataset.dk);if(e.target.closest('.dkadd')){document.querySelectorAll('#asph').forEach((s,i)=>{s.classList.remove('nudge');void s.offsetWidth;setTimeout(()=>s.classList.add('nudge'),i*90)});toast('Spin the planet and tap an app')}});
  if(!h3W){h3W=1;addEventListener('resize',()=>{AGc=null;h3Draw()});setInterval(()=>{if($('#v-world').classList.contains('on'))h3Pins()},2500)}}
 function h3Draw(){h3Build();const G=arcGeo(),d=$('#h3');if(!d)return;d.style.setProperty('--tip',G.tip+'px');d.style.setProperty('--dock',G.dock+'px');
- const D=dockOf(),lc=logoCol(),lt=cRatio(lc,'#FFFFFF')<2;$('#h3dock').innerHTML=[...Array(6)].map((_,i)=>{const id=D[i],b=id&&B(id);if(!b)return `<button class="dkadd" aria-label="Add an app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`;const c=S.chats.find(x=>x.b===id),n=c?unread(c):0;return `<button class="dka${lt?' lt':''}" data-dk="${id}" aria-label="${esc(tName(b)[0])}">${isTile(b,lc)}${n?`<i class="apn">${n>99?'99+':n}</i>`:''}</button>`}).join('');
- const sk=$('#h3sky');sk.style.height=Math.max(140,G.tip-40)+'px';
+ const D=dockOf(),lc=logoCol(),lt=cRatio(lc,'#FFFFFF')<2;$('#h3dock').innerHTML=[...Array(Math.max(6,Math.min(DOCKMAX,D.length+1)))].map((_,i)=>{const id=D[i],b=id&&B(id);if(!b)return `<button class="dkadd" aria-label="Add an app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`;const c=S.chats.find(x=>x.b===id),n=c?unread(c):0;return `<button class="dka${lt?' lt':''}" data-dk="${id}" aria-label="${esc(tName(b)[0])}">${isTile(b,lc)}${n?`<i class="apn">${n>99?'99+':n}</i>`:''}</button>`}).join('');
+ const sk=$('#h3sky');sk.style.height=Math.max(140,G.tip-62)+'px';
  // one big planet made of every app, a ball of bubbles you spin like on a watch
- const skyH=Math.max(160,G.tip-40-74),ALLA=[];SKY.forEach(([bd,c,n])=>libItems(c).forEach((a,i)=>ALLA.push(Object.assign({c,i,gn:n},a))));
+ const skyH=Math.max(160,G.tip-62-74),ALLA=[];SKY.forEach(([bd,c,n])=>libItems(c).forEach((a,i)=>ALLA.push(Object.assign({c,i,gn:n},a))));
  const N=ALLA.length,Rs=Math.max(110,Math.min(G.w*.43,(skyH-56)*.5,260)),bs=Math.round(Math.max(42,Math.min(64,Rs*.36)));
  const pts=ALLA.map((_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;return[Math.cos(t)*r,y,Math.sin(t)*r]});
  sk.innerHTML=`<div id="asph" style="width:${Rs*2+bs}px;height:${Rs*2+bs}px;top:${Math.max(0,(skyH-56-Rs*2-bs)/2).toFixed(0)}px"><i class="asglow" style="width:${Rs*2}px;height:${Rs*2}px"></i>${ALLA.map((a,i)=>{const gm=a.g&&GAMES.find(z=>z[0]===a.g),on=a.have&&D.includes(a.have);return `<button class="asb${a.have?' have':''}${on?' on':''}" data-sa="${a.c}|${a.i}" style="width:${bs}px;height:${bs}px;margin:${-bs/2}px 0 0 ${-bs/2}px" aria-label="${esc(a.n)}"><span class="asi">${gm?`<span class="itile" style="--tc:${gm[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`:kTile(a.k,a.have?lc:undefined)}</span><b>${esc(short(a.n,12))}</b></button>`}).join('')}</div>
- <div class="asleg">${SKY.map(([bd,c,n])=>`<button data-asg="${c}" class="sg-${bd}">${n}</button>`).join('')}</div>`;
+ <div class="asleg">${SKY.map(([bd,c,n])=>`<button data-asg="${c}" class="sg-${bd}">${c==='work'?'To-do':n}</button>`).join('')}</div>`;
  ASP.pts=pts;ASP.els=[...sk.querySelectorAll('.asb')];ASP.R=Rs;ASP.cat=ALLA.map(a=>a.c);asphWire();asphRun();
  h3Pins()}
 function h3Pins(){const P=$('#h3pins');if(!P)return;const G=arcGeo(),L=[MEMBERS.find(m=>m.id==='me'),...dWho()].filter(Boolean),sh=L.slice(0,9),pw=26,gap=32;
  P.innerHTML=sh.map((m,i)=>{const x=G.cx+(i-(sh.length-1)/2)*gap,y=G.cy-Math.sqrt(Math.max(0,G.R*G.R-(x-G.cx)**2)),ang=Math.asin(Math.max(-1,Math.min(1,(x-G.cx)/G.R)))*180/Math.PI;return `<button class="h3p" data-pid="${m.id}" style="left:${(x-pw/2).toFixed(1)}px;top:${(y-pw*4/3+3).toFixed(1)}px;transform:rotate(${ang.toFixed(1)}deg)" aria-label="${esc(m.id==='me'?'You':m.name)}">${pinSVG(pcol(m),pIni(m),pw,pOn(m))}</button>`}).join('')+(L.length>9?`<span class="h3more" style="left:${(G.cx+(sh.length/2)*gap).toFixed(0)}px;top:${(G.tip-26).toFixed(0)}px">+${L.length-9}</span>`:'')}
 // a planet's apps, laid out in a honeycomb you can drag around like on a watch
+function appIcons(){return SKY.map(([bd,c,n])=>[n,libItems(c).map(x=>{const gm=x.g&&GAMES.find(z=>z[0]===x.g);return[x.n,gm?`<span class="itile" style="--tc:${gm[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`:kTile(x.k)]})])}
 function libItems(cat){const out=[];(SKYK[cat]||[]).forEach(k=>{const p=PK[k];if(!p&&k!=='gm')return;if(k==='gm'){GAMES.forEach(([g,n,d])=>{const have=(S.placed||[]).find(q=>q.kind==='gm'&&q.game===g);out.push({k,g,n,d,have:have&&have.id})});return}
  const have=(S.placed||[]).filter(q=>q.kind===k&&B(q.id));if(have.length)have.forEach(q=>out.push({k,n:tName(B(q.id))[0],d:p.d,have:q.id}));else out.push({k,n:p.n,d:p.d,have:null})});return out}
 function openLib(cat){const S0=SKY.find(s=>s[1]===cat);if(!S0)return;let o=$('#lib');if(!o){o=document.createElement('div');o.id='lib';o.setAttribute('role','dialog');$('#app').appendChild(o)}o.setAttribute('aria-label',S0[2]+' apps');o.className='on lb-'+S0[0];
@@ -2588,8 +2601,8 @@ function closeLib(){const o=$('#lib');if(o)o.classList.remove('on');h3Draw()}
 function libApp(a,cat){const LR=()=>{if($('#lib')&&$('#lib').classList.contains('on'))openLib(cat);h3Draw()};const D=dockOf(),on=a.have&&D.includes(a.have),pk=PK[a.k]||{},gm=a.g&&GAMES.find(z=>z[0]===a.g);
  sheet(`<div class="libsh"><span class="lbic big">${gm?`<span class="itile" style="--tc:${gm[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`:kTile(a.k,a.have?logoCol():undefined)}</span><h2>${esc(a.n)}</h2><p class="mute">${esc(a.d||pk.d||'')}</p></div>
  ${a.have?`<button class="btn" id="laopen" style="width:100%">Open</button>${on?`<button class="btn sec" id="larm" style="width:100%;margin-top:10px">Remove from home screen</button>`:`<button class="btn sec" id="laadd" style="width:100%;margin-top:10px">Add to home screen</button>`}`:`<button class="btn" id="laget" style="width:100%">Get</button><p class="mute" style="text-align:center;font-size:13px;margin-top:8px">Adds it for everyone in ${esc(dWorld())} and puts it on your home screen</p>`}`);
- const pin=id=>{const d=dockOf();if(d.includes(id))return true;if(d.length<6){S.dock=[...d,id];save();h3Draw();return true}
-  sheet(`<h2>Your home screen is full</h2><p class="mute">Pick one to swap out. It stays on its planet.</p><div class="pkl">${d.map(x=>{const b=B(x);return b?`<button class="pkr" data-sw="${x}"><span class="pki im">${isTile(b,logoCol())}</span><span class="grow"><b>${esc(tName(b)[0])}</b></span></button>`:''}).join('')}</div>`);
+ const pin=id=>{const d=dockOf();if(d.includes(id))return true;if(d.length<DOCKMAX){S.dock=[...d,id];save();h3Draw();return true}
+  sheet(`<h2>Your home screen is full</h2><p class="mute">You can have 12. Pick one to swap out. It stays on the planet.</p><div class="pkl">${d.map(x=>{const b=B(x);return b?`<button class="pkr" data-sw="${x}"><span class="pki im">${isTile(b,logoCol())}</span><span class="grow"><b>${esc(tName(b)[0])}</b></span></button>`:''}).join('')}</div>`);
   document.querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>{S.dock=dockOf().map(y=>y===x.dataset.sw?id:y);save();h3Draw();closeSheet();LR();toast('Added to your home screen')});return false};
  if($('#laopen'))$('#laopen').onclick=()=>{closeLib();openApp(a.have)};
  if($('#laadd'))$('#laadd').onclick=()=>{if(pin(a.have)){closeSheet();LR();toast('Added to your home screen')}};
@@ -2613,7 +2626,7 @@ function drawGlobe(){
  const{gl,U,c}=GL,dpr=Math.min(2,window.devicePixelRatio||1),w=mapEl.clientWidth,h=mapEl.clientHeight;
  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
  gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
- gl.uniform2f(U.res,c.width,c.height);const ak=arcK(),AG=arcGeo(),Rr=Rpx()+(AG.R-Rpx())*ak,oy=(AG.cy-h/2)*ak;gl.uniform1f(U.R,Rr*dpr);gl.uniform2f(U.off,0,-oy*dpr);mapEl.classList.toggle('arc',ak>.02);document.body.classList.toggle('h3on',ak>.5);if(ak>.02&&!document.getElementById('h3'))h3Draw();gl.uniformMatrix3fv(U.rot,false,rotM(GL.a,GL.b));
+ gl.uniform2f(U.res,c.width,c.height);const ak=arcK(),AG=arcGeo(),Rr=Rpx()+(AG.R-Rpx())*ak,oy=(AG.cy-h/2)*ak;gl.uniform1f(U.R,Rr*dpr);gl.uniform2f(U.off,0,-oy*dpr);gl.uniform1f(U.arc,ak);mapEl.classList.toggle('arc',ak>.02);document.body.classList.toggle('h3on',ak>.5);if(ak>.02&&!document.getElementById('h3'))h3Draw();gl.uniformMatrix3fv(U.rot,false,rotM(GL.a,GL.b));
  gl.uniform1i(U.tex,0);gl.uniform1f(U.ready,GL.ready);gl.uniform1f(U.hide,gOv());gl.uniform1f(U.night,document.documentElement.classList.contains('night')?1:0);gl.uniform1f(U.tmax,TM);const h3=x=>{const n=parseInt(x.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};gl.uniform3fv(U.seaC,h3(seaGrey()));gl.uniform3fv(U.landC,h3(LOOK.land));gl.uniform3fv(U.edgeC,h3(LOOK.edge));
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gIsles();
 }
@@ -3614,11 +3627,11 @@ function renderDailyNotes(){
 }
 /* ---------- a new planet starts as an empty island: a plaza and a few paths. Tap + to place things on it ---------- */
 const ALL=()=>!!(S.prefs&&S.prefs.all),HIDEK=['cd','mu','fc','hb','gl','su','lk','ck'];
-const PK={lg:{n:'Team logo',art:'logo',d:'Your world\'s flag, emblem or logo',hide:1},nt:{n:'Notes',art:'notes',d:'Shared notes',hide:1},bd:{n:'Board',art:'wb',d:'Today\'s board',hide:1},gc:{n:'Group chat',art:'chat',d:'A room where everyone can talk'},wb:{n:'Whiteboard',art:'wb',d:'Draw and write together'},al:{n:'Photo album',art:'album',d:'A photo wall and a grid of everyone\'s photos'},pl:{n:'Plans',art:'plans',d:'Make plans and see who\'s going'},po:{n:'Polls',art:'poll',d:'Ask a question and vote'},cd:{n:'Countdown',art:'clock',d:'Days until the next big thing'},ck:{n:'Checklist',art:'check',d:'A shared to-do list'},ex:{n:'Split costs',art:'coin',d:'Who paid, who owes who. Even or different amounts'},mu:{n:'Playlist',art:'music',d:'Songs the group is into'},
+const PK={lg:{n:'Team logo',art:'logo',d:'Your world\'s flag, emblem or logo',hide:1},nt:{n:'Notes',art:'notes',d:'Shared notes',hide:1},bd:{n:'Board',art:'pinb',d:'Today\'s board',hide:1},gc:{n:'Group chat',art:'chat',d:'A room where everyone can talk'},wb:{n:'Whiteboard',art:'wb',d:'Draw and write together'},al:{n:'Photo album',art:'album',d:'A photo wall and a grid of everyone\'s photos'},pl:{n:'Plans',art:'plans',d:'Make plans and see who\'s going'},po:{n:'Polls',art:'poll',d:'Ask a question and vote'},cd:{n:'Countdown',art:'hglass',d:'Days until the next big thing'},ck:{n:'Checklist',art:'check',d:'A shared to-do list'},ex:{n:'Split costs',art:'coin',d:'Who paid, who owes who. Even or different amounts'},mu:{n:'Playlist',art:'music',d:'Songs the group is into'},
 sh:{n:'Shoutouts',art:'star',d:'Give friends credit for things they did'},wr:{n:'Would you rather',art:'wyr',d:'Pick one of two. See what everyone chose'},ht:{n:'Hot takes',art:'flame',d:'Post an opinion. Agree or disagree'},
-br:{n:'Who\'s bringing what',art:'bag',d:'Claim what you\'ll bring to the trip or party'},rd:{n:'Rides',art:'car',d:'Drivers offer seats, everyone grabs one'},fo:{n:'Food order',art:'bowl',d:'Collect everyone\'s order, then split it'},dy:{n:'Best day',art:'calok',d:'Tap the days you\'re free and find the best one'},
+br:{n:'Who\'s bringing what',art:'bag',d:'Claim what you\'ll bring to the trip or party'},rd:{n:'Rides',art:'car',d:'Drivers offer seats, everyone grabs one'},fo:{n:'Food order',art:'bowl',d:'Collect everyone\'s order, then split it'},dy:{n:'Best day',art:'sunup',d:'Tap the days you\'re free and find the best one'},
 ch:{n:'Chores',art:'rota',d:'Chores that rotate between people'},id:{n:'Ideas',art:'bulb',d:'Drop ideas and vote the best up'},rm:{n:'Reminders',art:'bell',d:'Things not to forget, with dates'},
-bk:{n:'Bucket list',art:'peak',d:'Things to do together someday'},ml:{n:'Most likely to',art:'trophy',d:'Vote who in the group fits best'},dc:{n:'Decider',art:'dice',d:'Spin a wheel when nobody can choose'}};
+bk:{n:'Bucket list',art:'peak',d:'Things to do together someday'},ml:{n:'Most likely to',art:'trophy',d:'Vote who in the group fits best'},dc:{n:'Decider',art:'wheel',d:'Spin a wheel when nobody can choose'},tb:{n:'Trip budget',art:'tb',d:'What the group can still spend, per person and per day'},ow:{n:'Who owes who',art:'ow',d:'Adds up every Split costs app and settles up'},kt:{n:'Group pot',art:'kt',d:'Everyone chips in, spend from one pot'},tp:{n:'Tip and tax',art:'tp',d:'Split a bill with tip in seconds'},cx:{n:'Currency',art:'cx',d:'Convert prices with the group\'s rate'},rr:{n:'Rooms',art:'rr',d:'Who sleeps where, or shuffle it'}};
 Object.assign(AIC,{logo:'M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6zM9 11.5l2 2 4-4',poll:'M5 20V10M12 20V4M19 20v-7',clock:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l3 2M10 2h4',check:'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11',coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2',music:'M9 18V5l11-2v13M6.5 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 18.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',notes:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',chat:'M4 5h16v11H9l-5 4z',wb:'M3 4h18v12H3zM8 20l2-4M16 20l-2-4M7 11l3-3 3 2 4-4',album:'M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4M15 8.5h.01',plans:'M5 6h14v14H5zM5 10h14M9 3v5M15 3v5'});
 function syncPlaced(){(S.placed||[]).forEach(p=>{if(p.kind==='gm'&&!p.game&&p.name==='Ape brain'){p.name='Games';const bb=B(p.id);if(bb)bb.name='Games'}});if(BLANK&&S.starter&&!S.starter2){S.starter2=1;const ok=!(S.placed||[]).some(p=>Math.abs(p.x-C.x)<420&&Math.abs(p.y-(C.y+980+TDY))<400);if(ok)(S.placed=S.placed||[]).push({id:'s_album',kind:'al',name:'Photos',x:C.x,y:C.y+980+TDY});save()}if(BLANK&&!S.starter){S.starter=1;const nm='Messages';S.placed=[...starterSet(nm),...(S.placed||[])];S.starter2=1;const pc=S.chats.find(c=>c.id==='pl');if(pc)pc.b='s_chat';save()}if(BLANK&&S.isl1&&!S.isl2){S.isl2=1;(S.placed||[]).filter(p=>ST_ANG[p.id]!=null).forEach(p=>Object.assign(p,ringAt(ST_ANG[p.id])));save()}if(BLANK&&!S.isl1){S.isl2=1;S.isl1=1;const L=S.placed=S.placed||[];if(!L.some(p=>p.id==='s_logo'))L.push({id:'s_logo',kind:'lg',name:WK==='moon'?'Our logo':'Team logo'});L.forEach(p=>{p.x=-1e4;p.y=-1e4});L.filter(p=>ST_ANG[p.id]!=null).forEach(p=>Object.assign(p,ringAt(ST_ANG[p.id])));L.filter(p=>ST_OUT[p.id]!=null).forEach(p=>Object.assign(p,ringAt2(ST_OUT[p.id])));L.filter(p=>ST_ANG[p.id]==null&&ST_OUT[p.id]==null).forEach(p=>{const[x,y]=isleSpot(p.id);p.x=x;p.y=y});save()}(S.placed||[]).forEach(p=>{if(!B(p.id))BLD.push({id:p.id,art:PK[p.kind].art,name:p.name,x:p.x,y:p.y,s:1,isl:'home',placed:p.kind})})}
 const rimR=a=>(HOME_L+24)*(1+.032*Math.sin(3*a+.4)+.022*Math.sin(5*a+.4*1.7)+.012*Math.sin(8*a+.4*.6));
@@ -3779,9 +3792,9 @@ function renderMoonBtn(){if(WK!=='moon'||$('#tofy'))return;const b=document.crea
  b.onclick=()=>{buzz&&buzz();b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');const n=PARTNER?dName(PARTNER):'them';toast(`Sent to ${n}`);S.tofy=(S.tofy||0)+1;save();setTimeout(()=>toast(`${n} is thinking of you too`),4200)}}
 /* ---------- getting things done: focus, habits, goals, standup, links ... and an arcade ---------- */
 Object.assign(PK,{fc:{n:'Focus room',art:'fc',d:'Focus timer. See who\'s heads-down right now',cat:'work'},hb:{n:'Habits',art:'hb',d:'Daily habits with streaks, done together',cat:'work'},gl:{n:'Weekly goals',art:'gl',d:'Everyone\'s goals for the week, checked off together',cat:'work'},su:{n:'Standup',art:'su',d:'Yesterday, today, anything blocking. Once a day',cat:'work'},lk:{n:'Links',art:'lk',d:'Useful links and resources, sorted by tag',cat:'work'},gm:{n:'Games',art:'gm',d:'Quick daily games: Only you, Five letters, Ape brain',cat:'fun'}});
-Object.assign(AIC,{fc:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 1.5M9 2h6',hb:'M4 12l4 4 8-9M14 17h6M17 14v6',gl:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',su:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',lk:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',gm:'M7 7h10a4.5 4.5 0 0 1 4.4 3.6l.9 4.7a2.7 2.7 0 0 1-4.8 2.1L15.9 15H8.1l-1.6 2.4a2.7 2.7 0 0 1-4.8-2.1l.9-4.7A4.5 4.5 0 0 1 7 7ZM8 9.6v3.6M6.2 11.4h3.6M15.2 10.6a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0M17.2 12.6a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0'});
-const catCol=k=>{const c=(CATS.find(x=>x[2].includes(k))||[])[0];return{talk:'#2F6FDB',plan:'#D9542B',work:'#2B8A57',fun:'#C03A7B'}[c]||'#6E6E73'};
-const CATS=[['talk','Talk',['gc','an','po','dq','sh','wr','ht']],['plan','Plan',['pl','cd','ck','ex','br','rd','fo','dy']],['work','Get things done',['fc','hb','gl','su','lk','wb','ch','id','rm']],['fun','Fun and memories',['al','gm','mu','tm','bk','ml','dc']]];
+Object.assign(AIC,{tb:'M4 7h15a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 20H4zM4 7V5.5A1.5 1.5 0 0 1 5.5 4H16v3M15 12.5h5.5v3H15a1.5 1.5 0 0 1 0-3z',ow:'M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4',kt:'M8 3h8M9 3v3C6 7.5 5 10 5 13a7 7 0 0 0 14 0c0-3-1-5.5-4-7V3M12 10.5v7M14 12h-2.8a1.3 1.3 0 0 0 0 2.6h1.6a1.3 1.3 0 0 1 0 2.6H10',tp:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 9h.01M14.5 15h.01M15 8.5 9 15.5',cx:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9',rr:'M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15M6.8 12.2a1.8 1.8 0 1 0 0-.01',pinb:'M3.5 5h17v13h-17zM9 18l-2 3M15 18l2 3M7.5 9h4v4h-4zM14 9.5h3M14 12.5h2.5',hglass:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',sunup:'M12 4v2.5M5.3 7.3l1.8 1.8M18.7 7.3l-1.8 1.8M2.5 15h2.5M19 15h2.5M7.5 15a4.5 4.5 0 0 1 9 0M3 19h18',wheel:'M12 21.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 4.5v17M4.6 8.75l14.8 8.5M4.6 17.25l14.8-8.5M10 1.5h4L12 4z',fc:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 1.5M9 2h6',hb:'M4 12l4 4 8-9M14 17h6M17 14v6',gl:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',su:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',lk:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',gm:'M7 7h10a4.5 4.5 0 0 1 4.4 3.6l.9 4.7a2.7 2.7 0 0 1-4.8 2.1L15.9 15H8.1l-1.6 2.4a2.7 2.7 0 0 1-4.8-2.1l.9-4.7A4.5 4.5 0 0 1 7 7ZM8 9.6v3.6M6.2 11.4h3.6M15.2 10.6a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0M17.2 12.6a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0'});
+const catCol=k=>{const c=(CATS.find(x=>x[2].includes(k))||[])[0];return{talk:'#2F6FDB',plan:'#D9542B',work:'#2B8A57',fun:'#C03A7B',trip:'#0B7285'}[c]||'#6E6E73'};
+const CATS=[['talk','Talk',['gc','an','po','dq','sh','wr','ht']],['plan','Plan',['pl','cd','ck','br','rd','dy']],['trip','Trip money',['ex','fo','tb','ow','kt','tp','cx','rr']],['work','Get things done',['lk','wb','ch','id','rm']],['fun','Fun and memories',['al','gm','mu','tm','bk','ml','dc']]];
 const hsh=str=>{let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967296};
 const tdy=()=>new Date().toISOString().slice(0,10),dayK=o=>new Date(Date.now()-o*864e5).toISOString().slice(0,10);
 const avS=id=>av(id==='me'?me:(M(id)||me));
@@ -4059,7 +4072,7 @@ function openFood(b){const T=bdOf(b.id,{place:'',list:[]}),$f=n=>'$'+(Math.round
  $('#fogo').onclick=()=>{const t=$('#fot').value.trim();if(!t)return toast('Add what you want');const p=Math.round((parseFloat(String($('#fopr').value).replace(/[^0-9.]/g,''))||0)*100)/100;T.list.push({id:nid('f'),who:'me',t,p});save();openFood(b)};
  document.querySelectorAll('[data-fox]').forEach(x=>x.onclick=()=>{T.list=T.list.filter(z=>z.id!==x.dataset.fox);save();keepY(()=>openFood(b))});
  if($('#foclr'))$('#foclr').onclick=()=>{if(!confirm('Clear this order for everyone?'))return;T.list=[];T.place='';save();openFood(b)};
- if($('#fosplit'))$('#fosplit').onclick=()=>{if(T.list.some(i=>!i.p))return toast('Add a price to every order first');const ex=(S.placed||[]).find(p=>p.kind==='ex'&&B(p.id));if(!ex)return toast('Add a Split costs app first. It\'s on the sun');
+ if($('#fosplit'))$('#fosplit').onclick=()=>{if(T.list.some(i=>!i.p))return toast('Add a price to every order first');const ex=(S.placed||[]).find(p=>p.kind==='ex'&&B(p.id));if(!ex)return toast('Add a Split costs app first. It\'s in Trip');
   const sh={};T.list.forEach(i=>{sh[i.who]=Math.round(((sh[i.who]||0)+i.p)*100)/100});const E=bdOf(ex.id,{list:[]});E.list.push({id:'x'+Date.now().toString(36),t:T.place||b.name,amt:Math.round(tot*100)/100,by:'me',at:Date.now(),shares:sh,split:Object.keys(sh)});save();toast(`Added ${$f(tot)} to ${tName(B(ex.id))[0]}`)}}
 
 // PLAN: best day
@@ -4132,7 +4145,101 @@ function openDecide(b){const T=bdOf(b.id,{opts:['Tacos','Pizza','Burgers','Sushi
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){g.setAttribute('transform',`rotate(${turns%360})`)}else{g.style.transition='none';g.style.transform='rotate(0deg)';void g.getBoundingClientRect();g.style.transition='transform 3.2s cubic-bezier(.15,.85,.2,1)';g.style.transform=`rotate(${turns}deg)`}
   setTimeout(()=>{T.last={t:T.opts[k],by:'me',at:Date.now()};save();$('#dcres').innerHTML=`It's <b>${esc(T.opts[k])}</b>`;$('#dcgo').disabled=false;navigator.vibrate&&navigator.vibrate(20)},matchMedia('(prefers-reduced-motion: reduce)').matches?50:3300)}}
 
-function openPlaced(b){const k=b.placed;setIn(b.id);if(k==='nt')return show('settings');if(k==='lg')return openBadge();if(k==='al')return openAlbum(b);const OPN={po:openPoll,cd:openCount,ck:openCheck,ex:openExp,mu:openMusic,dq:openDQ,an:openAnn,tm:openTeams,fc:openFocus,hb:openHabits,gl:openGoals,su:openStandup,lk:openLinks,gm:openGames,sh:openShout,wr:openWYR,ht:openTakes,br:openBring,rd:openRides,fo:openFood,dy:openDays,ch:openChores,id:openIdeas,rm:openRemind,bk:openBucket,ml:openLikely,dc:openDecide};if(OPN[k])return OPN[k](b);if(k==='bd')return show('daily');
+/* ---------- trip money apps ---------- */
+const $m=n=>(n<0?'-':'')+'$'+(Math.round(Math.abs(n)*100)/100).toFixed(2);
+const numOf=v=>Math.round((parseFloat(String(v||'').replace(/[^0-9.]/g,''))||0)*100)/100;
+const exIsles=()=>(S.placed||[]).filter(p=>p.kind==='ex'&&B(p.id));
+const exAll=()=>exIsles().flatMap(p=>bdOf(p.id,{list:[]}).list);
+const exToFirst=(it,msg)=>{const ex=exIsles()[0];if(!ex){toast('Add a Split costs app first. It\'s in Trip');return false}bdOf(ex.id,{list:[]}).list.push(Object.assign({id:'x'+Date.now().toString(36),at:Date.now()},it));save();if(msg)toast(msg);return true};
+
+// TRIP: budget
+const TBC=[['food','Food'],['stay','Stay'],['fun','Activities'],['go','Getting around'],['other','Other']];
+function openBudget(b,st){const T=bdOf(b.id,{total:0,end:'',list:[],ex:true});st=st||{cat:'food'};
+ const exSp=T.ex?exAll().filter(x=>!x.pay).reduce((s,x)=>s+x.amt,0):0,own=T.list.reduce((s,x)=>s+x.amt,0),spent=own+exSp,left=T.total-spent,ppl=whoAll().length;
+ const days=T.end?Math.max(1,Math.ceil((new Date(T.end+'T23:59')-Date.now())/864e5)):0,pct=T.total?Math.min(100,spent/T.total*100):0;
+ const byCat=TBC.map(([k,n])=>[n,T.list.filter(x=>x.cat===k).reduce((s,x)=>s+x.amt,0)]).filter(x=>x[1]>0);if(exSp)byCat.push(['From Split costs',exSp]);
+ sheet(`${bHead(b,'?Set how much the group wants to spend on the trip. Add what you spend, and it shows what\'s left per person and per day. Things in Split costs count too.')}
+ <div class="bxcard"><b>Trip budget</b><div class="tbrow"><input type="text" id="tbt" inputmode="decimal" placeholder="Total for the group" aria-label="Total budget for the group" value="${T.total?T.total:''}"><input type="date" id="tbe" aria-label="Last day of the trip" value="${esc(T.end)}"></div><small class="mute">Total for everyone · last day of the trip</small></div>
+ ${T.total?`<div class="tbbar" role="img" aria-label="${Math.round(pct)}% spent"><i style="width:${pct.toFixed(1)}%;background:${pct>=100?'#D70015':pct>80?'#E8590C':'#2B8A57'}"></i></div>
+ <div class="exsum"><div><small>Spent</small><b>${$m(spent)}</b></div><div><small>${left>=0?'Left':'Over by'}</small><b class="${left>=0?'pos':'neg'}">${$m(Math.abs(left))}</b></div><div><small>Each person</small><b>${$m(left/ppl)}</b></div></div>
+ ${days&&left>0?`<p class="tbday">That's <b>${$m(left/days)}</b> a day for the group for the next ${days} day${days>1?'s':''}.</p>`:''}`:'<p class="mute">Type a total to see what\'s left.</p>'}
+ ${byCat.length?`<div class="bxcard"><b>Where it went</b>${byCat.map(([n,v])=>`<div class="exr"><span>${esc(n)}</span><b>${$m(v)}</b></div>`).join('')}</div>`:''}
+ <label class="tbinc"><input type="checkbox" id="tbex"${T.ex?' checked':''}> Count everything in Split costs</label>
+ <div class="bxcard"><b>Add spending</b><input type="text" id="tbn" maxlength="40" placeholder="What was it?"><input type="text" id="tba" inputmode="decimal" placeholder="Amount" style="margin-top:8px">
+  <div class="rolech">${TBC.map(([k,n])=>`<button class="mchip${st.cat===k?' on':''}" data-tbc="${k}" aria-pressed="${st.cat===k}">${n}</button>`).join('')}</div>
+  <button class="btn" id="tbgo" style="width:100%;margin-top:8px">Add</button></div>
+ ${T.list.length?`<div class="bxcard"><b>Spending</b>${T.list.slice().reverse().map(x=>`<div class="exr"><span>${esc(x.t)}<small>${esc(nmOf(x.by))} · ${esc((TBC.find(c=>c[0]===x.cat)||['',''])[1])}</small></span><b>${$m(x.amt)}</b><button class="exdel" data-tbx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join('')}</div>`:''}`);bWire(b);
+ const keep=()=>({cat:st.cat});
+ $('#tbt').onchange=()=>{T.total=numOf($('#tbt').value);save();keepY(()=>openBudget(b,keep()))};
+ $('#tbe').onchange=()=>{T.end=$('#tbe').value;save();keepY(()=>openBudget(b,keep()))};
+ $('#tbex').onchange=()=>{T.ex=$('#tbex').checked;save();keepY(()=>openBudget(b,keep()))};
+ document.querySelectorAll('[data-tbc]').forEach(x=>x.onclick=()=>{st.cat=x.dataset.tbc;document.querySelectorAll('[data-tbc]').forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-pressed',y===x)})});
+ $('#tbgo').onclick=()=>{const t=$('#tbn').value.trim()||'Spending',a=numOf($('#tba').value);if(!a)return toast('Add an amount');T.list.push({id:nid('t'),t,amt:a,cat:st.cat,by:'me',at:Date.now()});T.list=T.list.slice(-300);save();openBudget(b,keep());toast('Added')};
+ document.querySelectorAll('[data-tbx]').forEach(x=>x.onclick=()=>{T.list=T.list.filter(z=>z.id!==x.dataset.tbx);save();keepY(()=>openBudget(b,keep()))})}
+
+// TRIP: who owes who, across every Split costs app
+function openOwe(b){const ppl=whoAll(),L=exAll(),bal=expBal({list:L},ppl),owe=expSettle(bal),isl=exIsles();
+ sheet(`${bHead(b,'?Adds up everything in all your Split costs apps and shows the fewest payments that make everyone even.')}
+ ${!isl.length?'<p class="mute">Add a Split costs app first. Everything you add there shows up here.</p>':`
+ <div class="bxcard"><b>Everyone</b>${ppl.map(p=>{const v=bal[p]||0;return `<div class="exr"><span>${esc(nmOf(p))}</span><b class="${v>.005?'pos':v<-.005?'neg':''}">${Math.abs(v)<.005?'Even':(v>0?'Gets back ':'Owes ')+$m(Math.abs(v))}</b></div>`}).join('')}</div>
+ ${owe.length?`<div class="bxcard"><b>Pay these to settle up</b>${owe.map(([a,c,n],i)=>`<div class="exr"><span><b>${esc(nmOf(a))}</b> ${a==='me'?'pay':'pays'} <b>${esc(nmOf(c))}</b></span><b>${$m(n)}</b><button class="exp-paid" data-owp="${i}">Paid</button></div>`).join('')}</div>
+ <button class="btn sec" id="owcp" style="width:100%">Copy the list</button>`:'<p class="mute exeven">Everyone is even.</p>'}
+ <p class="mute" style="font-size:13px;margin-top:12px">From ${L.filter(x=>!x.pay).length} thing${L.filter(x=>!x.pay).length===1?'':'s'} in ${isl.length} Split costs app${isl.length>1?'s':''}.</p>`}`);bWire(b);
+ document.querySelectorAll('[data-owp]').forEach(x=>x.onclick=()=>{const[a,c,n]=owe[+x.dataset.owp];if(exToFirst({pay:true,by:a,to:c,amt:Math.round(n*100)/100},'Marked as paid'))openOwe(b)});
+ if($('#owcp'))$('#owcp').onclick=()=>{const t=owe.map(([a,c,n])=>`${nmOf(a)} pays ${nmOf(c)} ${$m(n)}`).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied')).catch(()=>prompt('Copy this',t))}}
+
+// TRIP: group pot (everyone chips in, spend from it)
+function openPot(b){const T=bdOf(b.id,{ins:[],outs:[]}),tin=T.ins.reduce((s,x)=>s+x.amt,0),tout=T.outs.reduce((s,x)=>s+x.amt,0),left=tin-tout,per={};T.ins.forEach(x=>per[x.who]=(per[x.who]||0)+x.amt);
+ sheet(`${bHead(b,'?Everyone puts money in at the start. Pay for group things out of it. If there\'s money left at the end, it shows what each person gets back.')}
+ <div class="exsum"><div><small>Put in</small><b>${$m(tin)}</b></div><div><small>Spent</small><b>${$m(tout)}</b></div><div><small>Left</small><b class="${left>=0?'pos':'neg'}">${$m(left)}</b></div></div>
+ <div class="bxcard"><b>Put money in</b><div class="tbrow"><input type="text" id="kti" inputmode="decimal" placeholder="Amount"><button class="nsave" id="ktigo">Add</button></div></div>
+ <div class="bxcard"><b>Spend from the pot</b><input type="text" id="kton" maxlength="40" placeholder="What for?"><div class="tbrow" style="margin-top:8px"><input type="text" id="ktoa" inputmode="decimal" placeholder="Amount"><button class="nsave" id="ktogo">Spend</button></div></div>
+ ${Object.keys(per).length?`<div class="bxcard"><b>Who put in</b>${Object.entries(per).map(([p,v])=>`<div class="exr"><span>${esc(nmOf(p))}${left>0&&tin?`<small>Gets back ${$m(left*v/tin)} if we stop now</small>`:''}</span><b>${$m(v)}</b></div>`).join('')}</div>`:''}
+ ${T.ins.length+T.outs.length?`<div class="bxcard"><b>History</b>${[...T.ins.map(x=>({...x,k:'in'})),...T.outs.map(x=>({...x,k:'out'}))].sort((a,c)=>c.at-a.at).map(x=>`<div class="exr"><span>${x.k==='in'?esc(nmOf(x.who))+' put in':esc(x.t)}<small>${x.k==='in'?'Into the pot':esc(nmOf(x.by))+' spent'} · ${ago(x.at)}</small></span><b class="${x.k==='in'?'pos':''}">${x.k==='in'?'+':'−'}${$m(x.amt)}</b>${(x.who||x.by)==='me'?`<button class="exdel" data-ktx="${x.k}|${x.id}" aria-label="Remove">×</button>`:''}</div>`).join('')}</div>`:''}`);bWire(b);
+ $('#ktigo').onclick=()=>{const a=numOf($('#kti').value);if(!a)return toast('Add an amount');T.ins.push({id:nid('i'),who:'me',amt:a,at:Date.now()});save();feedAdd('me',`put ${$m(a)} in the pot`,{});openPot(b)};
+ $('#ktogo').onclick=()=>{const a=numOf($('#ktoa').value);if(!a)return toast('Add an amount');T.outs.push({id:nid('o'),t:$('#kton').value.trim()||'Spent',by:'me',amt:a,at:Date.now()});save();openPot(b);if(a>left)toast('That\'s more than what\'s left')};
+ document.querySelectorAll('[data-ktx]').forEach(x=>x.onclick=()=>{const[k,id]=x.dataset.ktx.split('|');T[k==='in'?'ins':'outs']=T[k==='in'?'ins':'outs'].filter(z=>z.id!==id);save();keepY(()=>openPot(b))})}
+
+// TRIP: tip and tax
+function openTip(b){const T=bdOf(b.id,{pct:20}),ppl=whoAll();let bill='',n=ppl.length,pct=T.pct;
+ sheet(`${bHead(b,'?Type the bill, pick a tip, and see what everyone pays. You can send it straight to Split costs.')}
+ <input type="text" id="tpb" inputmode="decimal" placeholder="Bill total (with tax)" aria-label="Bill total" style="font-size:22px;font-weight:700;text-align:center">
+ <p class="mute exl">Tip</p><div class="seg" role="radiogroup" aria-label="Tip">${[0,15,18,20,25].map(p=>`<button role="radio" data-tpp="${p}" class="${pct===p?'on':''}" aria-checked="${pct===p}">${p?p+'%':'None'}</button>`).join('')}</div>
+ <p class="mute exl">Splitting between</p><div class="tpn"><button class="nsave" id="tpm" aria-label="One fewer person">−</button><b id="tpnv">${n}</b><button class="nsave" id="tpp" aria-label="One more person">+</button></div>
+ <div class="exsum"><div><small>Tip</small><b id="tpt">$0.00</b></div><div><small>Total</small><b id="tptt">$0.00</b></div><div><small>Each</small><b id="tpe" class="pos">$0.00</b></div></div>
+ <button class="btn sec" id="tpsx" style="width:100%">I paid. Send to Split costs</button>`);bWire(b);
+ const calc=()=>{const v=numOf($('#tpb').value),t=v*pct/100;$('#tpt').textContent=$m(t);$('#tptt').textContent=$m(v+t);$('#tpe').textContent=$m((v+t)/n);$('#tpnv').textContent=n;return v+t};
+ $('#tpb').oninput=calc;$('#tpm').onclick=()=>{n=Math.max(1,n-1);calc()};$('#tpp').onclick=()=>{n=Math.min(30,n+1);calc()};
+ document.querySelectorAll('[data-tpp]').forEach(x=>x.onclick=()=>{pct=+x.dataset.tpp;T.pct=pct;save();document.querySelectorAll('[data-tpp]').forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-checked',y===x)});calc()});
+ $('#tpsx').onclick=()=>{const tot=Math.round(calc()*100)/100;if(!tot)return toast('Type the bill first');exToFirst({t:'Bill with '+pct+'% tip',amt:tot,by:'me',split:ppl.slice()},`Added ${$m(tot)}, split ${ppl.length} ways`)};calc()}
+
+// TRIP: currency
+const CXL=[['EUR','€'],['GBP','£'],['MXN','MX$'],['CAD','C$'],['JPY','¥'],['AUD','A$'],['CHF','Fr'],['Other','']];
+function openCur(b){const T=bdOf(b.id,{code:'EUR',sym:'€',rate:0});
+ sheet(`${bHead(b,'?Set today\'s rate once and everyone in the group can convert prices. Look up the rate before you go, it changes every day.')}
+ <div class="rolech">${CXL.map(([c,s])=>`<button class="mchip${T.code===c?' on':''}" data-cxc="${c}" aria-pressed="${T.code===c}">${c}</button>`).join('')}</div>
+ <div class="bxcard"><b>Today's rate</b><div class="tbrow"><span class="cxl">$1 =</span><input type="text" id="cxr" inputmode="decimal" placeholder="How many ${esc(T.code)}" value="${T.rate||''}" aria-label="How many ${esc(T.code)} for one dollar"><span class="cxl">${esc(T.code)}</span></div></div>
+ ${T.rate?`<div class="cxbox"><label><small>Dollars</small><input type="text" id="cxu" inputmode="decimal" placeholder="$0"></label><span aria-hidden="true">⇄</span><label><small>${esc(T.code)}</small><input type="text" id="cxf" inputmode="decimal" placeholder="${esc(T.sym||T.code)}0"></label></div>
+ <div class="bxcard"><b>Quick look</b>${[1,5,10,20,50,100].map(v=>`<div class="exr"><span>${esc(T.sym||'')}${(v*(T.rate>=20?100:1)).toLocaleString()} ${esc(T.code)}</span><b>${$m(v*(T.rate>=20?100:1)/T.rate)}</b></div>`).join('')}</div>`:'<p class="mute">Type the rate to start converting.</p>'}`);bWire(b);
+ document.querySelectorAll('[data-cxc]').forEach(x=>x.onclick=()=>{const c=CXL.find(z=>z[0]===x.dataset.cxc);let code=c[0],sym=c[1];if(code==='Other'){code=(prompt('Currency code (like THB)')||'').trim().toUpperCase().slice(0,4);if(!code)return;sym=''}if(code!==T.code)T.rate=0;T.code=code;T.sym=sym;save();openCur(b)});
+ $('#cxr').onchange=()=>{T.rate=parseFloat(String($('#cxr').value).replace(/[^0-9.]/g,''))||0;T.by='me';save();openCur(b)};
+ if($('#cxu')){const u=$('#cxu'),f=$('#cxf'),fmt=v=>String(Math.round(v*100)/100);u.oninput=()=>{const v=parseFloat(u.value.replace(/[^0-9.]/g,''));f.value=isNaN(v)?'':fmt(v*T.rate)};f.oninput=()=>{const v=parseFloat(f.value.replace(/[^0-9.]/g,''));u.value=isNaN(v)?'':fmt(v/T.rate)}}}
+
+// TRIP: rooms and beds
+function openRooms(b){const T=bdOf(b.id,{rooms:[],as:{}}),ppl=whoAll(),occ=r=>ppl.filter(p=>T.as[p]===r.id),mine=T.as.me,un=ppl.filter(p=>!T.rooms.some(r=>r.id===T.as[p]));
+ sheet(`${bHead(b,'?Add the rooms and how many people fit in each. Pick yours, or shuffle everyone into a random spot.')}
+ <div class="bxlist">${T.rooms.map(r=>{const o=occ(r),full=o.length>=r.beds;return `<div class="rrc"><div class="grow"><b>${esc(r.n)}</b><small>${o.length}/${r.beds} · ${o.map(p=>esc(nmOf(p))).join(', ')||'Empty'}</small></div>${mine===r.id?`<button class="mchip on" data-rrl="${r.id}">Leave</button>`:`<button class="mchip" data-rrj="${r.id}"${full?' disabled':''}>${full?'Full':'Pick'}</button>`}${xBtn('data-rrx',r.id,r.n)}</div>`}).join('')||'<p class="mute">No rooms yet.</p>'}</div>
+ ${un.length&&T.rooms.length?`<p class="mute">No spot yet: ${un.map(p=>esc(nmOf(p))).join(', ')}</p>`:''}
+ <div class="bxcard"><b>Add a room</b><input type="text" id="rrn" maxlength="30" placeholder="Room name (Bunk room, Couch)"><div class="tpn" style="margin-top:8px"><span class="mute">Fits</span><button class="nsave" id="rrm" aria-label="Fewer">−</button><b id="rrbv">2</b><button class="nsave" id="rrp" aria-label="More">+</button><button class="nsave" id="rrgo" style="margin-left:auto">Add</button></div></div>
+ ${T.rooms.length?`<button class="btn sec" id="rrsh" style="width:100%">Shuffle everyone</button>`:''}`);bWire(b);
+ let beds=2;$('#rrm').onclick=()=>{beds=Math.max(1,beds-1);$('#rrbv').textContent=beds};$('#rrp').onclick=()=>{beds=Math.min(12,beds+1);$('#rrbv').textContent=beds};
+ $('#rrgo').onclick=()=>{const n=$('#rrn').value.trim();if(!n)return toast('Name the room');T.rooms.push({id:nid('r'),n,beds});save();openRooms(b)};
+ document.querySelectorAll('[data-rrj]').forEach(x=>x.onclick=()=>{T.as.me=x.dataset.rrj;save();keepY(()=>openRooms(b))});
+ document.querySelectorAll('[data-rrl]').forEach(x=>x.onclick=()=>{delete T.as.me;save();keepY(()=>openRooms(b))});
+ document.querySelectorAll('[data-rrx]').forEach(x=>x.onclick=()=>{T.rooms=T.rooms.filter(r=>r.id!==x.dataset.rrx);Object.keys(T.as).forEach(p=>{if(T.as[p]===x.dataset.rrx)delete T.as[p]});save();keepY(()=>openRooms(b))});
+ if($('#rrsh'))$('#rrsh').onclick=()=>{const cap=T.rooms.reduce((s,r)=>s+r.beds,0);if(!confirm(`Shuffle all ${ppl.length} people into the rooms?${cap<ppl.length?` Only ${cap} spots, so ${ppl.length-cap} won't get one.`:''}`))return;const sl=T.rooms.flatMap(r=>Array(r.beds).fill(r.id)).sort(()=>Math.random()-.5),P=ppl.slice().sort(()=>Math.random()-.5);T.as={};P.forEach((p,i)=>{if(sl[i])T.as[p]=sl[i]});save();openRooms(b);toast('Shuffled')}}
+
+function openPlaced(b){const k=b.placed;setIn(b.id);if(k==='nt')return show('settings');if(k==='lg')return openBadge();if(k==='al')return openAlbum(b);const OPN={po:openPoll,cd:openCount,ck:openCheck,ex:openExp,mu:openMusic,dq:openDQ,an:openAnn,tm:openTeams,fc:openFocus,hb:openHabits,gl:openGoals,su:openStandup,lk:openLinks,gm:openGames,sh:openShout,wr:openWYR,ht:openTakes,br:openBring,rd:openRides,fo:openFood,dy:openDays,ch:openChores,id:openIdeas,rm:openRemind,bk:openBucket,ml:openLikely,dc:openDecide,tb:openBudget,ow:openOwe,kt:openPot,tp:openTip,cx:openCur,rr:openRooms};if(OPN[k])return OPN[k](b);if(k==='bd')return show('daily');
  if(k==='gc'){let c=S.chats.find(x=>x.b===b.id);if(!c){c={id:'c'+Date.now(),b:b.id,name:b.name,who:['me',...(PLANET?PLANET.who:[])],t:Date.now()};S.chats.push(c);save()}return openChat(c)}
  if(k==='wb')return openWB(b);
  const more=moreBtn(b);
@@ -5461,7 +5568,7 @@ function show(v){setTimeout(()=>{if(!$('#sheet').classList.contains('on'))tip(v)
  R[v]?.();
  if(v==='world')setTimeout(playMoments,1100);
 }
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='world'&&!NOWORLD&&$('#v-world').classList.contains('on')&&!$('#sheet').classList.contains('on')){if(atHome())openBadge();else goHome();return}if(v==='+apps'){return appsDr()}if(v==='+ws'){appsDr(false);return openWS()}appsDr(false);if(v==='+isl'){if(NOWORLD)return show('world');if(!$('#v-world').classList.contains('on'))show('world');return islandsMenu()}if(v.startsWith('b:')){closeSheet();show('world');return openBuilding(v.slice(2))}show(v)};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='world'&&!NOWORLD){closeSheet();try{closeLib()}catch(e){}try{appsDr(false)}catch(e){}if(!$('#v-world').classList.contains('on'))show('world');goHome();setTimeout(()=>{try{h3Draw();asphRun()}catch(e){}},60);return}if(v==='+apps'){return appsDr()}if(v==='+ws'){appsDr(false);return openWS()}appsDr(false);if(v==='+isl'){if(NOWORLD)return show('world');if(!$('#v-world').classList.contains('on'))show('world');return islandsMenu()}if(v.startsWith('b:')){closeSheet();show('world');return openBuilding(v.slice(2))}show(v)};
 /* ---------- your world's badge (the middle tab) and app colours, per world ---------- */
 const hexRGB=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
 const rgbHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -5472,7 +5579,7 @@ function readable(h,bg){let c=h,i=0;while((cRatio(c,'#FFFFFF')<4.6||cRatio(c,bg)
 const UI_SW=[['#005FCC','Blue'],['#C62828','Red'],['#E8457C','Pink'],['#F28C28','Orange'],['#2E9D5B','Green'],['#1FA3A3','Teal'],['#6A2C91','Purple'],['#1B2A5E','Navy'],['#7A4A2A','Brown'],['#1F1719','Black']];
 const uiOf=()=>S.ui||{mode:'world'};
 function uiCols(){const u=uiOf();let base=u.mode==='custom'?u.acc:u.mode==='world'?badgeCol():'#005FCC';if(!base||lum(base)>.75)base='#005FCC';
- const blank=NOWORLD||(u.mode==='world'&&!S.badge),tint=u.mode==='default'||blank?'#F2F2F7':mixH(base,'#F2F2F7',u.bg==='strong'?.88:.96),acc=readable(base,tint);return{acc,acc2:mixH(acc,'#FFFFFF',.88),bg:tint}}
+ const blank=NOWORLD||(u.mode==='world'&&!S.badge),tint='#F2F2F7',acc=readable(base,tint);return{acc,acc2:mixH(acc,'#FFFFFF',.88),bg:tint}}
 function applyUI(){const c=uiCols(),r=document.documentElement.style;r.setProperty('--acc',c.acc);r.setProperty('--acc2',c.acc2);r.setProperty('--bg2',c.bg);const nb=c.bg==='#F2F2F7'?null:mixH(c.acc,'#FAFAFA',uiOf().bg==='strong'?.86:.93);r.setProperty('--navbg',nb||'rgba(249,249,249,.94)');r.setProperty('--navink',nb?readable(c.acc,nb):'#6C6C70');r.setProperty('--navon',nb?readable(c.acc,nb):c.acc);r.setProperty('--navpill',nb?mixH(c.acc,'#FFFFFF',.78):'transparent');r.setProperty('--mute',c.bg==='#F2F2F7'?'#6C6C70':'#545458');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c.bg}
 function badgeSVG(sz){const b=S.badge||{};
  if(b.k==='pic'&&b.src)return `<img class="wbimg" src="${b.src}" alt="" style="width:${sz}px;height:${sz}px">`;
@@ -5506,7 +5613,7 @@ function openBadge(){const b=Object.assign({k:'logo',bg:'#B3122A',fg:'#F2C94C',e
   ${b.k==='logo'?`<h3>Symbol</h3><div class="bdem">${Object.keys(EMB).map(k=>`<button data-bem="${k}" class="${b.em===k?'on':''}" aria-label="${k}" aria-pressed="${b.em===k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EMB[k]}"/></svg></button>`).join('')}</div>
   <h3>Symbol colour</h3>${sw('fg',b.fg)}<h3>Background</h3>${sw('bg',b.bg)}`
   :`<button class="btn" id="bdpic" style="width:100%;margin-top:12px">${b.src?'Change photo':'Choose a photo'}</button>`}
-  <h3 class="hq">App colours ${helpBtn('Match picture tints the app with your group picture. Colours belong to this map, so the app changes when you switch maps.','About app colours')}</h3><div class="seg" role="radiogroup" aria-label="App colours">${[['world','Match picture'],['custom','Pick'],['default','Grey']].map(([k,n])=>`<button role="radio" data-um="${k}" aria-checked="${u.mode===k}" class="${u.mode===k?'on':''}">${n}</button>`).join('')}</div>
+  <h3 class="hq">App colours ${helpBtn('Match picture tints the app with your group picture. Colours belong to this map, so the app changes when you switch maps.','About app colours')}</h3><div class="seg" role="radiogroup" aria-label="App colours">${[['world','Match picture'],['custom','Pick'],['default','Blue']].map(([k,n])=>`<button role="radio" data-um="${k}" aria-checked="${u.mode===k}" class="${u.mode===k?'on':''}">${n}</button>`).join('')}</div>
   ${u.mode==='custom'?`<div class="flsw uisw" role="group" aria-label="Accent colour">${UI_SW.map(([c,n])=>`<button data-uc="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${u.acc===c}" class="${u.acc===c?'on':''}"></button>`).join('')}<label class="fcust${UI_SW.some(x=>x[0]===u.acc)?'':' on'}" aria-label="Any colour"><input type="color" id="ucc" value="${u.acc||'#005FCC'}"><span></span></label></div>`:''}
   <button class="btn" id="bdgo" style="width:100%;margin-top:16px">Done</button>`;
   document.querySelectorAll('[data-bk]').forEach(x=>x.onclick=()=>{if(x.dataset.bk==='pic'&&!b.src)return pick();b.k=x.dataset.bk;prev()});
