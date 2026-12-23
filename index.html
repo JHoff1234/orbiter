@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Orbiter</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
@@ -11,6 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orbiter">
 <meta name="theme-color" content="#f9f9f9">
+<script>/* reload by itself when a newer version is deployed */(function(){var B="1797998293";function chk(){if(location.protocol.indexOf('http')!==0)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!==B){var u=location.pathname+'?v='+j.b+location.hash;try{if(sessionStorage.getItem('orb-up')===j.b)return;sessionStorage.setItem('orb-up',j.b)}catch(e){}location.replace(u)}}).catch(function(){})}setTimeout(chk,3000);setInterval(chk,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});addEventListener('pageshow',function(e){if(e.persisted)chk()})})();</script>
 <meta name="claude:search" content="The Empire: a social map prototype for a small friend group, with a calm interface and an expressive world. Daily is a cluster of note bubbles, each a friend's picture ringed in their mood colour, with your own note editable at the top. A mood pill at the top of the map opens a grey pop-up menu of feelings, and a bell button opens upcoming plans and activity. Profile options (edit, customize, share) live in a grey gear menu. Every building's room is a bright illustrated dining room with a window view, chairs round a table and a cork board of wall photos; walls, floor and window view are customizable, and photos can be removed from the wall. Friend islands stack above and below yours. A planet button on the map lets you create separate planets for friend groups (like a trip), each its own world with chosen friends and its own colour look: earthy presets, a lava planet, or custom land and water colours. Daily note bubbles drift away from the cursor and bounce when tapped. The Forum flag has a shape, colour and symbol editor. Friends give each other ridiculous titles, and what they do (renames, upgrades, decorations) shows once as a moment on the map, with buildings popping in and upgrades sparkling. Mix-and-match kingdom cosmetics (one hat, one frame, one item) on profile pictures and map pins. Light, Apple-style design: a clean map with pale water and green islands, white building tiles with icons, large titles, grouped lists and blue accents. A shared island with group-chat buildings, role houses where offline friends go, a shack that appears for the 11th resident and can found its own island, renameable places, a group flag, room upgrades voted on together, a photo wall, meeting islands with idea boards, a pickup field, a what's-new feed, plans you can share into group chats, stickers on buildings, one-tap waves, polls in group chats, plans that become photo memories, a birthday card the group signs, a free-to-hang status, a question of the day, a lore book of inside jokes, a weekly gazette, a shared song mix per chat, quiet hours, winter snow, an invite preview, a penalty shootout mini-game, chat countdowns, an activity glow on the map, and black serif-styled Settings, Daily, Messages and Profile tabs. Press and hold a friend's pin to wave. Press and hold a building to peek inside (who is there, latest message, plan). Harbor Blue (#3A78BE) water and blue UI accent. Natural island colours: green land, sand beaches. Settings preview of a bigger world: 5 islands with 10 people each. Mute for group chats and DMs. Daily ends with an all-caught-up note. Plans with Maybe answers and a who's-bringing-what checklist. Royal decree from the mascot king on the Forum rim. Keyboard access to buildings. Daily time capsule: sealed notes that all open on New Year's Day. Profile trophy shelf with Colosseum record, shootout best, memories and lore written.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Pinyon+Script&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -1678,6 +1681,22 @@ body:has(#lib.on) #sheet{z-index:73!important}body:has(#lib.on) #shade{z-index:7
 #sheet .mlp{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;border-radius:16px;background:var(--panel,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.06);padding:12px 6px;font:inherit;color:inherit}#sheet .mlp b{font-size:13.5px}#sheet .mlp small{color:#8E8E93;font-size:12px}#sheet .mlp.on{box-shadow:0 0 0 2px var(--acc,#007AFF)}#sheet .mlp.win{background:rgba(255,204,0,.2)}
 #sheet .dcw{position:relative;width:min(260px,70vw);margin:6px auto 0}#sheet .dcw svg{width:100%;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}#sheet .dcptr{position:absolute;left:50%;top:-6px;margin-left:-11px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #1C1C1E;z-index:1}
 #sheet .dcres{text-align:center;font-size:18px;min-height:26px;margin:12px 0}
+#asph{position:relative;margin:0 auto;touch-action:none;pointer-events:auto;cursor:grab}
+#asph .asglow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.7),rgba(140,200,255,.35) 55%,rgba(90,170,255,.12) 72%,transparent 74%);box-shadow:0 0 60px 10px rgba(110,190,255,.25);pointer-events:none}
+#asph .asb{position:absolute;left:50%;top:50%;padding:0;border:0;background:none;border-radius:50%;will-change:transform;transform-origin:50% 50%}
+#asph .asi{display:block;width:100%;height:100%}
+#asph .asi .itile{width:100%!important;height:100%!important;border-radius:50%!important;display:grid!important;box-shadow:0 3px 8px rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.9)!important}
+#asph .asi .itile svg{width:56%;height:56%}
+#asph .asb:not(.have) .asi{opacity:.82}
+#asph .asb.on::after{content:'';position:absolute;right:0;bottom:2px;width:12px;height:12px;border-radius:50%;background:#34C759;border:2px solid #fff}
+#asph .asb b{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;font:700 11.5px -apple-system,system-ui,sans-serif;color:#111;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 0 #fff,-1px -1px 0 #fff;opacity:0;transition:opacity .2s;pointer-events:none}
+#asph .asb.lab b{opacity:1}
+#asph.nudge{animation:skyn .5s cubic-bezier(.2,.9,.3,1.3)}
+.asleg{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px;pointer-events:auto}
+.asleg button{border:0;border-radius:999px;padding:6px 11px;font:600 12.5px -apple-system,system-ui,sans-serif;color:#1C1C1E;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.asleg button::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0;background:var(--g)}
+.asleg .sg-moon{--g:#1A54D3}.asleg .sg-sun{--g:#E8590C}.asleg .sg-mars{--g:#0C7541}.asleg .sg-saturn{--g:#AA2363}
+body.h3on #v-world.on #map{pointer-events:none}
 </style>
 </head>
 <body>
@@ -2514,20 +2533,38 @@ const SKYK={talk:['gc','an','po','dq','sh','wr','ht'],plan:['pl','cd','ck','ex',
 const dockOf=()=>{let d=(S.dock||[]).filter(id=>id&&B(id)&&B(id).placed&&plOf(id));if(!S.dock){const L=(S.placed||[]).filter(p=>p.kind!=='lg'&&p.x>0).map(p=>p.id);d=['s_chat','s_notes','s_board','s_album',...L].filter((v,i,a)=>a.indexOf(v)===i&&B(v)&&plOf(v)).slice(0,6)}return d.slice(0,6)};
 const logoCol=()=>{const BG=S.badge||{};return (BG.k==='pic'&&BG.c)?BG.c:(BG.bg||'#B3122A')};
 function openApp(id){closeSheet();const v={s_notes:'settings',s_board:'daily',s_album:'photos'}[id];if(v)return show(v);if(!$('#v-world').classList.contains('on'))show('world');openBuilding(id)}
+// spinning: drag turns the ball, it keeps rolling a little, then drifts slowly on its own
+const ASP={ax:-.25,ay:0,vx:0,vy:0,drag:null,moved:0,raf:0,pts:[],els:[],R:100,cat:[],tgt:null};
+function asphDraw(){const{ax,ay,pts,els,R}=ASP,ca=Math.cos(ay),sa=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+ for(let i=0;i<els.length;i++){const[p0,p1,p2]=pts[i],x1=p0*ca+p2*sa,z1=-p0*sa+p2*ca,y2=p1*cx-z1*sx,z2=p1*sx+z1*cx,e=els[i],f=(z2+1)/2,k=.38+.62*Math.pow(f,1.3),op=Math.max(0,Math.min(1,(z2+.45)/.5));
+  e.style.transform=`translate(${(x1*R).toFixed(1)}px,${(y2*R).toFixed(1)}px) scale(${k.toFixed(3)})`;e.style.opacity=op.toFixed(2);e.style.zIndex=Math.round(f*100);e.style.pointerEvents=z2>-.1?'auto':'none';e.classList.toggle('lab',z2>.82)}}
+function asphRun(){if(ASP.raf)return;let t0=performance.now();const step=now=>{const dt=Math.min(50,now-t0);t0=now;const vis=$('#v-world')&&$('#v-world').classList.contains('on')&&document.body.classList.contains('h3on')&&!document.hidden;
+  if(!vis||!ASP.els.length||!ASP.els[0].isConnected){ASP.raf=0;return}
+  if(!ASP.drag){if(ASP.tgt){const d=ASP.tgt.ax-ASP.ax;ASP.ax+=d*.12;ASP.ay+=.002*dt/16;if(Math.abs(d)<.003)ASP.tgt=null}else{ASP.ay+=ASP.vy*dt/16;ASP.ax+=ASP.vx*dt/16;ASP.vy*=.94;ASP.vx*=.9;if(Math.abs(ASP.vy)<.0012&&!matchMedia('(prefers-reduced-motion: reduce)').matches)ASP.ay+=.0012*dt/16}ASP.ax=Math.max(-1.25,Math.min(1.25,ASP.ax))}
+  asphDraw();ASP.raf=requestAnimationFrame(step)};ASP.raf=requestAnimationFrame(step)}
+function asphGo(c){const L=ASP.pts.filter((_,i)=>ASP.cat[i]===c);if(!L.length)return;const y=L.reduce((s,p)=>s+p[1],0)/L.length;ASP.tgt={ax:Math.asin(Math.max(-1,Math.min(1,y)))};ASP.vx=ASP.vy=0;asphRun()}
+function asphWire(){const el=$('#asph');if(!el||el._w)return;el._w=1;
+ el.addEventListener('pointerdown',e=>{ASP.drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now()};ASP.moved=0;ASP.tgt=null;ASP.vx=ASP.vy=0});
+ addEventListener('pointermove',e=>{const d=ASP.drag;if(!d)return;const dx=e.clientX-d.lx,dy=e.clientY-d.ly;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>7)ASP.moved=1;if(!ASP.moved)return;d.lx=e.clientX;d.ly=e.clientY;const R=ASP.R||100;ASP.ay+=dx/R;ASP.ax-=dy/R;ASP.vy=dx/R;ASP.vx=-dy/R;ASP.ax=Math.max(-1.25,Math.min(1.25,ASP.ax));asphDraw()});
+ const up=()=>{if(!ASP.drag)return;ASP.drag=null;asphRun();if(ASP.moved)setTimeout(()=>ASP.moved=0,60)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)asphRun()});
 let h3W=0;function h3Build(){const v=$('#v-world');if(!v||$('#h3'))return;const d=document.createElement('div');d.id='h3';d.innerHTML=`<div id="h3sky"></div><div id="h3pins"></div><div id="h3dock" role="toolbar" aria-label="Your apps"></div>`;v.appendChild(d);
- $('#h3sky').onclick=e=>{const a=e.target.closest('[data-sa]');if(a){const[c,i]=a.dataset.sa.split('|');const it=libItems(c)[+i];if(it)libApp(it,c);return}const l=e.target.closest('[data-sky]');if(l)openLib(l.dataset.sky)};
+ $('#h3sky').onclick=e=>{if(ASP.moved){ASP.moved=0;return}const g=e.target.closest('[data-asg]');if(g)return asphGo(g.dataset.asg);const a=e.target.closest('[data-sa]');if(a){const[c,i]=a.dataset.sa.split('|');const it=libItems(c)[+i];if(it)libApp(it,c);return}const l=e.target.closest('[data-sky]');if(l)openLib(l.dataset.sky)};
  $('#h3pins').onclick=e=>{const p=e.target.closest('[data-pid]');if(!p)return;const id=p.dataset.pid;if(id==='me')return show('profile');openFriend(id)};
  const dk=$('#h3dock');let ht=0,held=0;dk.addEventListener('pointerdown',e=>{const a=e.target.closest('[data-dk]');held=0;if(!a)return;clearTimeout(ht);ht=setTimeout(()=>{held=1;navigator.vibrate&&navigator.vibrate(8);const id=a.dataset.dk,b=B(id);popMenu(a,[{id:'dk_open',t:'Open',ic:'<path d="M7 17 17 7M9 7h8v8"/>',go:()=>openApp(id)},'-',{id:'dk_rm',t:'Remove from home screen',ic:'<path d="M5 12h14"/>',go:()=>{S.dock=dockOf().filter(x=>x!==id);save();h3Draw();toast('Removed. It\'s still on its planet')}}],{title:b?tName(b)[0]:''})},480)});
  ['pointerup','pointerleave','pointercancel'].forEach(k=>dk.addEventListener(k,()=>clearTimeout(ht)));
- dk.addEventListener('click',e=>{if(held){held=0;return}const a=e.target.closest('[data-dk]');if(a)return openApp(a.dataset.dk);if(e.target.closest('.dkadd')){document.querySelectorAll('.skyb').forEach((s,i)=>{s.classList.remove('nudge');void s.offsetWidth;setTimeout(()=>s.classList.add('nudge'),i*90)});toast('Tap a planet to pick an app')}});
+ dk.addEventListener('click',e=>{if(held){held=0;return}const a=e.target.closest('[data-dk]');if(a)return openApp(a.dataset.dk);if(e.target.closest('.dkadd')){document.querySelectorAll('#asph').forEach((s,i)=>{s.classList.remove('nudge');void s.offsetWidth;setTimeout(()=>s.classList.add('nudge'),i*90)});toast('Spin the planet and tap an app')}});
  if(!h3W){h3W=1;addEventListener('resize',()=>{AGc=null;h3Draw()});setInterval(()=>{if($('#v-world').classList.contains('on'))h3Pins()},2500)}}
 function h3Draw(){h3Build();const G=arcGeo(),d=$('#h3');if(!d)return;d.style.setProperty('--tip',G.tip+'px');d.style.setProperty('--dock',G.dock+'px');
  const D=dockOf(),lc=logoCol(),lt=cRatio(lc,'#FFFFFF')<2;$('#h3dock').innerHTML=[...Array(6)].map((_,i)=>{const id=D[i],b=id&&B(id);if(!b)return `<button class="dkadd" aria-label="Add an app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`;const c=S.chats.find(x=>x.b===id),n=c?unread(c):0;return `<button class="dka${lt?' lt':''}" data-dk="${id}" aria-label="${esc(tName(b)[0])}">${isTile(b,lc)}${n?`<i class="apn">${n>99?'99+':n}</i>`:''}</button>`}).join('');
  const sk=$('#h3sky');sk.style.height=Math.max(140,G.tip-40)+'px';
- // each planet is made of its apps: bubbles packed into a ball, like a sunflower head
- const skyH=Math.max(140,G.tip-40-74),big=Math.max(.62,Math.min(1.1,Math.min(G.w/390,skyH/470)));
- sk.innerHTML=SKY.map(([bd,c,n])=>{const it=libItems(c),N=it.length,bs=Math.round((bd==='sun'?42:38)*big),k=bs*.54,P=it.map((_,i)=>{const r=k*Math.sqrt(i+.5),t=i*2.39996;return[Math.cos(t)*r,Math.sin(t)*r]}),R=Math.max(...P.map(p=>Math.hypot(p[0],p[1])))+bs/2+2;
-  return `<div class="skyb sk-${bd}" style="--d:${(R*2).toFixed(0)}px"><span class="skyo">${bd==='saturn'?'<i class="ring"></i>':''}${it.map((a,i)=>{const gm=a.g&&GAMES.find(z=>z[0]===a.g),on=a.have&&D.includes(a.have);return `<button class="skya${a.have?' have':''}${on?' on':''}" data-sa="${c}|${i}" style="left:calc(50% + ${P[i][0].toFixed(1)}px - ${bs/2}px);top:calc(50% + ${P[i][1].toFixed(1)}px - ${bs/2}px);width:${bs}px;height:${bs}px" aria-label="${esc(a.n)}">${gm?`<span class="itile" style="--tc:${gm[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`:kTile(a.k,a.have?lc:undefined)}</button>`}).join('')}</span><button class="skyl" data-sky="${c}" aria-label="All ${n} apps">${n}</button></div>`}).join('');
+ // one big planet made of every app, a ball of bubbles you spin like on a watch
+ const skyH=Math.max(160,G.tip-40-74),ALLA=[];SKY.forEach(([bd,c,n])=>libItems(c).forEach((a,i)=>ALLA.push(Object.assign({c,i,gn:n},a))));
+ const N=ALLA.length,Rs=Math.max(110,Math.min(G.w*.43,(skyH-56)*.5,260)),bs=Math.round(Math.max(42,Math.min(64,Rs*.36)));
+ const pts=ALLA.map((_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;return[Math.cos(t)*r,y,Math.sin(t)*r]});
+ sk.innerHTML=`<div id="asph" style="width:${Rs*2+bs}px;height:${Rs*2+bs}px;top:${Math.max(0,(skyH-56-Rs*2-bs)/2).toFixed(0)}px"><i class="asglow" style="width:${Rs*2}px;height:${Rs*2}px"></i>${ALLA.map((a,i)=>{const gm=a.g&&GAMES.find(z=>z[0]===a.g),on=a.have&&D.includes(a.have);return `<button class="asb${a.have?' have':''}${on?' on':''}" data-sa="${a.c}|${a.i}" style="width:${bs}px;height:${bs}px;margin:${-bs/2}px 0 0 ${-bs/2}px" aria-label="${esc(a.n)}"><span class="asi">${gm?`<span class="itile" style="--tc:${gm[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${gm[3]}</svg></span>`:kTile(a.k,a.have?lc:undefined)}</span><b>${esc(short(a.n,12))}</b></button>`}).join('')}</div>
+ <div class="asleg">${SKY.map(([bd,c,n])=>`<button data-asg="${c}" class="sg-${bd}">${n}</button>`).join('')}</div>`;
+ ASP.pts=pts;ASP.els=[...sk.querySelectorAll('.asb')];ASP.R=Rs;ASP.cat=ALLA.map(a=>a.c);asphWire();asphRun();
  h3Pins()}
 function h3Pins(){const P=$('#h3pins');if(!P)return;const G=arcGeo(),L=[MEMBERS.find(m=>m.id==='me'),...dWho()].filter(Boolean),sh=L.slice(0,9),pw=26,gap=32;
  P.innerHTML=sh.map((m,i)=>{const x=G.cx+(i-(sh.length-1)/2)*gap,y=G.cy-Math.sqrt(Math.max(0,G.R*G.R-(x-G.cx)**2)),ang=Math.asin(Math.max(-1,Math.min(1,(x-G.cx)/G.R)))*180/Math.PI;return `<button class="h3p" data-pid="${m.id}" style="left:${(x-pw/2).toFixed(1)}px;top:${(y-pw*4/3+3).toFixed(1)}px;transform:rotate(${ang.toFixed(1)}deg)" aria-label="${esc(m.id==='me'?'You':m.name)}">${pinSVG(pcol(m),pIni(m),pw,pOn(m))}</button>`}).join('')+(L.length>9?`<span class="h3more" style="left:${(G.cx+(sh.length/2)*gap).toFixed(0)}px;top:${(G.tip-26).toFixed(0)}px">+${L.length-9}</span>`:'')}
@@ -5414,7 +5451,7 @@ function closeDoc(){const ov=$('#docov');if(!ov)return;if(docTm){clearTimeout(do
 function renderSettings(){renderNotes()}
 
 /* ---------- tabs ---------- */
-const R={daily:renderDaily,msg:renderMsg,profile:renderProfile,settings:renderSettings,photos:renderPhotos,social:renderSocial,prefs:renderPrefs,world:()=>setTimeout(h3Draw,30)};
+const R={daily:renderDaily,msg:renderMsg,profile:renderProfile,settings:renderSettings,photos:renderPhotos,social:renderSocial,prefs:renderPrefs,world:()=>setTimeout(()=>{h3Draw();asphRun()},30)};
 function show(v){setTimeout(()=>{if(!$('#sheet').classList.contains('on'))tip(v)},700);
  window._noteCommit&&window._noteCommit();
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
