@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orbiter">
 <meta name="theme-color" content="#f9f9f9">
-<script>/* reload by itself when a newer version is deployed */(function(){var B="1798075706";function chk(){if(location.protocol.indexOf('http')!==0)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!==B){var u=location.pathname+'?v='+j.b+location.hash;try{if(sessionStorage.getItem('orb-up')===j.b)return;sessionStorage.setItem('orb-up',j.b)}catch(e){}location.replace(u)}}).catch(function(){})}setTimeout(chk,3000);setInterval(chk,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});addEventListener('pageshow',function(e){if(e.persisted)chk()})})();</script>
+<script>/* reload by itself when a newer version is deployed */(function(){var B="1798077951";function chk(){if(location.protocol.indexOf('http')!==0)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!==B){var u=location.pathname+'?v='+j.b+location.hash;try{if(sessionStorage.getItem('orb-up')===j.b)return;sessionStorage.setItem('orb-up',j.b)}catch(e){}location.replace(u)}}).catch(function(){})}setTimeout(chk,3000);setInterval(chk,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});addEventListener('pageshow',function(e){if(e.persisted)chk()})})();</script>
 <meta name="claude:search" content="The Empire: a social map prototype for a small friend group, with a calm interface and an expressive world. Daily is a cluster of note bubbles, each a friend's picture ringed in their mood colour, with your own note editable at the top. A mood pill at the top of the map opens a grey pop-up menu of feelings, and a bell button opens upcoming plans and activity. Profile options (edit, customize, share) live in a grey gear menu. Every building's room is a bright illustrated dining room with a window view, chairs round a table and a cork board of wall photos; walls, floor and window view are customizable, and photos can be removed from the wall. Friend islands stack above and below yours. A planet button on the map lets you create separate planets for friend groups (like a trip), each its own world with chosen friends and its own colour look: earthy presets, a lava planet, or custom land and water colours. Daily note bubbles drift away from the cursor and bounce when tapped. The Forum flag has a shape, colour and symbol editor. Friends give each other ridiculous titles, and what they do (renames, upgrades, decorations) shows once as a moment on the map, with buildings popping in and upgrades sparkling. Mix-and-match kingdom cosmetics (one hat, one frame, one item) on profile pictures and map pins. Light, Apple-style design: a clean map with pale water and green islands, white building tiles with icons, large titles, grouped lists and blue accents. A shared island with group-chat buildings, role houses where offline friends go, a shack that appears for the 11th resident and can found its own island, renameable places, a group flag, room upgrades voted on together, a photo wall, meeting islands with idea boards, a pickup field, a what's-new feed, plans you can share into group chats, stickers on buildings, one-tap waves, polls in group chats, plans that become photo memories, a birthday card the group signs, a free-to-hang status, a question of the day, a lore book of inside jokes, a weekly gazette, a shared song mix per chat, quiet hours, winter snow, an invite preview, a penalty shootout mini-game, chat countdowns, an activity glow on the map, and black serif-styled Settings, Daily, Messages and Profile tabs. Press and hold a friend's pin to wave. Press and hold a building to peek inside (who is there, latest message, plan). Harbor Blue (#3A78BE) water and blue UI accent. Natural island colours: green land, sand beaches. Settings preview of a bigger world: 5 islands with 10 people each. Mute for group chats and DMs. Daily ends with an all-caught-up note. Plans with Maybe answers and a who's-bringing-what checklist. Royal decree from the mascot king on the Forum rim. Keyboard access to buildings. Daily time capsule: sealed notes that all open on New Year's Day. Profile trophy shelf with Colosseum record, shootout best, memories and lore written.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Pinyon+Script&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -1765,14 +1765,14 @@ body:not(.h3store) #h3sky *,body:not(.h3store) #h3dock *,body:not(.h3store) #h3b
 body.h3store #h3moon{opacity:0;transform:translateX(-50%) scale(2.4);pointer-events:none!important}
 #h3back{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:3;display:flex;align-items:center;gap:2px;border:0;border-radius:99px;padding:6px 12px 6px 6px;font:600 14px -apple-system,system-ui,sans-serif;color:var(--acc);background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 #h3back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#h3mine{position:absolute;left:16px;right:16px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:14px 4px;padding:16px 8px;overflow-y:auto;border-radius:30px;background:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 10px 30px rgba(0,40,90,.18);transition:opacity .3s,transform .45s,top .3s,height .3s}
+#h3mine{position:absolute;left:16px;right:16px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:14px 4px;padding:16px 8px;overflow-y:auto;border-radius:30px;background:rgba(236,240,255,.72);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 10px 30px rgba(0,40,90,.18);transition:opacity .3s,transform .45s,top .3s,height .3s}
 .mi0{grid-column:1/-1;text-align:center;color:#fff;font:600 15px -apple-system,system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.4);margin:18px 0}
 body.h3on #h3mine{pointer-events:auto}
 body.h3store #h3mine{opacity:0;transform:translateY(60px);pointer-events:none!important}body.h3store #h3mine *{pointer-events:none!important}
 .mia{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;padding:0;font:inherit}
 .mia .mit{position:relative;width:60px;height:60px;display:block}
 .mia .itile{width:100%!important;height:100%!important;border-radius:23%!important;box-shadow:0 3px 10px rgba(0,30,60,.25)!important}
-.mia b{font:700 12px -apple-system,system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mia b{font:700 12px -apple-system,system-ui,sans-serif;color:#0B1B4D;text-shadow:none;max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .miget .mit{border-radius:23%;border:2px dashed rgba(255,255,255,.85);display:grid;place-items:center;background:rgba(255,255,255,.18)}
 .miget svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
 .itile.nimg{background:none!important;overflow:hidden}.itile.nimg img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;display:block;margin:0!important;filter:none!important;opacity:1!important}
@@ -2560,7 +2560,7 @@ void main(){
  vec2 uv=vec2(.5)+d*vec2(cos(ph),sin(ph));
  vec3 Ls=normalize(vec3(-.5,-.62,.7));float dif=max(dot(n,Ls),0.);
  vec3 sea=mix(seaC*vec3(.42,.6,.95),min(seaC*1.12+vec3(.0,.06,.04),vec3(1.)),smoothstep(.0,.95,dif));
- sea=mix(sea,mix(vec3(.05,.27,.62),vec3(.2,.55,.92),smoothstep(.0,.95,dif)),arc*.85);
+ sea=mix(sea,mix(vec3(.0,.22,.78),vec3(.05,.5,.98),smoothstep(.0,.95,dif)),arc);
  vec3 col=sea;
  vec3 wg=g*2.1+vec3(n3(g*1.7+4.1),n3(g*1.7+9.3),n3(g*1.7+1.7))*1.6;
  float l=n3(wg*1.25)*.62+n3(wg*3.1+7.)*.28+n3(g*11.)*.1;
@@ -2571,19 +2571,19 @@ void main(){
  lc=mix(lc,landC*1.06,smoothstep(.7,.85,1.-bio)*.5);
  vec3 Lw=rot*Ls;float hill=clamp((l-landH(normalize(g+Lw*.014)))*30.,-1.,1.);
  lc*=1.+(hill*.10+smoothstep(.6,.75,v)*.05)*smoothstep(.556,.59,v);
- lc=mix(lc,mix(vec3(.24,.56,.26),vec3(.52,.74,.34),bio)*(1.+hill*.12),arc*.75);
- lc=mix(lc,vec3(.97,.98,1.),cold*.85);
- lc=mix(lc,edgeC,(1.-smoothstep(.01,.03,v-.552))*.95);
+ lc=mix(lc,mix(vec3(.5,.84,.24),vec3(.62,.9,.32),bio)*(1.+hill*.04),arc);
+ lc=mix(lc,vec3(.97,.98,1.),cold*.85*(1.-arc));
+ lc=mix(lc,mix(edgeC,vec3(.82,.98,.62),arc),(1.-smoothstep(.01,.03,v-.552))*mix(.95,.7,arc));
  float lake=smoothstep(.70,.72,n3(g*8.+5.))*smoothstep(.6,.64,v);
  col=mix(sea,lc,smoothstep(.548,.556,v));col=mix(col,sea*1.03,lake);
- col=mix(col,edgeC*.97,(1.-smoothstep(.0,.007,abs(v-.552)))*.9*far);
+ col=mix(col,mix(edgeC*.97,vec3(.85,1.,.7),arc),(1.-smoothstep(.0,.007,abs(v-.552)))*.9*far);
  if(d<.5){vec3 t=ready>.5?mix(texture2D(tex,uv).rgb,sea,hide):sea;col=mix(t,col,smoothstep(.44,.5,d));}
  float m=smoothstep(.548,.556,v)*(1.-lake);
  col*=mix(.9,1.04,dif);
  col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),24.)*.09*(1.-m);
  col+=vec3(1.)*pow(max(dot(n,normalize(Ls+vec3(0,0,1))),0.),6.)*.03;
  col=mix(col,vec3(.75,.93,1.),pow(1.-n.z,3.)*.5*(1.-arc*.75));
- if(arc>0.){float cl=smoothstep(.56,.78,n3(g*4.2+vec3(0.,0.,3.))*.65+n3(g*9.+1.)*.35);col=mix(col,vec3(1.),cl*.7*arc);
+ if(arc>0.){float cl=smoothstep(.56,.78,n3(g*4.2+vec3(0.,0.,3.))*.65+n3(g*9.+1.)*.35);col=mix(col,vec3(1.),cl*.0*arc);
   float L=dot(col,vec3(.299,.587,.114));col=mix(vec3(L),col,1.+.1*arc);
   col=mix(col,vec3(.62,.86,1.),smoothstep(.9,1.,r)*.35*arc);}
  gl_FragColor=vec4(clamp(col,0.,1.),1.);}`));
